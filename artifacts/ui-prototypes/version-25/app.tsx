@@ -29,7 +29,7 @@ const news:[string,string,string,string,string,string][]=[
  ['2026.09.18','PathWeaver submitted to ICLR 2027','PathWeaver 投稿 ICLR 2027','Our work explores how explicit reasoning graphs can enhance diagnostic reasoning in pathology vision-language models','探索显式推理图|如何增强病理视觉语言模型的|诊断推理',''],
  ['2026.09.16','OmniFigure submitted to ICLR 2027','OmniFigure 投稿 ICLR 2027','We explore a unified representation for data visualization, aiming to describe different visualization forms within a common framework','探索数据可视化的统一表示，|在同一框架内描述不同的可视化形式',''],
  ['2026.09.15','AI4S News released','AI4S News 发布','','','ai4s-news'],
- ['2026.09.01','Founded πAI Lab','πAI Lab 成立','Advancing AI-ready scientific infrastructure and autonomous scientific discovery','推进 AI-ready 科学基础设施|与自主科学发现','']
+ ['2026.09.01','Founded πAI Lab','πAI Lab 成立','With Scaling Discovery as its mission','以 Scaling Discovery 为使命','']
 ];
 
 function ClosingOrbit({reduced}:{reduced:boolean}){
@@ -70,7 +70,7 @@ function App(){
  useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);const url=new URL(location.href);url.searchParams.set('theme',next);history.replaceState(null,'',url)};
  const t=(zh:string,english:string)=>en?english:zh;
- useEffect(()=>{document.title=t('πAI Lab · 迈向自主科学','πAI Lab · Towards autonomous science');document.querySelector('meta[name=description]')?.setAttribute('content',t('πAI Lab 聚焦自主科学发现，构建面向人工智能的科学基础设施','πAI Lab pursues autonomous scientific discovery and builds AI-ready scientific infrastructure'));},[en]);
+ useEffect(()=>{document.title='πAI Lab · Scaling Discovery';document.querySelector('meta[name=description]')?.setAttribute('content',t('πAI Lab 以 Scaling Discovery 为使命，构建基础设施、模型、智能体三层贯通的研究体系','πAI Lab takes Scaling Discovery as its mission, building infrastructure, models and research agents as three connected layers'));},[en]);
  const readingAnchor=useRef<{element:HTMLElement;top:number}|null>(null);
  useLayoutEffect(()=>{document.documentElement.lang=en?'en':'zh-CN';const anchor=readingAnchor.current;if(anchor){const delta=anchor.element.getBoundingClientRect().top-anchor.top;window.scrollBy({top:delta,behavior:'instant'});readingAnchor.current=null}},[en]);
  const changeLanguage=()=>{const candidates=Array.from(document.querySelectorAll<HTMLElement>('.hero-copy,.direction-opening,.model-dikw,.autonomous-discovery,.news-item,.people-grid article,.contact-layout')).filter(el=>{const r=el.getBoundingClientRect();return r.bottom>100&&r.top<innerHeight});const element=candidates.sort((a,b)=>Math.abs(a.getBoundingClientRect().top-120)-Math.abs(b.getBoundingClientRect().top-120))[0];if(element&&scrollY>1)readingAnchor.current={element,top:element.getBoundingClientRect().top};const next=!en;setEn(next);const url=new URL(location.href);url.searchParams.set('lang',next?'en':'zh');history.replaceState(null,'',url)};
@@ -101,8 +101,8 @@ function App(){
  <main>
  <section className="hero" id="home" aria-labelledby="hero-heading">
   <div className="hero-copy">
-   <h1 id="hero-heading">{en?<>Towards<br/><span>autonomous</span><br/>science</>:<>迈向<br/><span>自主科学</span></>}</h1>
-   <p className="hero-lead">{en?'We build AI-ready scientific infrastructure and study agents that carry inquiry from hypothesis to evidence':<>构建 AI-ready 科学基础设施，<span className="keep">研究智能体如何从假设走向证据</span></>}</p>
+   <h1 id="hero-heading"><>Scaling<br/><span>Discovery</span></></h1>
+   <p className="hero-lead">{en?'We build infrastructure, models and research agents as one connected system, to make major original discoveries at the frontier of science, especially in biomedicine':<>构建基础设施、模型、智能体三层贯通的研究体系，<span className="keep">在科学前沿，尤其是生物医学领域，</span><span className="keep">做出重大原创发现</span></>}</p>
    <a className="hero-explore" href="#research" onClick={e=>{e.preventDefault();go('research')}}>{t('了解研究方向','Explore our research')}<ArrowDown size={17} aria-hidden="true"/></a>
   </div>
   <div className="hero-wheel"><CelestialWheel en={en} reduced={reduced} theme={theme}/></div>
@@ -111,14 +111,14 @@ function App(){
   <section className="research-direction infrastructure-direction" id="infrastructure" aria-labelledby="infrastructure-heading">
    <header className="direction-opening section">
     <div className="direction-name"><p className="direction-kicker">{t('研究方向','Research')}</p><h2 id="infrastructure-heading">{en?<>AI-ready scientific<br/>infrastructure</>:<>AI-ready<br/>科学基础设施</>}</h2></div>
-    <p className="direction-intro">{ph(t('贯通数据、模型、工具与知识，|让智能体能够查找、调用与核验科学资源','Connecting data, models, tools and knowledge so agents can find, use and verify scientific resources'))}</p>
+    <p className="direction-intro">{ph(t('贯通知识、数据、工具与环境，|让智能体能够查找、调用与核验科学资源','Connecting knowledge, data, tools and environments so agents can find, use and verify scientific resources'))}</p>
    </header>
    <ModelInfrastructure en={en} reduced={reduced} theme={theme}/>
   </section>
   <section className="research-direction discovery-direction" id="discovery" aria-labelledby="discovery-heading">
    <header className="direction-opening section">
-    <div className="direction-name"><h2 id="discovery-heading">{en?<>Autonomous<br/>scientific discovery</>:<>自主科学发现</>}</h2></div>
-    <p className="direction-intro">{ph(t('研究智能体如何自主选择实验，|用证据检验预测、修正解释','Studying how agents choose experiments, test predictions against evidence and revise their explanations'))}</p>
+    <div className="direction-name"><h2 id="discovery-heading">{en?<>Research<br/>agents</>:<>科研智能体</>}</h2></div>
+    <p className="direction-intro">{ph(t('科研智能体独立规划研究、选择实验，|用证据检验预测、修正解释','Agents that plan research independently, choose experiments, test predictions against evidence and revise their explanations'))}</p>
    </header>
    <AutonomousDiscovery en={en} reduced={reduced} theme={theme}/>
   </section>
