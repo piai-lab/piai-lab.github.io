@@ -117,3 +117,6 @@ client/public/__manus__/version.json
 
 # Reproducible v25 preview; production output is committed under docs/.
 /artifacts/ui-prototypes/version-25/preview/
+# Reproducible v29 preview and its review screenshots; production output is committed under docs/.
+/artifacts/ui-prototypes/version-29/preview/
+/artifacts/ui-prototypes/version-29/mockups/

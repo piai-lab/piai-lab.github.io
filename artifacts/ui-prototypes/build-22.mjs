@@ -1,7 +1,7 @@
 import {build} from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
-// Historical preview only. Production is built by build-25.mjs --production.
+// Historical preview only. Production is built by build-29.mjs --production.
 import {buildPersonalPages} from '../../scripts/build-founder-profile.mjs';
 buildPersonalPages('artifacts/ui-prototypes', '/piai-redesign-22.html');
 const dir=import.meta.dirname;

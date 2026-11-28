@@ -1,0 +1,18 @@
+/* Hero: the doubling film fills the whole first screen; the headline sits centred in the lower third, the cluster in
+   the upper middle. Strictly bilateral: every box here is centred on the page axis. Overrides the slot rules in site.css. */
+.hero{display:block;--h1:clamp(30px,8.1vw,168px);--h1-at:77%;height:100svh;min-height:660px;max-height:none;background:#f5f5f7}
+.hero-stage{position:absolute;inset:0;width:auto;height:auto;min-height:0;margin:0}
+.hero-visual{position:absolute;inset:0;overflow:hidden;background:#f5f5f7}
+.hero-poster,.hero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.hero-film{opacity:0;transition:opacity .5s ease}
+.is-playing .hero-film{opacity:1}
+/* Soft hand-off into the next section: the film's edge is exactly #f5f5f7, the next band is white. */
+.hero-visual::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(40px,7svh,80px);pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.hero-copy{position:absolute;left:0;right:0;top:calc(var(--h1-at) - var(--h1) / 2);height:auto;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;width:auto}
+.hero h1{margin:0;font-size:var(--h1);font-weight:600;line-height:1;letter-spacing:-.042em;white-space:nowrap;text-align:center;transform:translateX(-.035em)}  /* -.021em undoes the trailing negative tracking; the rest centres the ink (S and y side bearings differ), measured */
+.hero-actions{justify-content:center;margin-top:clamp(22px,2.6vw,36px);padding-inline:var(--gutter)}
+/* Portrait or near-square windows: the portrait film, a bigger headline and a slightly higher baseline. */
+@media (max-aspect-ratio:9/10){
+ .hero{--h1:10.6vw;--h1-at:74%}
+ .hero h1{letter-spacing:-.045em;transform:translateX(-.037em)}
+}
