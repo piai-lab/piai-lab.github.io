@@ -7,7 +7,7 @@
 ## 当前事实
 
 - 2026-11-28 文案修订（分支 `fix/site-scaling-discovery`）：按创始人裁决，首屏标题由 “Towards autonomous science / 迈向自主科学” 改为 **Scaling Discovery**（中英文相同、只用英文），第二节由 “Autonomous scientific discovery / 自主科学发现” 改为 **Research agents / 科研智能体**；「自主科学」类措辞整体撤销。改动字符串：首屏标题与副句、文档 title 与 meta description（含 `build-25.mjs` 静态 title/meta）、基础设施与科研智能体两节导语、新闻 “Founded πAI Lab” 一条、科研智能体演示的无障碍标签与说明行、刘灶渠个人页的相关描述。v25 布局、视觉与动效未改；`docs/` 由 `build-25.mjs --production` 重新生成。其它成员个人页未动。
-- 2026-11-28 第二次文案对齐（分支 `fix/site-final-wording`）：创始人改定首篇推文终稿后，首屏副句与 meta description 改为终稿使命句「致力于构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现」（英文 “To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine”），与 GitHub 组织主页一致。终稿删去了「坚持基础设施先行」，AGENTS.md 相应更新。手机菜单与联系句已在 PR #14 更新。
+- 2026-11-28 第二次文案对齐（分支 `fix/site-final-wording`）：创始人改定首篇推文终稿后，首屏副句与 meta description 改为终稿使命句「致力构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现」（英文 “To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine”），与 GitHub 组织主页一致。终稿删去了「坚持基础设施先行」，AGENTS.md 相应更新。手机菜单与联系句已在 PR #14 更新。
 
 - 历史上线：`feat/lab-v21-design-handoff` 经 [PR #7](https://github.com/piai-lab/piai-lab.github.io/pull/7) squash 合并入 main；push 到 main 即触发 Pages workflow 与 Vercel 生产部署。回退用 revert 合并提交。续接时先核对 `git status --short`、`git log -3 --oneline`。
 - 现行生产源码为 `artifacts/ui-prototypes/version-25/`；v22 为历史上线基准。20/21/22 页面设计未改。发布状态以对应 PR、main 提交的 Pages workflow 与 Vercel 部署为准，不将本地构建当作线上证据。
