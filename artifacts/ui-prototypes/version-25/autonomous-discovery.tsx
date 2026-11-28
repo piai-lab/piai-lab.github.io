@@ -58,7 +58,7 @@ export default function AutonomousDiscovery({ en = true, reduced, theme }: Props
   };
   return <div className="autonomous-discovery" ref={host} data-ready={ready} data-theme={theme}
     role="group" tabIndex={0}
-    aria-label={t('自主科学发现的数值演示', 'A numerical demonstration of autonomous scientific discovery') + (reduced || failed ? '' : t('；P 暂停或继续，R 重播', '; P pauses or resumes, R replays'))}
+    aria-label={t('科研智能体的数值演示', 'A numerical demonstration of a research agent') + (reduced || failed ? '' : t('；P 暂停或继续，R 重播', '; P pauses or resumes, R replays'))}
     aria-keyshortcuts={reduced || failed ? undefined : 'P R'}
     onKeyDown={event => {
       if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
@@ -71,7 +71,7 @@ export default function AutonomousDiscovery({ en = true, reduced, theme }: Props
       {!ready && <StaticField theme={theme}/>}
       <p className="discovery-narrative" data-discovery="narrative" aria-live="off">{t('隐藏的力让轨迹弯曲，许多解释都还说得通', 'Hidden forces bend the path, and many explanations still fit')}</p>
     </div>
-    <p className="discovery-disclosure">{t('合成主动学习演示 · 4 次自主探测 · 6 条未参与拟合的轨迹', 'Synthetic active learning · 4 autonomous probes · 6 held-out trajectories')}</p>
+    <p className="discovery-disclosure">{t('合成主动学习演示 · 4 次主动探测 · 6 条未参与拟合的轨迹', 'Synthetic active learning · 4 active probes · 6 held-out trajectories')}</p>
     <p className="sr-only" role="status">{failed ? t('动效暂不可用，已显示静态视图', 'Animation unavailable; a static view is shown') : reduced ? t('已减少动态，显示静态视图', 'Reduced motion; a static view is shown') : paused ? t('动态已暂停', 'Animation paused') : ''}</p>
   </div>;
 }

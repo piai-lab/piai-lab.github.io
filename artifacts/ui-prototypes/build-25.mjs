@@ -80,8 +80,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>πAI Lab · Towards autonomous science</title>
-<meta name="description" content="πAI Lab pursues autonomous scientific discovery and builds AI-ready scientific infrastructure">
+<title>πAI Lab · Scaling Discovery</title>
+<meta name="description" content="πAI Lab takes Scaling Discovery as its mission, building infrastructure, models and research agents as three connected layers">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${Buffer.from(favicon).toString('base64')}">
 <script>document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")==="light"?"light":"dark"</script>
 <link rel="stylesheet" href="/assets/${styleName}">
