@@ -70,7 +70,7 @@ function App(){
  useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);const url=new URL(location.href);url.searchParams.set('theme',next);history.replaceState(null,'',url)};
  const t=(zh:string,english:string)=>en?english:zh;
- useEffect(()=>{document.title='πAI Lab · Scaling Discovery';document.querySelector('meta[name=description]')?.setAttribute('content',t('πAI Lab 以 Scaling Discovery 为使命，构建基础设施、模型、智能体三层贯通的研究体系','πAI Lab takes Scaling Discovery as its mission, building infrastructure, models and research agents as three connected layers'));},[en]);
+ useEffect(()=>{document.title='πAI Lab · Scaling Discovery';document.querySelector('meta[name=description]')?.setAttribute('content',t('πAI Lab 以 Scaling Discovery 为使命，致力于构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现','πAI Lab takes Scaling Discovery as its mission: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine'));},[en]);
  const readingAnchor=useRef<{element:HTMLElement;top:number}|null>(null);
  useLayoutEffect(()=>{document.documentElement.lang=en?'en':'zh-CN';const anchor=readingAnchor.current;if(anchor){const delta=anchor.element.getBoundingClientRect().top-anchor.top;window.scrollBy({top:delta,behavior:'instant'});readingAnchor.current=null}},[en]);
  const changeLanguage=()=>{const candidates=Array.from(document.querySelectorAll<HTMLElement>('.hero-copy,.direction-opening,.model-dikw,.autonomous-discovery,.news-item,.people-grid article,.contact-layout')).filter(el=>{const r=el.getBoundingClientRect();return r.bottom>100&&r.top<innerHeight});const element=candidates.sort((a,b)=>Math.abs(a.getBoundingClientRect().top-120)-Math.abs(b.getBoundingClientRect().top-120))[0];if(element&&scrollY>1)readingAnchor.current={element,top:element.getBoundingClientRect().top};const next=!en;setEn(next);const url=new URL(location.href);url.searchParams.set('lang',next?'en':'zh');history.replaceState(null,'',url)};
@@ -102,7 +102,7 @@ function App(){
  <section className="hero" id="home" aria-labelledby="hero-heading">
   <div className="hero-copy">
    <h1 id="hero-heading"><>Scaling<br/><span>Discovery</span></></h1>
-   <p className="hero-lead">{en?'We build infrastructure, models and research agents as one connected system, to make major original discoveries at the frontier of science, especially in biomedicine':<>构建<span className="keep">基础设施、模型、智能体</span><span className="keep">三层贯通的研究体系，</span><span className="keep">在科学前沿，</span><span className="keep">尤其是生物医学领域，</span><span className="keep">做出重大原创发现</span></>}</p>
+   <p className="hero-lead">{en?'To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine':<>致力于构筑<span className="keep">科学发现自主迭代的跃迁体系，</span><span className="keep">在科学前沿，</span><span className="keep">尤其是生物医学领域，</span><span className="keep">做出重大原创发现</span></>}</p>
    <a className="hero-explore" href="#research" onClick={e=>{e.preventDefault();go('research')}}>{t('了解研究方向','Explore our research')}<ArrowDown size={17} aria-hidden="true"/></a>
   </div>
   <div className="hero-wheel"><CelestialWheel en={en} reduced={reduced} theme={theme}/></div>
