@@ -1,4 +1,4 @@
-// Approved v25 source. Default: isolated preview; --production: prebuilt docs/ for both hosts.
+// Historical v25 source (live 2026-10-31 to 2026-11-28, superseded by build-29.mjs). Default: isolated preview; --production would overwrite docs/ with v25.
 import {build} from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';

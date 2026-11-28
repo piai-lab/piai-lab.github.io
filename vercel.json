@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "echo 'docs/ is prebuilt by pnpm build:site (v25)'",
+  "buildCommand": "echo 'docs/ is prebuilt by pnpm build:site (v29)'",
   "outputDirectory": "docs"
 }
