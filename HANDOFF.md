@@ -10,12 +10,22 @@
 - 2026-11-28 第二次文案对齐（分支 `fix/site-final-wording`）：创始人改定首篇推文终稿后，首屏副句与 meta description 改为终稿使命句「致力构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现」（英文 “To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine”），与 GitHub 组织主页一致。终稿删去了「坚持基础设施先行」，AGENTS.md 相应更新。手机菜单与联系句已在 PR #14 更新。
 
 - 历史上线：`feat/lab-v21-design-handoff` 经 [PR #7](https://github.com/piai-lab/piai-lab.github.io/pull/7) squash 合并入 main；push 到 main 即触发 Pages workflow 与 Vercel 生产部署。回退用 revert 合并提交。续接时先核对 `git status --short`、`git log -3 --oneline`。
-- 现行生产源码为 `artifacts/ui-prototypes/version-25/`；v22 为历史上线基准。20/21/22 页面设计未改。发布状态以对应 PR、main 提交的 Pages workflow 与 Vercel 部署为准，不将本地构建当作线上证据。
-- GitHub Pages 与 Vercel（piailab.cn）都直接发布已提交的 `docs/`。正式构建为 `pnpm build:site` / `node artifacts/ui-prototypes/build-25.mjs --production`，输出首页、带内容哈希的 assets、第三方许可、404 与三个个人页；不发布 preview、baseline 或截图。Vercel 跳过依赖安装/重建。不要手改生成产物。
-- 默认 `node artifacts/ui-prototypes/build-25.mjs` 只生成 `version-25/preview/`，该目录已忽略。历史 `build-21.mjs` / `build-22.mjs` 仅生成历史原型，不再写生产目录。其余历史草稿保留，不能整目录 stage。
+- 现行生产源码为 `artifacts/ui-prototypes/version-29/`（2026-11-28 起，见下方「第 29 版」）；v25 为上一版生产，v22 为更早的历史基准。20/21/22 页面设计未改。发布状态以对应 PR、main 提交的 Pages workflow 与 Vercel 部署为准，不将本地构建当作线上证据。
+- GitHub Pages 与 Vercel（piailab.cn）都直接发布已提交的 `docs/`。正式构建为 `pnpm build:site` / `node artifacts/ui-prototypes/build-29.mjs --production`，输出首页、带内容哈希的 assets、第三方许可、404 与三个个人页；不发布 preview、baseline 或截图。Vercel 跳过依赖安装/重建。不要手改生成产物。
+- 默认 `node artifacts/ui-prototypes/build-29.mjs` 只生成 `version-29/preview/`，该目录已忽略；`build-25.mjs` 只用于回看 v25，带 `--production` 会用 v25 覆盖 `docs/`。历史 `build-21.mjs` / `build-22.mjs` 仅生成历史原型，不再写生产目录。其余历史草稿保留，不能整目录 stage。
 
 
-## 第 25 版（2026-10-31，已批准发布）
+## 第 29 版（2026-11-28，现行生产）
+
+- 用户 2026-11-28 批准首屏以下的 `version-30/home-apple` 原型（「可以的」），定「默认全英」，随后授权「提交并上线」（含提交、PR、合并与部署）。分支 `feat/site-v29`，从 `origin/main`（`785f579`）开出。
+- 首屏：「倍增」玻璃细胞分裂视频 + 一行 Scaling Discovery + 两个按钮（用户选定 D）。首屏以下：苹果产品页式，使命四行配玻璃 π；研究为三层玻璃塔，科研智能体、模型、基础设施各一句；作品为四张玻璃底座卡片；动态为左右滑动卡片，只有日期或会议与标题；团队为彩色圆形照片和姓名；结尾为邀请句、邮箱、一句机构介绍，页脚保留备案号。无序号、无图注、无框图，首屏以下不自动播放动效。
+- 语言：只有 `?lang=zh` 显示中文，其余一律英文（含中文浏览器）。首帧语言脚本在 `build-29.mjs`。英文使命沿用已定译法；英文结尾邀请句为「Join us in driving a leap in the scale of scientific discovery」（新译，用户未逐字审）。只做浅色。
+- 源码：`version-29/app.tsx`、`content.ts`（全部中英文案、链接与备案号）、`site.css`、`hero.tsx`/`hero.css`、`media/`（首屏视频与海报、`glass/` 玻璃图）、`cjk-fonts.css`（中文字体子集，改中文文案后用 `make-cjk-subset.mjs` 重生成）。玻璃图由 `version-30/home-a-glass` 等原型渲染，原型目录未入库。
+- 构建与浏览器检查在实验室服务器上跑（本机不跑 node/Chrome）。上线前检查：1440×900、390×844 中英文逐区块截图，820、1920 宽英文；无横向溢出、无控制台错误、无缺字（只用 Inter 与 Noto Sans SC），正式站 33 个资源链接与三个个人页均 200。只测了无头 Chrome，未测 Safari 与真机。
+- `docs/assets` 删除了 7 个已无引用的 v25 文件（旧 app/site 与两张图）；`docs/` 其余手放文件（brand、news、products、team、vision 等）保留未动。
+- 未做：「了解研究体系」等子页面（原型里的入口暂未上站）；ECDD 英文全称与发表处待补。
+
+## 第 25 版（2026-10-31，上一版生产，已由 v29 取代）
 
 - 用户明确选择“线上原版：左文右周天，研究区依次展开”，这是布局基准；2026-10-31 已进一步批准本候选发布。v23 整体候选、v24 布局继续被否决，不恢复待采用状态。
 - 原型类型原为 `decision-candidate`，现已获用户批准，作为本次发布视觉真值。保留 v22 首页/研究/新闻/人物/联系的完整结构、字体与色彩；精简两段研究导语。CSS 除来源注释，只修 681–960px 周天右侧溢出取景。
