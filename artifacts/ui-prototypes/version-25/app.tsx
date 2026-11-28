@@ -102,7 +102,7 @@ function App(){
  <section className="hero" id="home" aria-labelledby="hero-heading">
   <div className="hero-copy">
    <h1 id="hero-heading"><>Scaling<br/><span>Discovery</span></></h1>
-   <p className="hero-lead">{en?'We build infrastructure, models and research agents as one connected system, to make major original discoveries at the frontier of science, especially in biomedicine':<>构建基础设施、模型、智能体三层贯通的研究体系，<span className="keep">在科学前沿，尤其是生物医学领域，</span><span className="keep">做出重大原创发现</span></>}</p>
+   <p className="hero-lead">{en?'We build infrastructure, models and research agents as one connected system, to make major original discoveries at the frontier of science, especially in biomedicine':<>构建<span className="keep">基础设施、模型、智能体</span><span className="keep">三层贯通的研究体系，</span><span className="keep">在科学前沿，</span><span className="keep">尤其是生物医学领域，</span><span className="keep">做出重大原创发现</span></>}</p>
    <a className="hero-explore" href="#research" onClick={e=>{e.preventDefault();go('research')}}>{t('了解研究方向','Explore our research')}<ArrowDown size={17} aria-hidden="true"/></a>
   </div>
   <div className="hero-wheel"><CelestialWheel en={en} reduced={reduced} theme={theme}/></div>
