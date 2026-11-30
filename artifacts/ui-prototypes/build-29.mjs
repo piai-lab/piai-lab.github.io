@@ -13,10 +13,12 @@ const production = process.argv.includes('--production');
 const preview = production ? path.join(repository, 'docs') : path.join(dir, 'version-29/preview');
 const assets = path.join(preview, 'assets');
 const discoveryData = path.join(dir, 'discovery-data.json');
+const webpPortraitsDir = path.join(dir, 'version-29/media/portraits');
+const webpPortraitsManifest = JSON.parse(fs.readFileSync(path.join(webpPortraitsDir, 'manifest.json'), 'utf8'));
 const portraitFiles = new Map();
 const hash = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 
-// Keep the roster and original image bytes intact; only replace embedded asset URLs.
+// Externalize portraits as hashed WebP/JPEG assets while keeping discovery-data.json untouched for historical builds.
 const localPortraits = {
   name: 'v29-local-portraits',
   setup(builder) {
@@ -24,10 +26,16 @@ const localPortraits = {
       if (path.resolve(args.path) !== discoveryData) return;
       const data = JSON.parse(fs.readFileSync(args.path, 'utf8'));
       for (const [key, value] of Object.entries(data.assets)) {
-        const match = /^data:(image\/(?:png|webp|jpeg));base64,([\s\S]+)$/.exec(value);
-        if (!match) throw new Error(`Expected an embedded portrait for ${key}`);
-        const bytes = Buffer.from(match[2], 'base64');
-        const extension = match[1] === 'image/jpeg' ? 'jpg' : match[1].slice(6);
+        let bytes, extension;
+        if (webpPortraitsManifest[key]) {
+          bytes = fs.readFileSync(path.join(webpPortraitsDir, webpPortraitsManifest[key]));
+          extension = 'webp';
+        } else {
+          const match = /^data:(image\/(?:png|webp|jpeg));base64,([\s\S]+)$/.exec(value);
+          if (!match) throw new Error(`Expected an embedded portrait for ${key}`);
+          bytes = Buffer.from(match[2], 'base64');
+          extension = match[1] === 'image/jpeg' ? 'jpg' : match[1].slice(6);
+        }
         const filename = `portrait-${hash(bytes)}.${extension}`;
         portraitFiles.set(filename, bytes);
         data.assets[key] = `/assets/${filename}`;
@@ -37,39 +45,70 @@ const localPortraits = {
   },
 };
 
+const rawCss = [
+  'version-29/fonts.css',
+  'version-29/site.css',
+  'version-29/hero.css',
+].map(file => fs.readFileSync(path.join(dir, file), 'utf8')).join('\n');
+if (/@import\s|url\(\s*["']?(?:https?:)?\/\//i.test(rawCss)) {
+  throw new Error('Site CSS must not depend on remote runtime styles or assets');
+}
+
+const cssEntryPlugin = {
+  name: 'v29-css-entry',
+  setup(builder) {
+    builder.onResolve({filter: /^virtual:v29-site\.css$/}, () => ({
+      path: path.join(dir, 'version-29/_virtual-site.css'),
+    }));
+    builder.onLoad({filter: /_virtual-site\.css$/}, () => ({
+      contents: rawCss,
+      loader: 'css',
+      resolveDir: path.join(dir, 'version-29'),
+    }));
+  },
+};
+
 const result = await build({
-  entryPoints: [path.join(dir, 'version-29/app.tsx')],
+  entryPoints: {
+    app: path.join(dir, 'version-29/app.tsx'),
+    site: 'virtual:v29-site.css',
+  },
   bundle: true,
   write: false,
   minify: true,
+  metafile: true,
   format: 'iife',
   jsx: 'automatic',
   outdir: assets,
-  entryNames: 'app',
+  entryNames: '[name]',
   assetNames: '[name]-[hash]',
   publicPath: '/assets',
   alias: {'@': path.resolve(repository, 'client/src')},
   define: {'process.env.NODE_ENV': '"production"'},
   legalComments: 'inline',
-  loader: {'.css': 'empty', '.svg': 'text', '.png': 'dataurl', '.webp': 'file', '.jpg': 'file', '.mp4': 'file'},
-  plugins: [localPortraits],
+  loader: {'.svg': 'text', '.png': 'dataurl', '.webp': 'file', '.jpg': 'file', '.mp4': 'file', '.woff2': 'file'},
+  plugins: [localPortraits, cssEntryPlugin],
 });
 
-// Local Latin faces from the approved base; Chinese subset regenerated for v29 copy (make-cjk-subset.mjs).
-const latinFonts = fs.readFileSync(path.join(dir, 'discovery-fonts.css'), 'utf8')
-  .replace(/@font-face\s*\{[^}]*font-family:\s*'Noto Sans SC'[^}]*\}/g, '');
-const css = latinFonts + '\n' + [
-  'version-29/cjk-fonts.css',
-  'version-29/site.css',
-  'version-29/hero.css',
-].map(file => fs.readFileSync(path.join(dir, file), 'utf8')).join('\n');
-if (/@import\s|url\(\s*["']?(?:https?:)?\/\//i.test(css)) {
-  throw new Error('Site CSS must not depend on remote runtime styles or assets');
-}
-
-const script = result.outputFiles.find(file => file.path.endsWith('/app.js'));
+const norm = p => p.replace(/\\/g, '/');
+const script = result.outputFiles.find(file => norm(file.path).endsWith('/app.js'));
+const style = result.outputFiles.find(file => norm(file.path).endsWith('/site.css'));
 const scriptName = production ? `app-${hash(script.contents)}.js` : 'app.js';
-const styleName = production ? `site-${hash(css)}.css` : 'site.css';
+const styleName = production ? `site-${hash(style.contents)}.css` : 'site.css';
+
+const findAssetUrl = suffix => {
+  for (const [outPath, meta] of Object.entries(result.metafile.outputs)) {
+    const inputs = Object.keys(meta.inputs || {}).map(norm);
+    if (inputs.some(inp => inp.endsWith(suffix))) {
+      return '/assets/' + path.posix.basename(norm(outPath));
+    }
+  }
+  throw new Error(`Missing built asset for ${suffix}`);
+};
+const posterDesktopUrl = findAssetUrl('version-29/media/poster-desktop.jpg');
+const posterMobileUrl = findAssetUrl('version-29/media/poster-mobile.jpg');
+const inter600Url = findAssetUrl('version-29/fonts/inter-600-latin.woff2');
+const inter500Url = findAssetUrl('version-29/fonts/inter-500-latin.woff2');
 
 const favicon = fs.readFileSync(path.join(repository, 'client/public/brand/piai-lab-favicon.svg'), 'utf8');
 const description = 'πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine';
@@ -86,12 +125,16 @@ const html = `<!doctype html>
 <meta name="description" content="${description}">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${Buffer.from(favicon).toString('base64')}">
 <script>${languageScript}</script>
+<link rel="preload" href="${inter600Url}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${inter500Url}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="${posterDesktopUrl}" media="not all and (max-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="${posterMobileUrl}" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/${styleName}">
+<script defer src="/assets/${scriptName}"></script>
 </head>
 <body>
 <!-- πAI Lab v29. Local dependencies; see THIRD_PARTY_NOTICES.txt. -->
 <div id="root"></div>
-<script src="/assets/${scriptName}"></script>
 </body>
 </html>
 `;
@@ -99,12 +142,17 @@ const html = `<!doctype html>
 const notices = fs.readFileSync(path.join(dir, 'THIRD_PARTY_NOTICES.txt'));
 
 const profileSlugs = buildPersonalPages(path.relative(repository, preview));
+fs.rmSync(assets, {recursive: true, force: true});
 fs.mkdirSync(assets, {recursive: true});
 for (const output of result.outputFiles) {
-  fs.writeFileSync(output === script ? path.join(assets, scriptName) : output.path, output.contents);
+  const dest = output === script
+    ? path.join(assets, scriptName)
+    : output === style
+      ? path.join(assets, styleName)
+      : output.path;
+  fs.writeFileSync(dest, output.contents);
 }
 for (const [filename, bytes] of portraitFiles) fs.writeFileSync(path.join(assets, filename), bytes);
-fs.writeFileSync(path.join(assets, styleName), css);
 fs.writeFileSync(path.join(preview, 'index.html'), html);
 if (production) {
   fs.writeFileSync(path.join(preview, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>πAI Lab</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">πAI Lab</a></body></html>\n');
@@ -121,7 +169,7 @@ console.log(JSON.stringify({
   scriptName,
   styleName,
   scriptBytes: script.contents.length,
-  cssBytes: Buffer.byteLength(css),
+  cssBytes: style.contents.length,
   portraitCount: portraitFiles.size,
   totalBytes: bytesIn(preview),
   profileSlugs,

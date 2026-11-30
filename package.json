@@ -6,6 +6,7 @@
   "scripts": {
     "build:site": "node artifacts/ui-prototypes/build-29.mjs --production",
     "build:site:preview": "node artifacts/ui-prototypes/build-29.mjs",
+    "deploy:k8s": "node deploy/k8s/deploy-site.mjs",
     "dev": "vite --host",
     "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "NODE_ENV=production node dist/index.js",
