@@ -6,6 +6,13 @@
 
 ## 当前事实
 
+- 2026-11-30 人物资料更新（分支 `fix/profile-citations-collaborators`，基于 SSH 拉取的 `main` `045bd42`；用户确认资料后授权 push，按规范提交、推送并创建对应 PR；合并与生产部署不在本次授权范围，实际提交与 PR 状态以 GitHub 和会话交付为准）：
+  - 按用户确认，将陈镕浩个人页 `client/public/people/ronghao-chen/index.html` 的中英文 Google Scholar 被引数从 698 更新为 800、H-index 从 14 更新为 16，日期改为 2026-11-30；指标由用户提供，未另行联网核验。
+  - 共享人物数据移除 Qizhen Lan，在 Huacan Wang 后加入张硕 / Shuo Zhang（中文名由用户后续确认），合作者仍为 6 位；头像使用用户提供的 480×640 原始 PNG，嵌入 assets 后由现行构建外置，原字节一致。未提供职位与单位，因此不补写；沿用原有中英文姓名渲染，无组件行为改动。其他人物资料不变。
+  - 用现有本机 Node 24.14.0 和复用依赖运行 `make-cjk-subset.mjs` 更新中文字体（含「张硕」），再运行 `build-29.mjs --production`，当前生成 `app-3245149e8a3d2298.js`、`site-d1ebce8ca50eb3a9.css` 与 `portrait-fe07e99d810bf8f4.png`。旧 Qizhen Lan 的生产头像由构建移除，历史源图片未删除。现有 TypeScript 检查及 `git diff --check` 通过（现有 tsconfig 不覆盖 v29，v29 另由 esbuild 构建验证）；补改后浏览器确认英文个人页 H-index 16 和中文名单张硕 / Shuo Zhang，保持汪华灿之后的顺序。
+  - 实际本机浏览器检查英文 1440×900 合作者截图、中文 390×844 合作者截图，以及中英文个人页的 800 次与日期；新头像加载正常，所测首页和个人页无横向溢出。语言按钮自动点击超时，中文状态改用 `?lang=zh` 直接验证，未声称该交互实测通过；未做控制台日志采集、多浏览器与真机验证。
+  - 本地审阅服务 `http://127.0.0.1:4329/`（`docs/`）保留供本轮审阅，非线上结果。
+
 - 2026-11-30 「动态」区连续缓慢无缝滚动（分支 `feat/news-continuous-marquee`，已由 `pnpm build:site` 更新 `docs/` 并同步广州 K8s、GitHub Pages 与 Vercel）：
   - 在 [app.tsx](artifacts/ui-prototypes/version-29/app.tsx) 与 [site.css](artifacts/ui-prototypes/version-29/site.css) 将 `#news`（动态 / News）升级为 GPU 合成层 `translate3d` 亚像素连续无缝循环滚动（约每张卡片 8.5s 匀速左移），保留右上角左右箭头双向无限平滑翻页、鼠标/触屏横向拖拽（含释放惯性，不劫持纵向滚动与卡片外链点击）及触控板双指横向滑动；鼠标悬停在卡片或翻页按钮上、键盘 `:focus-visible` 聚焦（及聚焦时按 `P` 键）、区块离屏或标签页隐藏时平滑暂停并释放 `requestAnimationFrame`；`prefers-reduced-motion: reduce` / `?motion=reduce` 自动回退为单列表原生横向吸附滚动。正式产物 `app-fb9aa6d974c3033f.js` / `site-7078125e62b58dee.css`，实测 1440×900 中英文、390×844 中文与 `?motion=reduce` 均无横向溢出与控制台错误。
 
