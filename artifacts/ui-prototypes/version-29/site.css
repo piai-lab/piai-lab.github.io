@@ -161,7 +161,8 @@ a.tile:hover{transform:translateY(-3px)}
 .reduced-motion *,.reduced-motion *:before,.reduced-motion *:after{transition-duration:0s!important;animation-duration:0s!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0s!important}}
 
-/* Chinese: open the tracking and leading that suit CJK forms. */
+/* Chinese: open the tracking and leading that suit CJK forms; keep English chrome badges on native CJK so English visits download 0 CJK font bytes. */
+html[lang=en] .language-switch,html[lang=en] .icp-link{font-family:Inter,-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
 html[lang=zh-CN] .head h2,html[lang=zh-CN] .closing h2{letter-spacing:-.015em;line-height:1.18}
 html[lang=zh-CN] .head .lede,html[lang=zh-CN] .card p{letter-spacing:-.005em;line-height:1.5}
 html[lang=zh-CN] .mission-text{font-size:clamp(28px,2.9vw,42px);line-height:1.36;letter-spacing:0}

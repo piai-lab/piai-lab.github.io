@@ -170,7 +170,7 @@ function App() {
       <section className="band mission" id="mission" aria-labelledby="mission-heading">
         <div className="shell mission-grid">
           <h2 id="mission-heading" className="mission-text">{copy.mission[lang].map((line, i) => <span key={i} className="l">{rich(line)}</span>)}</h2>
-          <div className="mission-pi" aria-hidden="true"><img src={piGlass} alt="" width="1400" height="1200" decoding="async"/></div>
+          <div className="mission-pi" aria-hidden="true"><img src={piGlass} alt="" width="1400" height="1200" loading="lazy" decoding="async"/></div>
         </div>
       </section>
 

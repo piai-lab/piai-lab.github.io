@@ -6,6 +6,10 @@
 
 ## 当前事实
 
+- 2026-11-30 国内专线部署与前端无损提速（分支 `feat/k8s-deploy-and-site-perf`）：
+  - **前端无损提速**（不改 v29 视觉、排版、文案与视频画质）：将 [build-29.mjs](artifacts/ui-prototypes/build-29.mjs) 原先内联进主样式表的 1.7 MB Base64 TTF 字体与中文字体拆分为独立 `.woff2`（`version-29/fonts/` + `version-29/fonts.css`，退休重复的 `version-29/cjk-fonts.css`，`make-cjk-subset.mjs` 同步直出 `.woff2`），主阻塞 CSS 由 **1,818.6 KB 降至 18.6 KB**（Gzip 传输仅 **~5.0 KB**）；英文默认态不下载 75.9 KB 中文字体（仅 `?lang=zh` 或切中文时按 `unicode-range` 自动拉取）；补齐首屏字体与响应式海报图 `<link rel="preload">` 及 `<script defer>`；7 张未转码 RGB PNG 肖像在 v29 构建侧对齐为 Q92 WebP（4.79 MB 降至 363 KB，`discovery-data.json` 保持未动以兼容历史构建）。
+  - **广州 K8s + 10.31.0.1 专线网关 + 雷池 WAF 正式切流上线**（见 [deploy/k8s/README.md](deploy/k8s/README.md)）：阿里云 DNS `@` 与泛解析 `*` 已切至广州电信千兆专线 `183.6.47.156`（经雷池 WAF `10.16.4.173` / 内网 `10.16.0.88` 卸载 HTTP/2 TLS → `10.31.0.1` `nginx-proxy` 五节点上游池 `k8s_piailab_site` + 本地磁盘热备 `/opt/nginx/webroot/html/_piailab_fallback` → `alauda-global` 集群 `hy` 命名空间 `Deployment/ymy-piailab-site` 跨节点 3 副本，`NodePort: 30805`）。雷池 WAF 已更新包含 `piailab.cn` 与原有全部 31 个域名的 Let's Encrypt 证书（有效期至 `2027-02-28`）。公网实测 `https://piailab.cn/` 严格证书校验通过（`SSL certificate verify ok`、`HTTP/2 200`），国内全链路耗时约 **142ms**（TTFB 43–122ms，原 Vercel 约 1.75s）；阿里云额外保留 `境外 -> 216.198.79.1` 使 Vercel 兼做海外节点与热备源。
+
 - 2026-11-28 文案修订（分支 `fix/site-scaling-discovery`）：按创始人裁决，首屏标题由 “Towards autonomous science / 迈向自主科学” 改为 **Scaling Discovery**（中英文相同、只用英文），第二节由 “Autonomous scientific discovery / 自主科学发现” 改为 **Research agents / 科研智能体**；「自主科学」类措辞整体撤销。改动字符串：首屏标题与副句、文档 title 与 meta description（含 `build-25.mjs` 静态 title/meta）、基础设施与科研智能体两节导语、新闻 “Founded πAI Lab” 一条、科研智能体演示的无障碍标签与说明行、刘灶渠个人页的相关描述。v25 布局、视觉与动效未改；`docs/` 由 `build-25.mjs --production` 重新生成。其它成员个人页未动。
 - 2026-11-28 第二次文案对齐（分支 `fix/site-final-wording`）：创始人改定首篇推文终稿后，首屏副句与 meta description 改为终稿使命句「致力构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现」（英文 “To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine”），与 GitHub 组织主页一致。终稿删去了「坚持基础设施先行」，AGENTS.md 相应更新。手机菜单与联系句已在 PR #14 更新。
 
