@@ -1,6 +1,6 @@
 // v29: light-only site, English by default (?lang=zh switches to Chinese). Copy lives in content.ts; the hero film in hero.tsx.
 // Below the hero: the approved product-page layout (version-30/home-apple, 2026-11-28): one idea and one clear-glass picture
-// per band, no numbering, no diagrams, nothing moves on its own. People and link rules follow AGENTS.md (carried from v25).
+// per band, no numbering, no diagrams; News flows continuously (pausing on hover/focus) while arrow buttons and dragging stay live.
 import React, {Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Mail, Github} from 'lucide-react';
@@ -51,6 +51,11 @@ function App() {
   const menuDestination = useRef<HTMLElement | null>(null);
   const readingAnchor = useRef<{element: HTMLElement; top: number} | null>(null);
   const gallery = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const ctlHover = useRef(false);
+  const movedRecently = useRef(false);
+  const marquee = useRef<{step: (dir: number) => void; togglePause: () => void; wake: () => void; measure: () => void} | null>(null);
+  const [dragging, setDragging] = useState(false);
   const [galleryEnds, setGalleryEnds] = useState({start: true, end: false});
 
   useEffect(() => {
@@ -101,16 +106,259 @@ function App() {
     addEventListener('scroll', track, {passive: true}); addEventListener('resize', track); track();
     return () => { removeEventListener('scroll', track); removeEventListener('resize', track); if (frame) cancelAnimationFrame(frame); };
   }, []);
-  // News gallery: the arrow buttons page two tiles at a time; native scrolling and swiping keep working.
+  // News gallery: continuous seamless flow by default (paused on hover, keyboard focus, off-screen or hidden tab),
+  // with arrow buttons, trackpad horizontal scroll and pointer dragging; falls back to static snap scroll under reduced motion.
   useEffect(() => {
     const g = gallery.current;
-    if (!g) return;
+    if (!g || !reduced) return;
     const state = () => setGalleryEnds({start: g.scrollLeft <= 2, end: g.scrollLeft >= g.scrollWidth - g.clientWidth - 2});
-    const track = () => requestAnimationFrame(state);
-    g.addEventListener('scroll', track, {passive: true}); addEventListener('resize', track); state();
-    return () => { g.removeEventListener('scroll', track); removeEventListener('resize', track); };
-  }, [lang]);
+    const trackScroll = () => requestAnimationFrame(state);
+    g.addEventListener('scroll', trackScroll, {passive: true}); addEventListener('resize', trackScroll); state();
+    return () => { g.removeEventListener('scroll', trackScroll); removeEventListener('resize', trackScroll); };
+  }, [lang, reduced]);
+
+  useEffect(() => {
+    const g = gallery.current, tr = track.current;
+    if (!g || !tr || reduced) {
+      marquee.current = null;
+      setDragging(false);
+      if (tr) tr.style.transform = '';
+      return;
+    }
+    const sets = tr.querySelectorAll<HTMLElement>('.gal-set');
+    if (sets.length < 3) return;
+    g.scrollLeft = 0;
+
+    let cycle = 0, edge = 0, stride = 360, offset = 0, initialized = false;
+    let speed = 0, glide = 0, inertia = 0;
+    let visible = true, hovered = false, keyFocused = false, pointerActive = false, keyPaused = false;
+    let holdUntil = 0, raf = 0, last = 0;
+
+    const wrap = (v: number) => {
+      if (cycle <= 0) return v;
+      const min = edge - 2 * cycle;
+      return ((((v - min) % cycle) + cycle) % cycle) + min;
+    };
+    const apply = () => { tr.style.transform = `translate3d(${offset}px,0,0)`; };
+
+    const measure = () => {
+      const nextCycle = sets[1].getBoundingClientRect().left - sets[0].getBoundingClientRect().left;
+      const head = g.closest('section')?.querySelector<HTMLElement>('.head');
+      const nextEdge = head ? Math.max(0, head.getBoundingClientRect().left - g.getBoundingClientRect().left) : 24;
+      const firstLi = sets[1].querySelector<HTMLElement>('li');
+      const gap = parseFloat(getComputedStyle(sets[1]).columnGap) || 20;
+      stride = (firstLi?.getBoundingClientRect().width ?? 320) + gap;
+      if (nextCycle <= 0) return;
+      if (!initialized) {
+        cycle = nextCycle;
+        edge = nextEdge;
+        offset = wrap(edge - nextCycle);
+        initialized = true;
+      } else {
+        const progress = (offset - edge) / cycle;
+        cycle = nextCycle;
+        edge = nextEdge;
+        offset = wrap(nextEdge + progress * nextCycle);
+      }
+      apply();
+    };
+
+    const tick = (now: number) => {
+      raf = 0;
+      if (!visible || document.hidden) { last = 0; return; }
+      const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+      last = now;
+      if (cycle <= 0) measure();
+
+      const baseSpeed = stride / 8.5;
+      const paused = hovered || ctlHover.current || keyFocused || pointerActive || keyPaused || now < holdUntil;
+      const targetSpeed = paused ? 0 : baseSpeed;
+      speed += (targetSpeed - speed) * (1 - Math.exp(-dt * 10));
+      if (Math.abs(speed - targetSpeed) < 0.05) speed = targetSpeed;
+
+      let delta = -speed * dt;
+      if (Math.abs(glide) > 0.2) {
+        const step = glide * (1 - Math.exp(-dt * 9.5));
+        delta += step;
+        glide -= step;
+      } else if (glide !== 0) {
+        delta += glide;
+        glide = 0;
+      }
+      if (!pointerActive && Math.abs(inertia) > 0.5) {
+        delta += inertia * dt;
+        inertia *= Math.exp(-dt * 5.5);
+      } else if (!pointerActive) {
+        inertia = 0;
+      }
+
+      if (delta !== 0) {
+        offset = wrap(offset + delta);
+        apply();
+      }
+      if (speed > 0 || glide !== 0 || Math.abs(inertia) > 0.5 || now < holdUntil) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        last = 0;
+      }
+    };
+
+    const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
+
+    marquee.current = {
+      step(dir: number) {
+        if (cycle <= 0) measure();
+        const count = g.clientWidth < 600 ? 1 : 2;
+        glide += -dir * count * stride;
+        inertia = 0;
+        holdUntil = performance.now() + 1100;
+        wake();
+      },
+      togglePause() {
+        keyPaused = !keyPaused;
+        wake();
+      },
+      wake,
+      measure,
+    };
+
+    measure();
+    document.fonts.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(g);
+    ro.observe(sets[0]);
+
+    const io = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible) wake();
+      else if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+    }, {rootMargin: '160px 0px', threshold: 0});
+    io.observe(g);
+
+    const onVisibility = () => {
+      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; } }
+      else wake();
+    };
+    const onEnter = () => { hovered = true; wake(); };
+    const onLeave = () => { hovered = false; wake(); };
+    const onFocusIn = (e: FocusEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target || !target.matches(':focus-visible')) return;
+      keyFocused = true;
+      g.scrollLeft = 0;
+      if (target !== g && sets[1].contains(target)) {
+        const gRect = g.getBoundingClientRect(), r = target.getBoundingClientRect();
+        if (r.left < gRect.left + 16 || r.right > gRect.right - 16) {
+          const leftInTrack = r.left - tr.getBoundingClientRect().left;
+          offset = wrap(edge - leftInTrack);
+          glide = 0;
+          inertia = 0;
+          apply();
+        }
+      }
+      wake();
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      const next = e.relatedTarget as Node | null;
+      if (!next || !g.contains(next)) { keyFocused = false; wake(); }
+    };
+    const onWheel = (e: WheelEvent) => {
+      const dx = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (!dx) return;
+      e.preventDefault();
+      glide = 0;
+      inertia = 0;
+      offset = wrap(offset - dx);
+      apply();
+      holdUntil = performance.now() + 900;
+      wake();
+    };
+
+    let pid = -1, startX = 0, startY = 0, prevX = 0, prevT = 0, dragged = false;
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pid = e.pointerId;
+      startX = prevX = e.clientX;
+      startY = e.clientY;
+      prevT = performance.now();
+      dragged = false;
+      inertia = 0;
+      if (e.pointerType !== 'mouse') { pointerActive = true; wake(); }
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerId !== pid) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (!dragged) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) { pid = -1; pointerActive = false; wake(); return; }
+        dragged = true;
+        pointerActive = true;
+        glide = 0;
+        setDragging(true);
+        try { g.setPointerCapture(pid); } catch { /* ignore */ }
+        prevX = e.clientX;
+        prevT = performance.now();
+      }
+      const now = performance.now();
+      const stepX = e.clientX - prevX;
+      const instV = (stepX / Math.max(1, now - prevT)) * 1000;
+      inertia = inertia * 0.35 + instV * 0.65;
+      prevX = e.clientX;
+      prevT = now;
+      offset = wrap(offset + stepX);
+      apply();
+    };
+    const endPointer = (e: PointerEvent) => {
+      if (e.pointerId !== pid) return;
+      if (dragged) {
+        if (performance.now() - prevT > 80) inertia = 0;
+        inertia = Math.max(-1800, Math.min(1800, inertia));
+        holdUntil = performance.now() + 900;
+        setDragging(false);
+        try { if (g.hasPointerCapture(pid)) g.releasePointerCapture(pid); } catch { /* ignore */ }
+        movedRecently.current = true;
+        setTimeout(() => { movedRecently.current = false; }, 80);
+      }
+      pid = -1;
+      pointerActive = false;
+      wake();
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    g.addEventListener('mouseenter', onEnter);
+    g.addEventListener('mouseleave', onLeave);
+    g.addEventListener('focusin', onFocusIn);
+    g.addEventListener('focusout', onFocusOut);
+    g.addEventListener('wheel', onWheel, {passive: false});
+    g.addEventListener('pointerdown', onPointerDown);
+    g.addEventListener('pointermove', onPointerMove);
+    g.addEventListener('pointerup', endPointer);
+    g.addEventListener('pointercancel', endPointer);
+    wake();
+
+    return () => {
+      marquee.current = null;
+      if (raf) cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      g.removeEventListener('mouseenter', onEnter);
+      g.removeEventListener('mouseleave', onLeave);
+      g.removeEventListener('focusin', onFocusIn);
+      g.removeEventListener('focusout', onFocusOut);
+      g.removeEventListener('wheel', onWheel);
+      g.removeEventListener('pointerdown', onPointerDown);
+      g.removeEventListener('pointermove', onPointerMove);
+      g.removeEventListener('pointerup', endPointer);
+      g.removeEventListener('pointercancel', endPointer);
+      tr.style.transform = '';
+    };
+  }, [reduced]);
+
+  useLayoutEffect(() => { marquee.current?.measure(); }, [lang]);
+
   const page = (dir: number) => {
+    if (!reduced && marquee.current) { marquee.current.step(dir); return; }
     const g = gallery.current, tile = g?.querySelector('li');
     if (!g) return;
     const gap = parseFloat(getComputedStyle(tile!.parentElement!).columnGap) || 0;
@@ -209,21 +457,38 @@ function App() {
         <div className="shell">
           <header className="head row">
             <div><h2 id="news-heading">{t(news.heading)}</h2><p className="lede">{t(news.intro)}</p></div>
-            <div className="gal-ctl">
-              <button type="button" className="gal-btn" onClick={() => page(-1)} disabled={galleryEnds.start} aria-label={t(news.previous)}><ArrowLeft size={18} strokeWidth={1.8}/></button>
-              <button type="button" className="gal-btn" onClick={() => page(1)} disabled={galleryEnds.end} aria-label={t(news.next)}><ArrowRight size={18} strokeWidth={1.8}/></button>
+            <div className="gal-ctl" onMouseEnter={() => { ctlHover.current = true; marquee.current?.wake(); }} onMouseLeave={() => { ctlHover.current = false; marquee.current?.wake(); }}>
+              <button type="button" className="gal-btn" onClick={() => page(-1)} disabled={reduced && galleryEnds.start} aria-label={t(news.previous)}><ArrowLeft size={18} strokeWidth={1.8}/></button>
+              <button type="button" className="gal-btn" onClick={() => page(1)} disabled={reduced && galleryEnds.end} aria-label={t(news.next)}><ArrowRight size={18} strokeWidth={1.8}/></button>
             </div>
           </header>
         </div>
-        <div className="gallery" ref={gallery} tabIndex={0} aria-label={t(news.label)}>
-          <ul className="gal-track">{news.items.map(item => {
-            const kind = t(item.kind === 'paper' ? news.paper : news.milestone);
-            const kicker = item.date ? <time dateTime={item.date}>{longDate(item.date, en)}</time> : <span className="k" lang={item.venue ? 'en' : undefined}>{item.venue ?? kind}</span>;
-            const body = <>{kicker}<h3>{inline(t(item.title))}</h3><div className="foot"><span>{item.date || item.venue ? kind : ''}</span>{item.url && <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true"/>}</div></>;
-            return <li key={item.title.en}>{item.url
-              ? <a className="tile" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(item.title)} (${newTab})`}>{body}</a>
-              : <div className="tile">{body}</div>}</li>;
-          })}</ul>
+        <div
+          className={'gallery' + (!reduced ? ' is-marquee' : '') + (dragging ? ' is-dragging' : '')}
+          ref={gallery}
+          tabIndex={0}
+          aria-label={t(news.label)}
+          onClickCapture={e => { if (movedRecently.current) { movedRecently.current = false; e.preventDefault(); e.stopPropagation(); } }}
+          onDragStart={e => { if (!reduced) e.preventDefault(); }}
+          onKeyDown={e => {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); page(-1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); page(1); }
+            else if (!reduced && (e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); marquee.current?.togglePause(); }
+          }}
+        >
+          <div className="gal-track" ref={track}>
+            {(reduced ? [1] : [0, 1, 2]).map(copyIdx => {
+              const clone = copyIdx !== 1;
+              return <ul key={copyIdx} className="gal-set" aria-hidden={clone || undefined}>{news.items.map(item => {
+                const kind = t(item.kind === 'paper' ? news.paper : news.milestone);
+                const kicker = item.date ? <time dateTime={item.date}>{longDate(item.date, en)}</time> : <span className="k" lang={item.venue ? 'en' : undefined}>{item.venue ?? kind}</span>;
+                const body = <>{kicker}<h3>{inline(t(item.title))}</h3><div className="foot"><span>{item.date || item.venue ? kind : ''}</span>{item.url && <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true"/>}</div></>;
+                return <li key={item.title.en}>{item.url
+                  ? <a className="tile" href={item.url} target="_blank" rel="noopener noreferrer" tabIndex={clone ? -1 : undefined} aria-label={clone ? undefined : `${t(item.title)} (${newTab})`}>{body}</a>
+                  : <div className="tile">{body}</div>}</li>;
+              })}</ul>;
+            })}
+          </div>
         </div>
       </section>
 
