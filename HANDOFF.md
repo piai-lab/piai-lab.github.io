@@ -6,16 +6,16 @@
 
 ## 当前事实
 
-- 2026-11-30 国内专线部署与前端无损提速（分支 `feat/k8s-deploy-and-site-perf`）：
+- 2026-11-30 国内专线部署与前端无损提速（[PR #18](https://github.com/piai-lab/piai-lab.github.io/pull/18)，已 squash 合并入 `main` `4dd65b4`，广州 K8s、GitHub Pages 与 Vercel 均已同步）：
   - **前端无损提速**（不改 v29 视觉、排版、文案与视频画质）：将 [build-29.mjs](artifacts/ui-prototypes/build-29.mjs) 原先内联进主样式表的 1.7 MB Base64 TTF 字体与中文字体拆分为独立 `.woff2`（`version-29/fonts/` + `version-29/fonts.css`，退休重复的 `version-29/cjk-fonts.css`，`make-cjk-subset.mjs` 同步直出 `.woff2`），主阻塞 CSS 由 **1,818.6 KB 降至 18.6 KB**（Gzip 传输仅 **~5.0 KB**）；英文默认态不下载 75.9 KB 中文字体（仅 `?lang=zh` 或切中文时按 `unicode-range` 自动拉取）；补齐首屏字体与响应式海报图 `<link rel="preload">` 及 `<script defer>`；7 张未转码 RGB PNG 肖像在 v29 构建侧对齐为 Q92 WebP（4.79 MB 降至 363 KB，`discovery-data.json` 保持未动以兼容历史构建）。
-  - **广州 K8s + 10.31.0.1 专线网关 + 雷池 WAF 正式切流上线**（见 [deploy/k8s/README.md](deploy/k8s/README.md)）：阿里云 DNS `@` 与泛解析 `*` 已切至广州电信千兆专线 `183.6.47.156`（经雷池 WAF `10.16.4.173` / 内网 `10.16.0.88` 卸载 HTTP/2 TLS → `10.31.0.1` `nginx-proxy` 五节点上游池 `k8s_piailab_site` + 本地磁盘热备 `/opt/nginx/webroot/html/_piailab_fallback` → `alauda-global` 集群 `hy` 命名空间 `Deployment/ymy-piailab-site` 跨节点 3 副本，`NodePort: 30805`）。雷池 WAF 已更新包含 `piailab.cn` 与原有全部 31 个域名的 Let's Encrypt 证书（有效期至 `2027-02-28`）。公网实测 `https://piailab.cn/` 严格证书校验通过（`SSL certificate verify ok`、`HTTP/2 200`），国内全链路耗时约 **142ms**（TTFB 43–122ms，原 Vercel 约 1.75s）；阿里云额外保留 `境外 -> 216.198.79.1` 使 Vercel 兼做海外节点与热备源。
+  - **广州 K8s + 10.31.0.1 专线网关 + 雷池 WAF 正式切流上线**（见 [deploy/k8s/README.md](deploy/k8s/README.md)）：阿里云 DNS `piailab.cn`（`@`）`默认` 线路与泛解析 `*` 已指向广州电信千兆专线 `183.6.47.156`（经雷池 WAF `10.16.4.173` / 转发源 `10.16.0.88` 卸载 HTTP/2 TLS → `10.31.0.1` `nginx-proxy` 五节点上游池 `k8s_piailab_site` + 本地磁盘热备 `/opt/nginx/webroot/html/_piailab_fallback` → `alauda-global` 集群 `hy` 命名空间 `Deployment/ymy-piailab-site` 跨节点 3 副本，`NodePort: 30805`）；`@` `境外` 线路指向 `216.198.79.1`（Vercel），`www` 保持指向 Vercel CNAME，兼做海外就近访问、Vercel 证书自动续期与异构热备源。雷池 WAF 已更新包含 `piailab.cn` 与原有全部 31 个域名的 Let's Encrypt 证书（有效期至 `2027-02-28`）。公网实测国内全链路耗时约 **142ms**（TTFB 43–122ms，原 Vercel 约 1.75s），严格证书校验通过（`SSL certificate verify ok`、`HTTP/2 200`）。
 
 - 2026-11-28 文案修订（分支 `fix/site-scaling-discovery`）：按创始人裁决，首屏标题由 “Towards autonomous science / 迈向自主科学” 改为 **Scaling Discovery**（中英文相同、只用英文），第二节由 “Autonomous scientific discovery / 自主科学发现” 改为 **Research agents / 科研智能体**；「自主科学」类措辞整体撤销。改动字符串：首屏标题与副句、文档 title 与 meta description（含 `build-25.mjs` 静态 title/meta）、基础设施与科研智能体两节导语、新闻 “Founded πAI Lab” 一条、科研智能体演示的无障碍标签与说明行、刘灶渠个人页的相关描述。v25 布局、视觉与动效未改；`docs/` 由 `build-25.mjs --production` 重新生成。其它成员个人页未动。
 - 2026-11-28 第二次文案对齐（分支 `fix/site-final-wording`）：创始人改定首篇推文终稿后，首屏副句与 meta description 改为终稿使命句「致力构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现」（英文 “To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine”），与 GitHub 组织主页一致。终稿删去了「坚持基础设施先行」，AGENTS.md 相应更新。手机菜单与联系句已在 PR #14 更新。
 
 - 历史上线：`feat/lab-v21-design-handoff` 经 [PR #7](https://github.com/piai-lab/piai-lab.github.io/pull/7) squash 合并入 main；push 到 main 即触发 Pages workflow 与 Vercel 生产部署。回退用 revert 合并提交。续接时先核对 `git status --short`、`git log -3 --oneline`。
 - 现行生产源码为 `artifacts/ui-prototypes/version-29/`（2026-11-28 起，见下方「第 29 版」）；v25 为上一版生产，v22 为更早的历史基准。20/21/22 页面设计未改。发布状态以对应 PR、main 提交的 Pages workflow 与 Vercel 部署为准，不将本地构建当作线上证据。
-- GitHub Pages 与 Vercel（piailab.cn）都直接发布已提交的 `docs/`。正式构建为 `pnpm build:site` / `node artifacts/ui-prototypes/build-29.mjs --production`，输出首页、带内容哈希的 assets、第三方许可、404 与三个个人页；不发布 preview、baseline 或截图。Vercel 跳过依赖安装/重建。不要手改生成产物。
+- 广州 K8s（`piailab.cn` 国内默认线路）、Vercel（`piailab.cn` 境外线路 / `www.piailab.cn` 热备）与 GitHub Pages（`piai-lab.github.io`）共用仓库内同一份已提交的 `docs/`。正式构建为 `pnpm build:site` / `node artifacts/ui-prototypes/build-29.mjs --production`，输出首页、带内容哈希的 assets（含独立 `.woff2` 字体与 WebP 肖像）、第三方许可、404 与三个个人页；不发布 preview、baseline 或截图。国内广州集群通过 `pnpm deploy:k8s` 发布镜像与网关热备，Vercel 跳过依赖安装/重建并在合并 `main` 后自动发布。不要手改生成产物。
 - 默认 `node artifacts/ui-prototypes/build-29.mjs` 只生成 `version-29/preview/`，该目录已忽略；`build-25.mjs` 只用于回看 v25，带 `--production` 会用 v25 覆盖 `docs/`。历史 `build-21.mjs` / `build-22.mjs` 仅生成历史原型，不再写生产目录。其余历史草稿保留，不能整目录 stage。
 
 
@@ -24,7 +24,7 @@
 - 用户 2026-11-28 批准首屏以下的 `version-30/home-apple` 原型（「可以的」），定「默认全英」，随后授权「提交并上线」（含提交、PR、合并与部署）。分支 `feat/site-v29`，从 `origin/main`（`785f579`）开出。
 - 首屏：「倍增」玻璃细胞分裂视频 + 一行 Scaling Discovery + 两个按钮（用户选定 D）。首屏以下：苹果产品页式，使命四行配玻璃 π；研究为三层玻璃塔，科研智能体、模型、基础设施各一句；作品为四张玻璃底座卡片；动态为左右滑动卡片，只有日期或会议与标题；团队为彩色圆形照片和姓名；结尾为邀请句、邮箱、一句机构介绍，页脚保留备案号。无序号、无图注、无框图，首屏以下不自动播放动效。
 - 语言：只有 `?lang=zh` 显示中文，其余一律英文（含中文浏览器）。首帧语言脚本在 `build-29.mjs`。英文使命沿用已定译法；英文结尾邀请句为「Join us in driving a leap in the scale of scientific discovery」（新译，用户未逐字审）。只做浅色。
-- 源码：`version-29/app.tsx`、`content.ts`（全部中英文案、链接与备案号）、`site.css`、`hero.tsx`/`hero.css`、`media/`（首屏视频与海报、`glass/` 玻璃图）、`cjk-fonts.css`（中文字体子集，改中文文案后用 `make-cjk-subset.mjs` 重生成）。玻璃图由 `version-30/home-a-glass` 等原型渲染，原型目录未入库。
+- 源码：`version-29/app.tsx`、`content.ts`（全部中英文案、链接与备案号）、`site.css`、`hero.tsx`/`hero.css`、`media/`（首屏视频与海报、`glass/` 玻璃图、`portraits/` 7 张 PNG 肖像的 Q92 WebP 转换产物）、`fonts.css` 与 `fonts/`（从 `discovery-fonts.css` 无损拆分的 `Inter` 分段 WOFF2，以及 `noto-sans-sc-v29.woff2` 中文字体子集；改中文文案后运行 `make-cjk-subset.mjs` 直接重生成 `.woff2`，原内联 `cjk-fonts.css` 已于 PR #18 退休）。玻璃图由 `version-30/home-a-glass` 等原型渲染，原型目录未入库。
 - 构建与浏览器检查在实验室服务器上跑（本机不跑 node/Chrome）。上线前检查：1440×900、390×844 中英文逐区块截图，820、1920 宽英文；无横向溢出、无控制台错误、无缺字（只用 Inter 与 Noto Sans SC），正式站 33 个资源链接与三个个人页均 200。只测了无头 Chrome，未测 Safari 与真机。
 - `docs/assets` 删除了 7 个已无引用的 v25 文件（旧 app/site 与两张图）；`docs/` 其余手放文件（brand、news、products、team、vision 等）保留未动。
 - 未做：「了解研究体系」等子页面（原型里的入口暂未上站）；ECDD 英文全称与发表处待补。
@@ -125,8 +125,12 @@ python3 -m http.server 4318 --bind 127.0.0.1 --directory artifacts/ui-prototypes
 
 ## 官网内个人页
 
-个人页唯一维护源为 `client/public/people/<slug>/`（`zaoqu-liu`、`yushuai-wu`、`ronghao-chen`）。`scripts/build-founder-profile.mjs` 导出唯一复制/返回链接适配函数，供 v25 正式构建与隔离预览使用；直接运行脚本只生成 `docs/people/`。历史 21/22 构建显式调用该函数生成各自预览链接，不再隐式写生产。团队卡片站内链接由 `version-25/app.tsx` 的 `onSite` 映射决定。源站文案、布局、动效及原 `zaoqu-liu.github.io` 仓库保持不动。
+个人页唯一维护源为 `client/public/people/<slug>/`（`zaoqu-liu`、`yushuai-wu`、`ronghao-chen`）。`scripts/build-founder-profile.mjs` 导出唯一复制/返回链接适配函数，供 v29（及历史 v25）正式构建与隔离预览使用；直接运行脚本只生成 `docs/people/`。历史 21/22 构建显式调用该函数生成各自预览链接，不再隐式写生产。团队卡片站内链接由 `version-29/app.tsx` 的 `onSite` 映射决定。源站文案、布局、动效及原 `zaoqu-liu.github.io` 仓库保持不动。
 
 ## 后续维护
 
-v25 已获批准发布，沿用上述正式构建入口。v23 整体与 v24 布局保持历史拒绝状态，不再进入上线队列。后续设计修改仍须遵守 AGENTS.md；回退发布通过 revert 对应合并提交，不运行旧构建器覆盖生产。
+v29 为现行生产版本（PR #17 上线，PR #18 完成无损提速与广州 K8s 部署接入）。日常更新流程：
+1. 修改 `artifacts/ui-prototypes/version-29/` 源码（若修改中文文案或人员中文名，先运行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新 `fonts/noto-sans-sc-v29.woff2`）；
+2. 运行 `pnpm build:site` 生成 `docs/` 并在真实浏览器核验中英文与多视口表现；
+3. 运行 `pnpm deploy:k8s` 滚动更新广州 K8s `hy/ymy-piailab-site` 与 `10.31.0.1` 本地静态热备，并通过语义分支创建 PR 合并入 `main` 同步更新 GitHub Pages 与 Vercel。
+后续设计修改仍须遵守 [AGENTS.md](AGENTS.md)；回退发布通过 revert 对应合并提交并重新执行 `pnpm deploy:k8s`，不运行旧构建器覆盖生产。

@@ -57,5 +57,6 @@
 - 用现有 React、Radix、Lucide、Three.js 等 owner 完成适配，不另造标准控件状态机、主题系统或动效平台。不要靠重复 CSS 覆盖不断修补全站一致性。
 - 视觉判断必须回到真实浏览器：检查全页、深浅主题、中英文、桌面和窄屏，以及动态图形的多个时刻。至少核对阅读层级、换行、溢出、裁切、图文重叠、焦点、导航、链接和减少动态；构建不能替代这些证据。
 - 不默认给用户多套粗糙方向。没有真实产品分叉时，完成一个有判断力、可操作、可直接审阅的候选；不要用“顶级”“大师级”的自评替代实际效果。
-- 分支使用 `feat/`、`fix/`、`refactor/` 等语义前缀，不使用 `codex/`。只提交任务相关文件；推送必须创建或复用对应 PR。推送授权不等于合并或部署授权。
+- 分支使用 `feat/`、`fix/`、`refactor/`、`docs/` 等语义前缀，不使用 `codex/`。只提交任务相关文件；推送必须创建或复用对应 PR。推送授权不等于合并或部署授权。
+- 生产部署采用同一份预构建 `docs/` 静态产物（`pnpm build:site` 生成，无第二套前端构建）：`piailab.cn` 中国大陆默认线路走广州千兆专线（雷池 WAF → `10.31.0.1` 网关及本地磁盘热备 → 广州 K8s `hy/ymy-piailab-site` 3 副本，通过 `pnpm deploy:k8s` 发布）；`piailab.cn` 境外线路、`www.piailab.cn`（Vercel）与 `piai-lab.github.io`（GitHub Pages）在 PR 合并入 `main` 后自动同步部署（详见 [deploy/k8s/README.md](deploy/k8s/README.md) 与 [HANDOFF.md](HANDOFF.md)）。
 - 完成时给可打开的结果、关键变化、实际验证范围与未跨过的边界。后续状态仅更新 [HANDOFF.md](HANDOFF.md)，不要另建并列交接账本。

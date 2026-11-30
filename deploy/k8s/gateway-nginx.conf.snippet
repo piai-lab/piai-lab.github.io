@@ -21,8 +21,8 @@ server {
     tcp_nodelay on;
 
     server_name piailab.cn www.piailab.cn;
-    ssl_certificate /etc/letsencrypt/live/piailab.cn/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/piailab.cn/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/piailab-root/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/piailab-root/privkey.pem;
 
     if ($host = www.piailab.cn) {
         return 301 https://piailab.cn$request_uri;
