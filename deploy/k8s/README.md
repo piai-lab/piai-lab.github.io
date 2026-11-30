@@ -18,23 +18,29 @@
    - `main` 分支自动同步 GitHub Pages（`piai-lab.github.io`）与 Vercel（`216.198.79.1`）。
    - 阿里云 DNS 配置 `境外 -> 216.198.79.1` 服务海外访客并保持 Vercel 证书自动续期，`默认 -> 183.6.47.156` 服务国内直连。
 
-## 日常一键发布
+## 日常更新与发布流程
 
-```sh
-pnpm build:site
-pnpm deploy:k8s
-```
-
-`deploy-site.mjs` 会自动从集群 `hy/regcred` 读取镜像仓库凭据，完成镜像构建推送、K8s 零停机滚动更新及 `10.31.0.1` 本地热备目录原子替换。
-
-## 首次切流与 HTTPS 证书签发步骤
-
-1. **阿里云云解析 DNS 切换解析**：
-   - 将第 3 行 `www`（`CNAME`）切换为「暂停」（使其自动命中第 2 行已启用的泛解析 `* -> 183.6.47.156`）。
-   - 将第 4 行 `@`（`A` 记录，默认线路）记录值从 `216.198.79.1` 修改为 `183.6.47.156`（TTL 保持 `10分钟` 或调整为免费最低档）。
-   - **注意**：`10.31.0.1` 上的 `certbot` 每日自动续期使用 Let's Encrypt `HTTP-01`（验证节点位于欧美境外）。保持 `默认` 线路直接解析至 `183.6.47.156`（与泛解析 `*` 一致），可使 `0 2 * * *` 自动续期永久免维护；若单独将 `境外` 解析请求来源分流至 Vercel，则需改用阿里云 DNS API 的 `DNS-01` 插件续签证书。
-2. **扩签 `piailab.cn` 根域名证书**（DNS 生效后在 `root@10.31.0.1` 执行一次）：
+1. **生成静态产物**：
    ```sh
-   bash /opt/nginx/issue-root-cert.sh
+   pnpm build:site
    ```
-   后续每天凌晨 2 点由主机现有 `crontab` 自动检查续签并热重载 `nginx-proxy`。
+   （若修改了中文文案或人员姓名，先执行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新中文字体子集。）
+2. **发布至广州 K8s 与 `10.31.0.1` 网关热备**：
+   ```sh
+   pnpm deploy:k8s
+   ```
+   `deploy-site.mjs` 会自动从集群 `hy/regcred` 读取镜像仓库凭据，通过内网构建节点推送镜像、触发 K8s 3 副本零停机滚动更新，并原子替换 `10.31.0.1:/opt/nginx/webroot/html/_piailab_fallback` 磁盘热备目录。
+3. **同步 Vercel 与 GitHub Pages**：
+   将更新后的源码与 `docs/` 提交至特性分支，创建 PR 并 squash 合并入 `main`，GitHub Actions 与 Vercel 即自动完成同步发布。
+
+## 现网 DNS 与 HTTPS 证书维护说明
+
+1. **阿里云云解析 DNS 现行路由**：
+   - `@`（`A` 记录，`默认` 线路）→ `183.6.47.156`（广州电信千兆专线，承载国内主流量）
+   - `@`（`A` 记录，`境外` 线路）→ `216.198.79.1`（Vercel 全球边缘节点，承载海外流量并保持 Vercel 侧证书自动续期；广州线路维护时可将 `默认` 临时切至该 IP 兜底）
+   - `*`（`A` 记录，`默认` 线路）→ `183.6.47.156`（承载 `ai4snews`、`omnimind`、`omnischolar`、`omniknowledge`、`euler` 等各子域名）
+   - `www`（`CNAME` 记录，`默认` 线路）→ `f58ff39f36a8c1e4.vercel-dns-017.com`（由 Vercel 自动托管证书与响应）
+
+2. **雷池 WAF 与 `10.31.0.1` 证书续期（当前有效期至 `2027-02-28`）**：
+   - 外层 TLS 由雷池 SafeLine WAF（`https://10.16.4.173` → `网站防护` → `防护站点管理` → `Nginx服务器https`）终止，当前挂载的证书对应 `10.31.0.1:/opt/nginx/certs/live/wisdomeyes.cn/{fullchain.pem,privkey.pem}`（包含 `piailab.cn` 及全部 31 个 `*.piailab.cn` / `*.wisdomeyes.cn` 子域名）。
+   - 到期前续签时：因 `@` 的 `境外` 线路指向 Vercel 且外层 80 端口由 WAF 托管，裸域名 `piailab.cn` 在 `10.31.0.1` 续签需使用 Let's Encrypt `DNS-01`（`_acme-challenge.piailab.cn` TXT 验证），续签生成新 `fullchain.pem` 与 `privkey.pem` 后同步上传至雷池 WAF `https://10.16.4.173` 的 `Nginx服务器https` 站点证书配置即可（保留旧证书在下拉框内可随时一键回退）。
