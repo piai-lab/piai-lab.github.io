@@ -6,6 +6,11 @@
 
 ## 当前事实
 
+- 2026-11-30 新增团队成员赖柯兆（分支 `feat/add-kezhao-lai`，提交并创建 PR）：
+  - 在 `artifacts/ui-prototypes/discovery-data.json` 的 `members` 末尾（`郑蓉峰 / Rongfeng Zheng` 之后）新增 `赖柯兆 / Kezhao Lai`，头像为 `client/public/team/kezhao.webp`（900×1125 WebP，按团队头像风格生成并嵌入 `assets`）；暂不设置职位及站内个人主页。
+  - 运行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新 `artifacts/ui-prototypes/version-29/fonts/noto-sans-sc-v29.woff2`（263 字符，75,020 bytes），再运行 `node artifacts/ui-prototypes/build-29.mjs --production` 生成 `docs/`，产物为 `app-5d86d5bc246b9056.js`、`site-cfdbba856230899f.css`、`noto-sans-sc-v29-KVQTNLZS.woff2` 与 `portrait-06ba0ebbac96c2bd.webp`（`portraitCount: 17`）。
+  - 本机无头 Chrome 1440×1100 验证 `docs/` 英文默认页与 `?lang=zh` 中文页的 `#team` 区块均正常渲染 `Kezhao Lai` / `赖柯兆` 及新头像，未发现破图或缺字；合并与线上部署待维护者审核 PR 后进行。
+
 - 2026-11-30 人物资料更新（分支 `fix/profile-citations-collaborators`，基于 SSH 拉取的 `main` `045bd42`；用户确认资料后授权 push，按规范提交、推送并创建对应 PR；合并与生产部署不在本次授权范围，实际提交与 PR 状态以 GitHub 和会话交付为准）：
   - 按用户确认，将陈镕浩个人页 `client/public/people/ronghao-chen/index.html` 的中英文 Google Scholar 被引数从 698 更新为 800、H-index 从 14 更新为 16，日期改为 2026-11-30；指标由用户提供，未另行联网核验。
   - 共享人物数据移除 Qizhen Lan，在 Huacan Wang 后加入张硕 / Shuo Zhang（中文名由用户后续确认），合作者仍为 6 位；头像使用用户提供的 480×640 原始 PNG，嵌入 assets 后由现行构建外置，原字节一致。未提供职位与单位，因此不补写；沿用原有中英文姓名渲染，无组件行为改动。其他人物资料不变。
