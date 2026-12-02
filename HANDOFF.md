@@ -6,6 +6,10 @@
 
 ## 当前事实
 
+- 2026-12-02 合并 PR #22（新增团队成员赖柯兆）与 PR #9（新增闫明阳个人主页 `/people/mingyang-yan/`）：
+  - PR #22 已 squash 合并入 `main`（`5243143`）。
+  - PR #9 原基于 v22 且存在冲突；合并入 `main` 时保留 `client/public/people/mingyang-yan/` 源码，丢弃过时的 v22 原型改动，在 `artifacts/ui-prototypes/version-29/app.tsx` 的 `onSite` 映射中接入 `'Mingyang Yan': 'mingyang-yan'`，并重新运行 `pnpm build:site` 更新 `docs/`（现含四个站内个人主页）。
+
 - 2026-11-30 新增团队成员赖柯兆（分支 `feat/add-kezhao-lai`，提交并创建 PR）：
   - 在 `artifacts/ui-prototypes/discovery-data.json` 的 `members` 末尾（`郑蓉峰 / Rongfeng Zheng` 之后）新增 `赖柯兆 / Kezhao Lai`，头像为 `client/public/team/kezhao.webp`（900×1125 WebP，按团队头像风格生成并嵌入 `assets`）；暂不设置职位及站内个人主页。
   - 运行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新 `artifacts/ui-prototypes/version-29/fonts/noto-sans-sc-v29.woff2`（263 字符，75,020 bytes），再运行 `node artifacts/ui-prototypes/build-29.mjs --production` 生成 `docs/`，产物为 `app-5d86d5bc246b9056.js`、`site-cfdbba856230899f.css`、`noto-sans-sc-v29-KVQTNLZS.woff2` 与 `portrait-06ba0ebbac96c2bd.webp`（`portraitCount: 17`）。

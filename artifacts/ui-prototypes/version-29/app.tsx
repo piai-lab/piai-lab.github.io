@@ -20,7 +20,7 @@ const plates: Record<string, string> = {omniknowledge: omniknowledgePlate, omnis
 // Where each layer's plate sits in stack.jpg, top to bottom (percent of the picture's height).
 const layerY = [19, 47, 75];
 // Team members whose personal pages live under /people/<slug>/
-const onSite: Record<string, string> = {'Zaoqu Liu': 'zaoqu-liu', 'Ronghao Chen': 'ronghao-chen', 'Yushuai Wu': 'yushuai-wu'};
+const onSite: Record<string, string> = {'Zaoqu Liu': 'zaoqu-liu', 'Ronghao Chen': 'ronghao-chen', 'Yushuai Wu': 'yushuai-wu', 'Mingyang Yan': 'mingyang-yan'};
 // Portraits whose source photo is wider than a head-and-shoulders crop.
 const portraitCrop: Record<string, React.CSSProperties> = {'/team/collaborators/liu-jingping.png': {['--z' as string]: 1.8, ['--o' as string]: '49% 27%'}};
 
