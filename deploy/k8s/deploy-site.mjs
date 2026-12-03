@@ -48,8 +48,12 @@ try {
   execFileSync('ssh', ['-o', 'BatchMode=yes', buildHost, `mkdir -p ${remoteBuildDir}`], {stdio: 'inherit'});
   execFileSync('scp', ['-q', relTar, `${buildHost}:${remoteBuildDir}/ctx.tar.gz`], {cwd: root, stdio: 'inherit'});
 
+  // The credentials travel inside the script on stdin, never in the remote command line (other users of the build host can read process lists).
+  const shq = (v) => `'${v.replace(/'/g, "'\\''")}'`;
   const remoteScript = [
     'set -euo pipefail',
+    `HARBOR_USER=${shq(harborUser)}`,
+    `HARBOR_PASS=${shq(harborPass)}`,
     `cd ${remoteBuildDir}`,
     'tar -xzf ctx.tar.gz',
     `printf '%s' "$HARBOR_PASS" | docker login ${registry} -u "$HARBOR_USER" --password-stdin >/dev/null`,
@@ -58,7 +62,7 @@ try {
     `docker push ${imageLatest}`,
     `rm -rf ${remoteBuildDir}`,
   ].join('\n');
-  const res = spawnSync('ssh', ['-o', 'BatchMode=yes', buildHost, `HARBOR_USER='${harborUser.replace(/'/g, "'\\''")}' HARBOR_PASS='${harborPass.replace(/'/g, "'\\''")}' bash -s`], {
+  const res = spawnSync('ssh', ['-o', 'BatchMode=yes', buildHost, 'bash -s'], {
     input: remoteScript,
     stdio: ['pipe', 'inherit', 'inherit'],
   });
