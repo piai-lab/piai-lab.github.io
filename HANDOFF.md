@@ -33,12 +33,32 @@
 - 2026-11-28 第二次文案对齐（分支 `fix/site-final-wording`）：创始人改定首篇推文终稿后，首屏副句与 meta description 改为终稿使命句「致力构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现」（英文 “To build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine”），与 GitHub 组织主页一致。终稿删去了「坚持基础设施先行」，AGENTS.md 相应更新。手机菜单与联系句已在 PR #14 更新。
 
 - 历史上线：`feat/lab-v21-design-handoff` 经 [PR #7](https://github.com/piai-lab/piai-lab.github.io/pull/7) squash 合并入 main；push 到 main 即触发 Pages workflow 与 Vercel 生产部署。回退用 revert 合并提交。续接时先核对 `git status --short`、`git log -3 --oneline`。
-- 现行生产源码为 `artifacts/ui-prototypes/version-29/`（2026-11-28 起，见下方「第 29 版」）；v25 为上一版生产，v22 为更早的历史基准。20/21/22 页面设计未改。发布状态以对应 PR、main 提交的 Pages workflow 与 Vercel 部署为准，不将本地构建当作线上证据。
-- 广州 K8s（`piailab.cn` 国内默认线路）、Vercel（`piailab.cn` 境外线路 / `www.piailab.cn` 热备）与 GitHub Pages（`piai-lab.github.io`）共用仓库内同一份已提交的 `docs/`。正式构建为 `pnpm build:site` / `node artifacts/ui-prototypes/build-29.mjs --production`，输出首页、带内容哈希的 assets（含独立 `.woff2` 字体与 WebP 肖像）、第三方许可、404 与三个个人页；不发布 preview、baseline 或截图。国内广州集群通过 `pnpm deploy:k8s` 发布镜像与网关热备，Vercel 跳过依赖安装/重建并在合并 `main` 后自动发布。不要手改生成产物。
-- 默认 `node artifacts/ui-prototypes/build-29.mjs` 只生成 `version-29/preview/`，该目录已忽略；`build-25.mjs` 只用于回看 v25，带 `--production` 会用 v25 覆盖 `docs/`。历史 `build-21.mjs` / `build-22.mjs` 仅生成历史原型，不再写生产目录。其余历史草稿保留，不能整目录 stage。
+- 现行生产源码为 `artifacts/ui-prototypes/version-32/`（见下方「第 32 版」；分支 `feat/site-v32` 合并并发布之前，线上仍是 v29）；v29 为上一版生产（2026-11-28 起，单页，见「第 29 版」），v25、v22 为更早的历史。20/21/22 页面设计未改。发布状态以对应 PR、main 提交的 Pages workflow 与 Vercel 部署为准，不将本地构建当作线上证据。
+- 广州 K8s（`piailab.cn` 国内默认线路）、Vercel（`piailab.cn` 境外线路 / `www.piailab.cn` 热备）与 GitHub Pages（`piai-lab.github.io`）共用仓库内同一份已提交的 `docs/`。正式构建为 `pnpm build:site` / `node artifacts/ui-prototypes/build-32.mjs --production`，输出五个页面（`/`、`/work/`、`/news/`、`/blog/`、`/team/`，都是目录形式的 `index.html`）、带内容哈希的 assets、第三方许可、404 与四个个人页；不发布 preview、baseline 或截图。国内广州集群通过 `pnpm deploy:k8s` 发布镜像与网关热备，Vercel 跳过依赖安装/重建并在合并 `main` 后自动发布。不要手改生成产物。
+- 默认 `node artifacts/ui-prototypes/build-32.mjs` 只生成 `.build-preview/site-32/`（`.build-preview/` 与 `.build-test/` 已忽略）。`build-29.mjs`、`build-25.mjs`、`build-22.mjs`、`build-21.mjs` 是历史构建器：只生成各自的历史预览，带 `--production` 一律直接拒绝并指向 build-32（v32 起，取代此前「build-25 带 `--production` 会覆盖 `docs/`」的说法）。其余历史草稿保留，不能整目录 stage。
 
 
-## 第 29 版（2026-11-28，现行生产）
+## 第 32 版（现行生产，取代 v29）
+
+- 创始人批准的多页重设计。源码 `artifacts/ui-prototypes/version-32/`，构建器 `artifacts/ui-prototypes/build-32.mjs`（`pnpm build:site` 调用它）。本文按 v32 发布后的状态写；分支 `feat/site-v32`（从 `origin/main` 开出）合并并发布之前，线上仍是 v29。
+- 站点结构：首页 = 首屏玻璃视频 + 使命（标志图）+ 三层图（基础设施—世界模型—科研智能体，一束光上升、成果回流）；Work、News、Blog、Team 各为独立页面，页脚是社交条（微信、小红书、X、GitHub）。Work 页五个产品，OmniMind 排第一。Team 页突出创始人，成员显示职位、合作者显示单位（未提供的不补）。贺福初院士只在文字里提及，不做人物卡、不放链接（创始人 2026-12-02 裁决，取代此前整卡链接 π-HuB 页面的约定）。视觉：一套浅色语言，玻璃只在首屏视频里用（细则见 [AGENTS.md](AGENTS.md)「视觉品味」）。
+- 源码约定（构建器依赖它，违反时构建失败并逐条列出，不写任何文件）：五个页面是源码根目录的 `index/work/news/blog/team.html`，用静态 `<link>`/`<script>` 与相对地址；站内页面链接写 `index.html` / `work.html` 等，构建器改写为目录地址；对 `assets/`、`vendor/` 下文件的引用一律是以 `assets/` 或 `vendor/` 开头的整串字面量（不拼接）；个人页链接写根路径 `/people/<slug>/?lang=<en|zh>&theme=light`；不用 `document.write`、ES 模块、CDN 或运行时 fetch；页面判断逻辑不拿页面文件名做比较。源码文件直接从文件夹打开也能用。开发说明在本地的 `version-32/README-dev.md`（git 排除，不发布）。
+- 语言：默认英文，只有 URL 带 `?lang=zh` 才显示中文（不用 localStorage、cookie、`navigator.language`）。每页 `<head>` 在任何样式表之前有逐字固定的首帧脚本（`build-32.mjs` 的 `FIRST_FRAME`，构建器不压缩它、逐页检查位置），CSS 以 `html[lang="zh-CN"]` 区分中文排版。所有中英文案在 `content.js` 的一张表里（每条 `{en, zh}`）。构建器给每页加 canonical 与 hreflang（`en` 与 `x-default` 指向页面本身，`zh-CN` 指向页面加 `?lang=zh`）。
+- 中文字体：只有一个子集文件 `assets/fonts/noto-sans-sc-subset.woff2`，在 `site.css` 里用 CJK `unicode-range` 声明，所以英文页面不下载；不得 preload。旁边的 `assets/fonts/noto-sans-sc-subset.chars.txt` 记录它覆盖的全部字符（只做检查，不发布）。改了中文文案或人名之后重新生成两者：`node artifacts/ui-prototypes/version-32/tools/make-cjk-subset.mjs`（生成器随源码入库，不发布）；漏字时 `build-32` 会报出缺哪些字及其所在文件并失败。字体许可（SIL OFL 1.1）已写进 `THIRD_PARTY_NOTICES.txt`。页脚备案号「粤ICP备2026125776号」在英文页也显示，属于 CJK 文字。
+- 构建器做的事：从页面出发发现文件（不扫目录），把引用改成根路径并按内容哈希命名（自底向上），esbuild 压缩 CSS/JS，加 canonical / hreflang / Open Graph / Twitter 标签，页面写成 `<目录>/index.html`，再对写出的树自检：`assets/` 恰好等于清单；链接与资源爬检（每个 href/src/url 都落在树内，外链须在 `build-32.mjs` 的 `ALLOWED_EXTERNAL_HOSTS` 里并逐条打印）；CJK 字符都在子集里；不含内网地址、主机名、密钥名、家目录路径或开发工具名。`docs/` 里手放的文件保留，`docs/assets/` 由构建器独占。
+- 构建、预览与验证（本机不开浏览器）：
+  - `pnpm build:site:preview` 或 `node artifacts/ui-prototypes/build-32.mjs [--out .build-test/<名字>]` 生成预览树（`--out` 只能在 `.build-test/` 或 `.build-preview/` 里，`--src` 可指向另一份源码）。已构建的树用根路径，不能直接双击打开，要在服务器根目录下访问。
+  - 截图核验用仅存于本地、不入库的开发工具（不写进任何站点文件）：既能直接截源码页面，也能把已构建的树当站点根目录来截（页面按目录地址访问）。
+  - `pnpm build:site` 才写 `docs/`；自检不过则不写。
+- 发布（三个目标，同一份 `docs/`）：
+  1. `pnpm build:site`，提交源码与 `docs/`，走语义分支与 PR，squash 合并入 `main`；GitHub Pages（`piai-lab.github.io`）与 Vercel（`piailab.cn` 境外线路、`www.piailab.cn`）随即自动发布，Vercel 不重建，直接用 `docs/`。
+  2. 广州 K8s 与网关热备（`piailab.cn` 国内默认线路）**手动**：`pnpm deploy:k8s`。需要 `KUBECONFIG` 指向实验室集群配置（脚本用 kubectl 读取镜像仓库凭据并滚动更新）；默认的构建机 ssh 别名在本机不存在时，设 `PIAILAB_BUILD_HOST` 为可用的 ssh 目标，网关与镜像仓库地址也可用 `PIAILAB_GATEWAY_HOST`、`PIAILAB_REGISTRY` 覆盖，细节见 [deploy/k8s/README.md](deploy/k8s/README.md)。镜像标签前缀取自 `package.json` 里 `build:site` 的 `build-<N>.mjs`（现为 `v32-…`）。
+  3. 不要在 `docs/` 上手改生成物；回退用 revert 合并提交，再重新执行 `pnpm deploy:k8s`，不运行历史构建器。
+- nginx（`deploy/k8s/nginx.conf`）为多页做了两处调整：HTML 一律 `no-cache`（页面引用的哈希文件随每次发布整体替换，不能让旧页面指向已不存在的文件），目录页不带斜杠时返回相对地址的 301（`absolute_redirect off`）。`/assets/` 仍是 `immutable`。从旧单页站来的链接 `/#work`、`/#news`、`/#team`、`/#people`、`/#research` 由首页的内联脚本转到对应页面（保留查询串）。
+- 已知缺口：ICP 备案号在英文页也用到 CJK 字，如果它落在子集的 `unicode-range` 里，英文页也会下载中文字体（体积以子集大小为准）；是否给 `.foot-icp` 单独指定字体由源码方决定。构建器不核对 woff2 里实际有哪些字（只核对字符清单）。
+- 已有 `docs/` 里遗留的 `brand/`、`news/`、`team/`、`products/`、`vision/` 等手放目录未处理：其中 `news/`、`team/` 现在同时是新页面所在目录，旧图片仍可按原地址访问；没有 `index.html` 的目录（如 `/products/`）在 nginx 上会返回 403 而不是 404（未测，据配置推断）。
+
+## 第 29 版（2026-11-28，上一版生产，已由 v32 取代）
 
 - 用户 2026-11-28 批准首屏以下的 `version-30/home-apple` 原型（「可以的」），定「默认全英」，随后授权「提交并上线」（含提交、PR、合并与部署）。分支 `feat/site-v29`，从 `origin/main`（`785f579`）开出。
 - 首屏：「倍增」玻璃细胞分裂视频 + 一行 Scaling Discovery + 两个按钮（用户选定 D）。首屏以下：苹果产品页式，使命四行配玻璃 π；研究为三层玻璃塔，科研智能体、模型、基础设施各一句；作品为四张玻璃底座卡片；动态为左右滑动卡片，只有日期或会议与标题；团队为彩色圆形照片和姓名；结尾为邀请句、邮箱、一句机构介绍，页脚保留备案号。无序号、无图注、无框图，首屏以下不自动播放动效。
@@ -144,12 +164,12 @@ python3 -m http.server 4318 --bind 127.0.0.1 --directory artifacts/ui-prototypes
 
 ## 官网内个人页
 
-个人页唯一维护源为 `client/public/people/<slug>/`（`zaoqu-liu`、`yushuai-wu`、`ronghao-chen`）。`scripts/build-founder-profile.mjs` 导出唯一复制/返回链接适配函数，供 v29（及历史 v25）正式构建与隔离预览使用；直接运行脚本只生成 `docs/people/`。历史 21/22 构建显式调用该函数生成各自预览链接，不再隐式写生产。团队卡片站内链接由 `version-29/app.tsx` 的 `onSite` 映射决定。源站文案、布局、动效及原 `zaoqu-liu.github.io` 仓库保持不动。
+个人页唯一维护源为 `client/public/people/<slug>/`（`zaoqu-liu`、`yushuai-wu`、`ronghao-chen`、`mingyang-yan`）。`scripts/build-founder-profile.mjs` 导出唯一复制/返回链接适配函数，供 v32（及历史 v29、v25）正式构建与隔离预览使用；直接运行脚本只生成 `docs/people/`。历史 21/22 构建显式调用该函数生成各自预览链接，不再隐式写生产。v32 的团队卡片站内链接由 `version-32/content.js` 的成员记录（`page: '/people/<slug>/'`）加 `?lang=<en|zh>&theme=light` 决定；`build-32` 会检查每个 `/people/<slug>` 都有对应源。源站文案、布局、动效及原 `zaoqu-liu.github.io` 仓库保持不动。
 
 ## 后续维护
 
-v29 为现行生产版本（PR #17 上线，PR #18 完成无损提速与广州 K8s 部署接入）。日常更新流程：
-1. 修改 `artifacts/ui-prototypes/version-29/` 源码（若修改中文文案或人员中文名，先运行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新 `fonts/noto-sans-sc-v29.woff2`）；
-2. 运行 `pnpm build:site` 生成 `docs/` 并在真实浏览器核验中英文与多视口表现；
-3. 运行 `pnpm deploy:k8s` 滚动更新广州 K8s `hy/ymy-piailab-site` 与 `10.31.0.1` 本地静态热备，并通过语义分支创建 PR 合并入 `main` 同步更新 GitHub Pages 与 Vercel。
-后续设计修改仍须遵守 [AGENTS.md](AGENTS.md)；回退发布通过 revert 对应合并提交并重新执行 `pnpm deploy:k8s`，不运行旧构建器覆盖生产。
+v32 为现行生产版本（发布后；此前为 v29，PR #17 上线，PR #18 完成无损提速与广州 K8s 部署接入）。日常更新流程：
+1. 修改 `artifacts/ui-prototypes/version-32/` 源码（文案与人员在 `content.js`；若改了中文文案或人员中文名，先运行 `node artifacts/ui-prototypes/version-32/tools/make-cjk-subset.mjs` 更新中文字体子集及其字符清单）；
+2. 运行 `pnpm build:site:preview` 看构建器的违规与自检报告，核验中英文与多视口表现（见「第 32 版」）；确认后运行 `pnpm build:site` 生成 `docs/`；
+3. 通过语义分支创建 PR 合并入 `main` 同步更新 GitHub Pages 与 Vercel，再手动运行 `pnpm deploy:k8s` 滚动更新广州 K8s 与网关本地静态热备（前提与环境变量见「第 32 版」的发布一节）。
+后续设计修改仍须遵守 [AGENTS.md](AGENTS.md)；回退发布通过 revert 对应合并提交并重新执行 `pnpm deploy:k8s`，不运行旧构建器覆盖生产（历史构建器已拒绝 `--production`）。
