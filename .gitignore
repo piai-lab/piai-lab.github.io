@@ -120,3 +120,7 @@ client/public/__manus__/version.json
 # Reproducible v29 preview and its review screenshots; production output is committed under docs/.
 /artifacts/ui-prototypes/version-29/preview/
 /artifacts/ui-prototypes/version-29/mockups/
+
+# v32 builder scratch output (preview default and test builds); production output is committed under docs/.
+/.build-test/
+/.build-preview/

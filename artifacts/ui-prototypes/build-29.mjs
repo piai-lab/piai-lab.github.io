@@ -1,4 +1,4 @@
-// v29 candidate: light-only site, English by default (?lang=zh for Chinese). Default: isolated preview; --production: prebuilt docs/ for both hosts.
+// v29 (live 2026-11-28 to 2026-12-03, superseded by build-32.mjs). Light-only single-page site, English by default (?lang=zh for Chinese). Isolated preview only: --production is refused, docs/ is built by build-32.mjs.
 // Adapted from build-25.mjs (same portrait plugin, fonts and notices; new entry, copy and head script).
 import {build} from 'esbuild';
 import fs from 'node:fs';
@@ -8,6 +8,7 @@ import {buildPersonalPages} from '../../scripts/build-founder-profile.mjs';
 
 const dir = import.meta.dirname;
 const repository = path.resolve(dir, '../..');
+if (process.argv.includes('--production')) { console.error('build-29.mjs is history and no longer builds docs/. Use build-32.mjs (pnpm build:site).'); process.exit(1); }
 if (process.argv.slice(2).some(arg => arg !== '--production')) throw new Error('Usage: build-29.mjs [--production]');
 const production = process.argv.includes('--production');
 const preview = production ? path.join(repository, 'docs') : path.join(dir, 'version-29/preview');
