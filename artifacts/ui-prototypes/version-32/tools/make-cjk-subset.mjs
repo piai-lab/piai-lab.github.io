@@ -1,0 +1,53 @@
+// Regenerates the Chinese font of the site: assets/fonts/noto-sans-sc-subset.woff2 and its sidecar assets/fonts/noto-sans-sc-subset.chars.txt.
+// Run it again whenever Chinese copy, names or any CJK character in a shipped text file changes:
+//   node artifacts/ui-prototypes/version-32/tools/make-cjk-subset.mjs [--dry]
+// Nobody lists characters by hand: the script reads every shipped text file of the source folder (pages, stylesheets, scripts, svg), takes every character in the
+// CJK ranges below (the same ranges the @font-face in site.css declares as its unicode-range) and asks Google Fonts for exactly those glyphs of Noto Sans SC.
+// Only the character list and the font name leave this machine. The woff2 is a variable-weight face (400..500: body and headings), one file.
+// The sidecar chars.txt (UTF-8, the exact set of covered characters, sorted, not shipped) is what the builder checks shipped text against.
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+
+const root = path.resolve(import.meta.dirname, '..');
+const FONT = 'Noto Sans SC';
+const WEIGHTS = '400..500';
+const OUT = path.join(root, 'assets/fonts/noto-sans-sc-subset.woff2');
+const SIDECAR = path.join(root, 'assets/fonts/noto-sans-sc-subset.chars.txt');
+// Han (CJK Radicals, Unified Ideographs and Extension A, Compatibility), CJK symbols and punctuation, vertical forms, full-width forms.
+// Keep in step with unicode-range of the "Noto Sans SC" @font-face in site.css.
+const CJK = /[⺀-⿟　-〿㐀-䶿一-鿿豈-﫿︰-﹏＀-￯]/u;
+
+// Shipped text: top-level pages, stylesheets and scripts, and svg under assets/. Not shipped: tools/, shots/, frames/, vendor/, dev scripts (.mjs, .sh), notes (.md).
+function shipped(dir, top) {
+  const files = [];
+  for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { if (!top || e.name === 'assets') files.push(...shipped(p, false)); continue; }
+    const ext = path.extname(e.name);
+    if (top ? ['.html', '.css', '.js'].includes(ext) : ext === '.svg') files.push(p);
+  }
+  return files;
+}
+
+const files = shipped(root, true);
+const text = files.map(f => fs.readFileSync(f, 'utf8')).join('\n');
+const chars = [...new Set([...text].filter(c => CJK.test(c)))].sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
+console.log(`${files.length} files scanned, ${chars.length} distinct CJK characters`);
+if (process.argv.includes('--dry')) process.exit(0);
+
+// curl honours the proxy environment of this machine (HTTPS_PROXY); the request carries the font name and the character list only.
+const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';   // asks for woff2
+const get = (url, binary) => execFileSync('curl', ['-fsSL', '--max-time', '60', '-A', ua, url], {maxBuffer: 64 * 1024 * 1024, encoding: binary ? 'buffer' : 'utf8'});
+const cssUrl = `https://fonts.googleapis.com/css2?family=${FONT.replace(/ /g, '+')}:wght@${WEIGHTS}&display=swap&text=${encodeURIComponent(chars.join(''))}`;
+const css = get(cssUrl);
+const faces = [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m => m[0]);
+if (faces.length !== 1) throw new Error(`Expected one @font-face for the subset, got ${faces.length}:\n` + css.slice(0, 400));
+const src = /url\((https:[^)]+)\)\s*format\('woff2'\)/.exec(faces[0]);
+if (!src) throw new Error('Expected a woff2 source:\n' + faces[0]);
+const bytes = get(src[1], true);
+if (bytes.length < 1000 || bytes.toString('latin1', 0, 4) !== 'wOF2') throw new Error('The download is not a woff2 file');
+fs.mkdirSync(path.dirname(OUT), {recursive: true});
+fs.writeFileSync(OUT, bytes);
+fs.writeFileSync(SIDECAR, chars.join(''), 'utf8');
+console.log(JSON.stringify({characters: chars.length, font: path.relative(root, OUT), bytes: bytes.length, sidecar: path.relative(root, SIDECAR)}));
