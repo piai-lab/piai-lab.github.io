@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+if (process.argv.includes('--production')) { console.error('build-21.mjs is history and no longer builds docs/. Use build-32.mjs (pnpm build:site).'); process.exit(1); }
 import fs from 'node:fs';
 import path from 'node:path';
 import {buildPersonalPages} from '../../scripts/build-founder-profile.mjs';

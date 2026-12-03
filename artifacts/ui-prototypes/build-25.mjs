@@ -1,4 +1,4 @@
-// Historical v25 source (live 2026-10-31 to 2026-11-28, superseded by build-29.mjs). Default: isolated preview; --production would overwrite docs/ with v25.
+// Historical v25 source (live 2026-10-31 to 2026-11-28, superseded by build-29.mjs, then build-32.mjs). Isolated preview only: --production is refused because it would overwrite docs/ with v25.
 import {build} from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,6 +7,7 @@ import {buildPersonalPages} from '../../scripts/build-founder-profile.mjs';
 
 const dir = import.meta.dirname;
 const repository = path.resolve(dir, '../..');
+if (process.argv.includes('--production')) { console.error('build-25.mjs is history and no longer builds docs/. Use build-32.mjs (pnpm build:site).'); process.exit(1); }
 if (process.argv.slice(2).some(arg => arg !== '--production')) throw new Error('Usage: build-25.mjs [--production]');
 const production = process.argv.includes('--production');
 const preview = production ? path.join(repository, 'docs') : path.join(dir, 'version-25/preview');

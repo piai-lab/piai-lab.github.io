@@ -24,12 +24,13 @@
    ```sh
    pnpm build:site
    ```
-   （若修改了中文文案或人员姓名，先执行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新中文字体子集。）
+   由 `artifacts/ui-prototypes/build-32.mjs` 把 `version-32/` 的五个页面生成为 `docs/index.html`、`docs/{work,news,blog,team}/index.html`，`docs/assets/` 由构建器独占（内容哈希命名，每次整夹重写）；`docs/` 里手放的 `brand/`、`news/`、`team/`、`products/`、`vision/` 等原样保留。构建器的自检不通过时不会写出任何文件。
 2. **发布至广州 K8s 与 `10.31.0.1` 网关热备**：
    ```sh
    pnpm deploy:k8s
    ```
    `deploy-site.mjs` 会自动从集群 `hy/regcred` 读取镜像仓库凭据，通过内网构建节点推送镜像、触发 K8s 3 副本零停机滚动更新，并原子替换 `10.31.0.1:/opt/nginx/webroot/html/_piailab_fallback` 磁盘热备目录。
+   镜像里的 `nginx.conf` 约定：`/assets/` 一律 `immutable`（文件名带内容哈希）；HTML 页面 `no-cache`，每次访问都向服务器确认（页面引用的哈希文件会随每次发布整体替换）；目录页不带斜杠时返回相对地址的 301（`absolute_redirect off`），否则 nginx 会按自己的 8080 端口拼出 `http://piailab.cn:8080/...`。
 3. **同步 Vercel 与 GitHub Pages**：
    将更新后的源码与 `docs/` 提交至特性分支，创建 PR 并 squash 合并入 `main`，GitHub Actions 与 Vercel 即自动完成同步发布。
 

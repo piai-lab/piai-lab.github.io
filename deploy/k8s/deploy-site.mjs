@@ -18,7 +18,10 @@ const repo = `${registry}/piailab/piailab-site`;
 
 const gitSha = execFileSync('git', ['rev-parse', '--short=8', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
-const tag = `v29-${stamp}-${gitSha}`;
+// The tag prefix follows the site version: the N in build-N.mjs of package.json's build:site script (one source of truth).
+const siteVersion = /build-(\d+)\.mjs/.exec(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts?.['build:site'] ?? '')?.[1];
+if (!siteVersion) throw new Error('Cannot read the site version from the build:site script in package.json (expected build-<N>.mjs)');
+const tag = `v${siteVersion}-${stamp}-${gitSha}`;
 const imageTagged = `${repo}:${tag}`;
 const imageLatest = `${repo}:latest`;
 
