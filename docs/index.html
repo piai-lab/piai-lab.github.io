@@ -1,23 +1,66 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>πAI Lab · Scaling Discovery</title>
-<meta name="description" content="πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPjxzdHlsZT5AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7IHBhdGggeyBmaWxsOiAjZGNlOGZmOyB9IH08L3N0eWxlPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTc2KSI+PHBhdGggZmlsbD0iIzAxMmU3OCIgZD0iTTUxMi4wMDAwLDIyMS40ODczCiAgICBDNDkyLjA4NjUsMjIxLjQ4NzMgNDc3LjYxNTMsMjM4Ljg4NTkgNDcxLjY2MTUsMjU3LjA3NzkKICAgIEM0NjUuMjY2MywyNzYuNjE4MiA0NjguNjk4MCwyOTcuMDczOCA0NjkuNzE4MSwzMTcuNTg1OQogICAgQzQ3MS42ODc5LDM1Ny4xOTQ4IDQ2NC42NjU3LDM5Ny4wMTQ2IDQ0Ni43Mjk3LDQzMi4zNzg1CiAgICBDNDM4LjYwMTAsNDQ4LjQwNTYgNDI4LjIzMDYsNDYzLjUxNzUgNDEyLjUxNTIsNDcyLjU1MjIKICAgIEM0MTEuMDM1MSw0NzMuNDAzMSA0MDkuNTA3Niw0NzQuMjAwMSA0MDcuODcyMSw0NzQuNDU3MwogICAgQzQwNC4yNTM4LDQ3NS4wMjY0IDQwMC4xMDcxLDQ3Mi45NTMzIDM5Ny4xOTc2LDQ3MC42MzU2CiAgICBDMzk1LjcwMDksNDY5LjQ0MzMgMzk0LjUzMTUsNDY4LjE4NjMgMzkzLjY1MDMsNDY2LjU3OTAKICAgIEMzOTEuOTkzNCw0NjMuNTU3MCAzOTEuMzU1Miw0NTkuMjk2NSAzOTIuMzE0MCw0NTUuODY2MwogICAgQzM5Mi44MjM3LDQ1NC4wNDI4IDM5My43ODQ3LDQ1Mi40NTM4IDM5NC43NTQ3LDQ1MC44NDg0CiAgICBDMzk5LjE3MzcsNDQzLjUzNDcgNDAzLjc3OTQsNDM1Ljg3ODEgNDA3LjQzMzQsNDI3Ljg5MDYKICAgIEM0MjMuOTUyMCwzOTEuNzgwNSA0MjEuMDE3NCwzNDguOTA2MSA0MDUuNDAwOCwzMTIuODA2OAogICAgQzM4OS43ODQyLDI3Ni43MDc0IDM2MS40ODU2LDI0Ny4zODI5IDMzMC4zMjE1LDIyMi45NTM4CiAgICBDMjk5LjE1NzUsMTk4LjUyNDggMjY1LjEyODEsMTc4Ljk5MTEgMjMxLjYxNTgsMTU4LjEwMjcKICAgIEMxOTguMTAzNCwxMzcuMjE0MyAxNjUuMTA4MiwxMTQuOTcxMiAxMzkuMjAwMSw4NC44MTc3CiAgICBDMTM1LjU5MTIsODAuNjE3NCAxMzIuMTE5OCw3Ni4yNjM3IDEyNy4yOTA1LDczLjY2MDcKICAgIEMxMjQuMzEzOSw3Mi4wNTYyIDEyMC44MjEzLDcxLjExNjkgMTE3LjM3MTksNzAuNDI4MgogICAgQzExMS42MjM4LDY5LjI4MDQgMTA1Ljk5NTcsNjguODI4NSAxMDAuNzk1Myw2OS43NTM4CiAgICBDOTkuMTIwMiw3MC4wNTE5IDk3LjQ4OTQsNzAuNDkyOSA5NS44MjMwLDcxLjExNzQKICAgIEM5MS43MjkzLDcyLjY1MTcgODcuNDIwMyw3NS4yOTM4IDgzLjc3MzMsNzguMjk4NwogICAgQzY4LjU1NTIsOTAuODM3MyA2NC44NjI1LDEwOS42OTI4IDY0LjE1MDUsMTI4LjQyMDMKICAgIEM2Mi42NDMzLDE2OC4wNTk1IDc0LjQ4OTUsMjA3LjEyNTMgOTQuODg1OCwyNDAuOTk3OAogICAgQzExNS4yODIxLDI3NC44NzAzIDE0NC4yMjg1LDMwMy41NDk1IDE3OC4zNzQ1LDMyMi44MTc2CiAgICBDMjEyLjUyMDYsMzQyLjA4NTcgMjUxLjg2NjMsMzUxLjk0MjggMjg1LjkxOTgsMzcyLjIwMTgKICAgIEMzMTYuMjU2NCwzOTAuMjQ5NiAzNDIuMzkzMCw0MTYuNTUyNCAzNDguMTExOSw0NTIuNzcyNQogICAgQzM0OC44MTI2LDQ1Ny4yMTAzIDM0OS4yMDY3LDQ2MS43OTcwIDM0OS40NTUyLDQ2Ni4wNjc2CiAgICBDMzQ5LjY3MzEsNDY5LjgxMTYgMzQ5Ljc3OTAsNDczLjMxMjYgMzUwLjAyNDEsNDc2LjkzMjYKICAgIEMzNTAuNTc2NSw0ODUuMDg3MSAzNTEuODM1Nyw0OTMuODQ1NCAzNTQuMTQ3MSw1MDIuMTMyNwogICAgQzM2MS41MzMwLDUyOC42MTM1IDM3OS42NjIzLDU1MC4yODQ3IDQwMS40Njk3LDU2Ni42MDQ5CiAgICBDNDMzLjEzMTMsNTkwLjI5OTkgNDcyLjU0NjIsNjAyLjcxNTIgNTEyLjAwMDAsNjAyLjcxNTIKICAgIEM1NTEuNDUzOCw2MDIuNzE1MiA1OTAuODY4Nyw1OTAuMjk5OSA2MjIuNTMwMyw1NjYuNjA0OQogICAgQzY0NC4zMzc3LDU1MC4yODQ3IDY2Mi40NjcwLDUyOC42MTM1IDY2OS44NTI5LDUwMi4xMzI3CiAgICBDNjcyLjE2NDMsNDkzLjg0NTQgNjczLjQyMzUsNDg1LjA4NzEgNjczLjk3NTksNDc2LjkzMjYKICAgIEM2NzQuMjIxMCw0NzMuMzEyNiA2NzQuMzI2OSw0NjkuODExNiA2NzQuNTQ0OCw0NjYuMDY3NgogICAgQzY3NC43OTMzLDQ2MS43OTcwIDY3NS4xODc0LDQ1Ny4yMTAzIDY3NS44ODgxLDQ1Mi43NzI1CiAgICBDNjgxLjYwNzAsNDE2LjU1MjQgNzA3Ljc0MzYsMzkwLjI0OTYgNzM4LjA4MDIsMzcyLjIwMTgKICAgIEM3NzIuMTMzNywzNTEuOTQyOCA4MTEuNDc5NCwzNDIuMDg1NyA4NDUuNjI1NSwzMjIuODE3NgogICAgQzg3OS43NzE1LDMwMy41NDk1IDkwOC43MTc5LDI3NC44NzAzIDkyOS4xMTQyLDI0MC45OTc4CiAgICBDOTQ5LjUxMDUsMjA3LjEyNTMgOTYxLjM1NjcsMTY4LjA1OTUgOTU5Ljg0OTUsMTI4LjQyMDMKICAgIEM5NTkuMTM3NSwxMDkuNjkyOCA5NTUuNDQ0OCw5MC44MzczIDk0MC4yMjY3LDc4LjI5ODcKICAgIEM5MzYuNTc5Nyw3NS4yOTM4IDkzMi4yNzA3LDcyLjY1MTcgOTI4LjE3NzAsNzEuMTE3NAogICAgQzkyNi41MTA2LDcwLjQ5MjkgOTI0Ljg3OTgsNzAuMDUxOSA5MjMuMjA0Nyw2OS43NTM4CiAgICBDOTE4LjAwNDMsNjguODI4NSA5MTIuMzc2Miw2OS4yODA0IDkwNi42MjgxLDcwLjQyODIKICAgIEM5MDMuMTc4Nyw3MS4xMTY5IDg5OS42ODYxLDcyLjA1NjIgODk2LjcwOTUsNzMuNjYwNwogICAgQzg5MS44ODAyLDc2LjI2MzcgODg4LjQwODgsODAuNjE3NCA4ODQuNzk5OSw4NC44MTc3CiAgICBDODU4Ljg5MTgsMTE0Ljk3MTIgODI1Ljg5NjYsMTM3LjIxNDMgNzkyLjM4NDIsMTU4LjEwMjcKICAgIEM3NTguODcxOSwxNzguOTkxMSA3MjQuODQyNSwxOTguNTI0OCA2OTMuNjc4NSwyMjIuOTUzOAogICAgQzY2Mi41MTQ0LDI0Ny4zODI5IDYzNC4yMTU4LDI3Ni43MDc0IDYxOC41OTkyLDMxMi44MDY4CiAgICBDNjAyLjk4MjYsMzQ4LjkwNjEgNjAwLjA0ODAsMzkxLjc4MDUgNjE2LjU2NjYsNDI3Ljg5MDYKICAgIEM2MjAuMjIwNiw0MzUuODc4MSA2MjQuODI2Myw0NDMuNTM0NyA2MjkuMjQ1Myw0NTAuODQ4NAogICAgQzYzMC4yMTUzLDQ1Mi40NTM4IDYzMS4xNzYzLDQ1NC4wNDI4IDYzMS42ODYwLDQ1NS44NjYzCiAgICBDNjMyLjY0NDgsNDU5LjI5NjUgNjMyLjAwNjYsNDYzLjU1NzAgNjMwLjM0OTcsNDY2LjU3OTAKICAgIEM2MjkuNDY4NSw0NjguMTg2MyA2MjguMjk5MSw0NjkuNDQzMyA2MjYuODAyNCw0NzAuNjM1NgogICAgQzYyMy44OTI5LDQ3Mi45NTMzIDYxOS43NDYyLDQ3NS4wMjY0IDYxNi4xMjc5LDQ3NC40NTczCiAgICBDNjE0LjQ5MjQsNDc0LjIwMDEgNjEyLjk2NDksNDczLjQwMzEgNjExLjQ4NDgsNDcyLjU1MjIKICAgIEM1OTUuNzY5NCw0NjMuNTE3NSA1ODUuMzk5MCw0NDguNDA1NiA1NzcuMjcwMyw0MzIuMzc4NQogICAgQzU1OS4zMzQzLDM5Ny4wMTQ2IDU1Mi4zMTIxLDM1Ny4xOTQ4IDU1NC4yODE5LDMxNy41ODU5CiAgICBDNTU1LjMwMjAsMjk3LjA3MzggNTU4LjczMzcsMjc2LjYxODIgNTUyLjMzODUsMjU3LjA3NzkKICAgIEM1NDYuMzg0NywyMzguODg1OSA1MzEuOTEzNSwyMjEuNDg3MyA1MTIuMDAwMCwyMjEuNDg3MyBaIi8+PC9nPjwvc3ZnPgo=">
 <script>(function(){if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'})()</script>
-<link rel="preload" href="/assets/inter-600-latin-HQ2QDDPN.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/inter-500-latin-XSPJ32GZ.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/poster-desktop-VSBQ75P2.jpg" media="not all and (max-aspect-ratio: 9/10)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/poster-mobile-AEWI5ZLM.jpg" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site-e48b93698e8c6629.css">
-<script defer src="/assets/app-f501c1a407506ec1.js"></script>
+<title data-t="meta.home.title">πAI Lab · Scaling Discovery</title>
+<meta name="description" data-t-attr="content:meta.home.desc" content="πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine">
+<link rel="icon" type="image/svg+xml" href="/assets/piai-lab-favicon-443a2a5cc31492a6.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/piai-lab-favicon-32-2790824bd3183299.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-6743105c87730895.png">
+<script>document.documentElement.classList.add("js");</script>
+<script>(function(){var e=location.hash.slice(1),a={work:"/work/",news:"/news/",team:"/team/",people:"/team/"}[e];typeof a=="string"?location.replace(a+location.search):e==="research"&&location.replace(location.pathname+location.search+"#layers")})();</script>
+<link rel="preload" href="/assets/inter-600-latin-781ed3bc7a643391.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/inter-500-latin-a2e0fb55f9a2cded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/poster-desktop-96b2ef7517845d73.jpg" media="not all and (max-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/poster-mobile-30c70c0f121ae666.jpg" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site-8fc3e0a963cc14ae.css">
+<link rel="stylesheet" href="/assets/hero-89a167f064136f11.css">
+<link rel="stylesheet" href="/assets/home-mission-7aa6924d4bcfc0c4.css">
+<link rel="stylesheet" href="/assets/layers-8a6347708770237d.css">
+<link rel="stylesheet" href="/assets/home-dc29745fee49218e.css">
+<link rel="canonical" href="https://piailab.cn/">
+<link rel="alternate" hreflang="en" href="https://piailab.cn/">
+<link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://piailab.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="πAI Lab">
+<meta property="og:title" content="πAI Lab · Scaling Discovery">
+<meta property="og:description" content="πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine">
+<meta property="og:url" content="https://piailab.cn/">
+<meta property="og:image" content="https://piailab.cn/assets/poster-desktop-96b2ef7517845d73.jpg">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="πAI Lab · Scaling Discovery">
+<meta name="twitter:description" content="πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine">
+<meta name="twitter:image" content="https://piailab.cn/assets/poster-desktop-96b2ef7517845d73.jpg">
 </head>
-<body>
-<!-- πAI Lab v29. Local dependencies; see THIRD_PARTY_NOTICES.txt. -->
-<div id="root"></div>
+<body data-page="home">
+<div data-shell="nav"></div>
+<main id="main" tabindex="-1">
+  <section class="hero" id="home" aria-labelledby="hero-heading">
+    <div class="hero-stage"><div class="hero-visual" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/poster-mobile-30c70c0f121ae666.jpg"><img class="hero-poster" alt="" width="2560" height="1600" decoding="async" fetchpriority="high" src="/assets/poster-desktop-96b2ef7517845d73.jpg"></picture>
+      <video class="hero-film" loop playsinline preload="auto" muted tabindex="-1" data-src-d="/assets/hero-desktop-94d0ca736bdb4494.mp4" data-src-m="/assets/hero-mobile-bf56068bbf750ec0.mp4"></video>
+    </div></div>
+    <div class="hero-copy">
+      <h1 id="hero-heading" lang="en">Scaling Discovery</h1>
+      <div class="hero-actions"><a class="button-primary" href="#mission"><span data-t="hero.explore">Explore our research</span></a><a class="text-link" href="/work/"><span data-t="hero.work">See our work</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    </div>
+  </section>
+  <section id="mission" class="s-mission" aria-label="Mission" data-t-attr="aria-label:sec.mission" data-anchor="mission"></section>
+  <section id="layers" class="s-layers" aria-label="The three layers" data-t-attr="aria-label:sec.layers" data-anchor="layers"></section>
+</main>
+<div data-shell="footer"></div>
+<script src="/assets/content-c1e37e532b7b53e5.js"></script>
+<script src="/assets/site-255b255f0df247f1.js"></script>
+<script src="/assets/studio-16e8184b7024ff72.js"></script>
+<script src="/assets/hero-4f500ed81fa253ce.js"></script>
+<script src="/assets/home-mission-cfba38baa04523cd.js"></script>
+<script src="/assets/layers-104380a6686b51f3.js"></script>
 </body>
 </html>
