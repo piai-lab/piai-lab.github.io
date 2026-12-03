@@ -11,7 +11,7 @@
   - PR #9 原基于 v22 且存在冲突；合并入 `main` 时保留 `client/public/people/mingyang-yan/` 源码，丢弃过时的 v22 原型改动，在 `artifacts/ui-prototypes/version-29/app.tsx` 的 `onSite` 映射中接入 `'Mingyang Yan': 'mingyang-yan'`，并重新运行 `pnpm build:site` 更新 `docs/`（现含四个站内个人主页）。
 
 - 2026-11-30 新增团队成员赖柯兆（分支 `feat/add-kezhao-lai`，提交并创建 PR）：
-  - 在 `artifacts/ui-prototypes/discovery-data.json` 的 `members` 末尾（`郑蓉峰 / Rongfeng Zheng` 之后）新增 `赖柯兆 / Kezhao Lai`，头像为 `client/public/team/kezhao.webp`（900×1125 WebP，按团队头像风格生成并嵌入 `assets`）；暂不设置职位及站内个人主页。
+  - 在 `artifacts/ui-prototypes/discovery-data.json` 的 `members` 末尾（`郑蓉锋 / Rongfeng Zheng` 之后）新增 `赖柯兆 / Kezhao Lai`，头像为 `client/public/team/kezhao.webp`（900×1125 WebP，按团队头像风格生成并嵌入 `assets`）；暂不设置职位及站内个人主页。
   - 运行 `node artifacts/ui-prototypes/version-29/make-cjk-subset.mjs` 更新 `artifacts/ui-prototypes/version-29/fonts/noto-sans-sc-v29.woff2`（263 字符，75,020 bytes），再运行 `node artifacts/ui-prototypes/build-29.mjs --production` 生成 `docs/`，产物为 `app-5d86d5bc246b9056.js`、`site-cfdbba856230899f.css`、`noto-sans-sc-v29-KVQTNLZS.woff2` 与 `portrait-06ba0ebbac96c2bd.webp`（`portraitCount: 17`）。
   - 本机无头 Chrome 1440×1100 验证 `docs/` 英文默认页与 `?lang=zh` 中文页的 `#team` 区块均正常渲染 `Kezhao Lai` / `赖柯兆` 及新头像，未发现破图或缺字；合并与线上部署待维护者审核 PR 后进行。
 
@@ -113,7 +113,7 @@
 - **结尾**：Open to collaboration / 欢迎研究合作，一句合作范围 + mailto。替换已否决的“让科学发现继续向前”。
 - **浅色主题**：用户否决暖黄后改为冷灰白（`#f3f5f7`）+ 深青 `#1d5964` + 墨蓝 `#26476b`，四个场景同步。
 - **色彩职责**：铜金在深色里只表示“观测 / 证据”（自主发现）与周天金属；Founder、系统类别改用 accent / muted。
-- **团队**：新增吴俣帅 / Yushuai Wu（简历职位 Researcher / 研究员，照片仅把冷灰底换成团队统一的米白底，脸与服装未改）；成员顺序按用户指定：贺福初、刘灶渠、陈镕浩、吴俣帅、杨靖宽、徐志豪、闫明阳、任秋燃、李文俊、郑蓉峰。
+- **团队**：新增吴俣帅 / Yushuai Wu（简历职位 Researcher / 研究员，照片仅把冷灰底换成团队统一的米白底，脸与服装未改）；成员顺序按用户指定：贺福初、刘灶渠、陈镕浩、吴俣帅、杨靖宽、徐志豪、闫明阳、任秋燃、李文俊、郑蓉锋。
 - **字体**：v22 改用自己的 Noto Sans SC 子集 `version-22/cjk-fonts.css`（覆盖 v22 全部中文，含“俣”“帅”）；21 仍用 `research-cjk-fonts.css` 不变。
 - **结尾**：标题与说明、邮箱改为底边对齐，消除左低右高；中文说明在逗号处换行。
 - **节奏**：章节间距收为 `clamp(112px,9.5vw,144px)`；研究系统四列标题对齐；自主发现图形与标题拉开、手机端隐藏走位异常的流程点。

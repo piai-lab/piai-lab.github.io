@@ -53,7 +53,7 @@ const members = [
     avatar: "/team/jingkuan.webp",
   },
   {
-    nameZh: "郑蓉峰",
+    nameZh: "郑蓉锋",
     nameEn: "Rongfeng Zheng",
     roleZh: "知识发现 AI 工程师",
     roleEn: "Knowledge Discovery AI Engineer",
