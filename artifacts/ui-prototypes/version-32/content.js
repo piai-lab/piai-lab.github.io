@@ -166,7 +166,7 @@
     { id: 'qiuran-ren', name: L('Qiuran Ren', '任秋燃'), role: L('AI Algorithms & Backend Engineer', 'AI 算法与后端工程师'), photo: 'assets/team/qiuran-ren.webp' },
     { id: 'wenjun-li', name: L('Wenjun Li', '李文俊'), role: L('AI Platform Engineer', 'AI 平台工程师'), photo: 'assets/team/wenjun-li.webp' },
     { id: 'rongfeng-zheng', name: L('Rongfeng Zheng', '郑蓉锋'), role: L('Knowledge Discovery AI Engineer', '知识发现 AI 工程师'), photo: 'assets/team/rongfeng-zheng.webp' },
-    { id: 'kezhao-lai', name: L('Kezhao Lai', '赖柯兆'), role: null, photo: 'assets/team/kezhao-lai.webp' },         // no role shown
+    { id: 'kezhao-lai', name: L('Kezhao Lai', '赖柯兆'), role: L('Scientific Data Intern', '科学数据实习生'), photo: 'assets/team/kezhao-lai.webp' },   // role given by the founder 2026-12-07
     { id: 'yuhang-zhang', name: L('Yuhang Zhang', '张宇航'), role: L('Scientific Data Intern', '科学数据实习生'), photo: 'assets/team/yuhang-zhang.webp' }   // portrait restyled from his own photo to the team style (2026-12-07)
   ];
   // Fuchu He has no card: he is named once, in the Team page lede (team.html).
