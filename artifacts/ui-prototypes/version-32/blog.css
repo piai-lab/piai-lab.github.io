@@ -1,77 +1,64 @@
-/* πAI Lab · Blog. The cover story: one ceramic slab with a levitating code-rendered object on the left and the words on the right, then the four
-   "inside" points as one quiet ceramic bar. The canvas, the ceramic (.card), the buttons (.btn) and the headings (.sec-h, .group-h) are the shared system (site.css);
-   this file holds only the layout particular to this page. */
+/* πAI Lab · Blog: a feed of cards. The lead card puts its figure on the left; list cards put a small figure on the right; phones put it on top.
+   The ceramic (.card, .card--link), the headings and the links are the shared system (site.css); this file holds only the layout of the feed. */
 
-/* ---------- the cover story ---------- */
-.bl-card{display:grid;grid-template-columns:minmax(0,5.7fr) minmax(0,6.3fr);align-items:center;min-height:clamp(470px,36vw,520px)}
-
-.bl-art{position:relative;margin:0;align-self:stretch;min-height:clamp(420px,34vw,500px);margin-left:clamp(0px,.8vw,12px)}
-.bl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity var(--reveal) var(--ease)}
-.bl-art.is-gl .bl-canvas{opacity:1}
-.bl-still{position:absolute;inset:0;display:none}
-.bl-art.is-flat .bl-still{display:grid}
-.bl-still svg{width:100%;height:100%}
-
-.bl-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(34px,4vw,60px) clamp(32px,5vw,76px) clamp(34px,4vw,60px) clamp(10px,1.6vw,26px)}
-.bl-kind{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:var(--w-med);letter-spacing:.005em;color:var(--accent)}
-.bl-kind .app-icon{--s:26px;box-shadow:0 0 0 1px rgba(var(--shadow-rgb),.07),0 6px 12px -8px rgba(var(--shadow-rgb),.4)}
-.bl-title{margin-top:clamp(16px,1.7vw,22px);font-size:clamp(30px,2.6vw,36px);font-weight:var(--w-med);line-height:1.12;letter-spacing:-.024em;color:var(--ink)}
-.bl-title-sub{display:block;margin-top:clamp(10px,1vw,14px);max-width:20em;font-size:clamp(18px,1.5vw,21px);font-weight:var(--w-reg);line-height:1.35;letter-spacing:-.012em;color:var(--ink-2);text-wrap:balance}
-.bl-sum{max-width:30em;margin-top:clamp(18px,1.8vw,24px);font-size:var(--fs-body);line-height:1.72;letter-spacing:.002em;color:var(--muted);text-wrap:pretty}
-.bl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:clamp(18px,1.8vw,24px);font-size:var(--fs-xs);letter-spacing:.012em;color:var(--faint);font-variant-numeric:tabular-nums}
-.bl-meta i{width:3px;height:3px;border-radius:50%;background:rgba(var(--shadow-rgb),.28)}
-.bl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,2.4vw,32px)}
-
-/* ---------- inside the paper: one ceramic bar of four ---------- */
-.bl-inside{display:flex;flex-direction:column;align-items:center;margin-top:clamp(48px,5.2vw,78px)}
-.bl-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;padding:clamp(10px,1vw,14px) 0}
-.bl-pt{position:relative;display:flex;flex-direction:column;align-items:center;padding:clamp(30px,2.9vw,42px) clamp(22px,2.2vw,34px) clamp(32px,3.1vw,46px);text-align:center}
-.bl-pt+.bl-pt::before{content:"";position:absolute;left:0;top:clamp(26px,2.6vw,38px);bottom:clamp(26px,2.6vw,38px);width:1px;background:linear-gradient(180deg,rgba(var(--shadow-rgb),0),rgba(var(--shadow-rgb),.11) 24%,rgba(var(--shadow-rgb),.11) 76%,rgba(var(--shadow-rgb),0))}
-.bl-pt h4{font-size:clamp(16.5px,1.2vw,17.5px);font-weight:var(--w-med);letter-spacing:-.014em;line-height:1.3;color:var(--ink);text-wrap:balance}
-.bl-pt p{margin-top:12px;max-width:16em;font-size:var(--fs-sm);line-height:1.62;color:var(--muted);text-wrap:balance}
+.bl-feed{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,18px)}
 .nb{white-space:nowrap}
 
-/* ---------- the list (from the second entry on) ---------- */
-.bl-list{margin-top:clamp(44px,5vw,72px)}
-.bl-list .group-h{margin:clamp(18px,2.2vw,30px) 0 6px}
-.bl-row{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) 28px;gap:0 clamp(16px,2.4vw,32px);align-items:start;padding:clamp(20px,2.2vw,28px) clamp(14px,1.6vw,22px);margin-inline:calc(-1 * clamp(14px,1.6vw,22px))}
-.bl-row-when{padding-top:4px;font-size:var(--fs-xs);color:var(--faint);font-variant-numeric:tabular-nums}
-.bl-row-body{display:flex;flex-direction:column;gap:6px;min-width:0}
-.bl-row-title{font-size:var(--fs-h3);font-weight:var(--w-med);line-height:1.3;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
-.bl-row-sum{max-width:40em;font-size:var(--fs-sm);line-height:1.6;color:var(--muted);text-wrap:pretty}
-.bl-row-meta{font-size:var(--fs-xs);color:var(--faint)}
-.bl-row-go{justify-self:end;display:grid;place-items:center;width:28px;height:28px;color:var(--accent);opacity:.4;transition:opacity var(--flow) var(--ease-soft),transform var(--slow) var(--ease)}
-.bl-row:hover .bl-row-go,.bl-row:focus-visible .bl-row-go{opacity:1;transform:translate(2px,-2px)}
+/* ---------- a card ---------- */
+.bl-post{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,24%,250px);gap:clamp(18px,2.4vw,34px);align-items:center;padding:clamp(20px,2.1vw,28px) clamp(20px,2.4vw,32px)}
+.bl-body{grid-row:1;grid-column:1;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bl-fig{grid-row:1;grid-column:2;display:block;aspect-ratio:16/10;padding:clamp(8px,.9vw,12px);border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--hair);overflow:hidden}
+.bl-fig img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 1.4s var(--ease)}   /* the whole figure, never cropped */
+.card--link:hover .bl-fig img{transform:scale(1.025)}
 
-/* ---------- narrow ---------- */
-@media (max-width:900px){
-  .bl-card{grid-template-columns:minmax(0,1fr);min-height:0}
-  .bl-art{min-height:clamp(300px,58vw,400px);margin:0}
-  .bl-copy{align-items:center;text-align:center;padding:2px clamp(26px,6vw,48px) clamp(32px,6vw,46px)}
-  .bl-title-sub,.bl-sum{margin-inline:auto}
-  .bl-meta,.bl-actions{justify-content:center}
-  .bl-band{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bl-pt:nth-child(3)::before{display:none}
-  .bl-pt:nth-child(n+3)::after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,rgba(var(--shadow-rgb),0),rgba(var(--shadow-rgb),.1) 30%,rgba(var(--shadow-rgb),.1) 70%,rgba(var(--shadow-rgb),0))}
+.bl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:var(--fs-xs);line-height:1.4;letter-spacing:.01em;color:var(--faint);font-variant-numeric:tabular-nums}
+.bl-meta span{font-weight:var(--w-med);color:var(--accent)}
+.bl-meta span::after{content:"·";margin-left:10px;font-weight:var(--w-reg);color:var(--faint)}
+.bl-title{margin-top:10px;font-size:clamp(18px,1.5vw,21px);font-weight:var(--w-med);line-height:1.36;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.bl-link{color:inherit;transition:color var(--fast)}
+.bl-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r-l)}   /* the title link covers the card; its focus ring takes the card's corners */
+.card--link:hover .bl-link{color:var(--accent)}
+.bl-link:focus-visible{outline:none}
+.bl-link:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.bl-sum{margin-top:8px;font-size:var(--fs-sm);line-height:1.66;color:var(--muted);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+
+.bl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;align-self:stretch;margin-top:14px}
+.bl-tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:var(--fs-xs);line-height:1.5;color:var(--faint)}
+.bl-tags li{white-space:nowrap}
+.bl-alt,.bl-status{margin-left:auto}   /* the language link or the status always sits at the right end, also when it wraps to its own line */
+.bl-alt{position:relative;z-index:3;display:inline-flex;align-items:center;gap:4px;min-height:32px;margin-block:-6px;font-size:var(--fs-xs);font-weight:var(--w-med);color:var(--accent)}
+.bl-alt svg{transition:transform var(--flow) var(--ease)}
+.bl-alt:hover svg{transform:translate(2px,-2px)}
+.bl-alt:focus-visible{outline-offset:2px;border-radius:6px}
+.bl-status{font-size:var(--fs-xs);color:var(--muted)}
+
+/* ---------- the lead card: figure left, words right, the whole summary ---------- */
+.bl-post--lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);padding:clamp(16px,1.6vw,22px) clamp(26px,3.2vw,46px) clamp(16px,1.6vw,22px) clamp(16px,1.6vw,22px)}
+.bl-post--lead .bl-fig{grid-column:1;aspect-ratio:auto;padding:clamp(10px,1.2vw,18px);border-radius:var(--r-m)}
+.bl-post--lead .bl-fig img{height:auto}
+.bl-post--lead .bl-link::after{border-radius:var(--r-xl)}
+.bl-post--lead .bl-body{grid-column:2}
+.bl-post--lead .bl-title{margin-top:12px;font-size:clamp(22px,1.85vw,26px);line-height:1.28;letter-spacing:-.018em}
+html[lang="zh-CN"] .bl-post--lead .bl-title{line-height:1.36}
+.bl-post--lead .bl-sum{margin-top:12px;font-size:var(--fs-body);line-height:1.68;color:var(--ink-2);-webkit-line-clamp:unset;line-clamp:none;display:block}
+.bl-post--lead .bl-foot{margin-top:18px}
+
+/* ---------- narrow: the figure on top, the words under it. The lead card stacks first (its two columns go out of balance below 1000px); list cards at 760px ---------- */
+@media (max-width:1000px){
+  .bl-post--lead{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 14px clamp(20px,3vw,30px)}
+  .bl-post--lead .bl-fig{grid-row:1;grid-column:1}
+  .bl-post--lead .bl-body{grid-row:2;grid-column:1;padding-inline:clamp(8px,2.6vw,22px)}
 }
-@media (max-width:640px){
-  .bl-card{border-radius:var(--r-l)}
-  .bl-art{min-height:300px}
-  .bl-copy{padding:0 22px 28px}
-  .bl-title{font-size:30px}
-  .bl-sum{font-size:15.5px;line-height:1.68}
-  .bl-meta{gap:2px 14px}.bl-meta i{display:none}
-  .bl-actions{flex-direction:column;align-self:stretch}
-  .bl-actions .btn{height:48px}
-  .bl-band{grid-template-columns:1fr;padding:6px 0;border-radius:var(--r-l)}
-  .bl-pt,.bl-pt:nth-child(n){padding:24px 20px 26px}
-  .bl-pt+.bl-pt::before,.bl-pt:nth-child(3)::before{display:block;left:22px;right:22px;top:0;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,rgba(var(--shadow-rgb),0),rgba(var(--shadow-rgb),.1) 30%,rgba(var(--shadow-rgb),.1) 70%,rgba(var(--shadow-rgb),0))}
-  .bl-pt:nth-child(n+3)::after{display:none}
-  .bl-row{grid-template-columns:minmax(0,1fr) 24px;gap:6px 12px}
-  .bl-row-when{grid-column:1/-1;padding:0}
-  .bl-row-go{grid-row:2;grid-column:2}
+@media (max-width:760px){
+  .bl-post{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 12px 20px}
+  .bl-fig{grid-row:1;grid-column:1;aspect-ratio:16/9;border-radius:16px}
+  .bl-post--lead .bl-fig{aspect-ratio:auto}
+  .bl-body,.bl-post--lead .bl-body{grid-row:2;grid-column:1;padding-inline:8px}
+  .bl-post--lead .bl-title{font-size:22px}
+  .bl-post--lead .bl-sum{font-size:15.5px}
+  .bl-sum{-webkit-line-clamp:6;line-clamp:6}   /* a phone card has room for the whole summary */
 }
 @media (prefers-reduced-motion:reduce){
-  .bl-canvas{transition:none}
-  .bl-row:hover .bl-row-go,.bl-row:focus-visible .bl-row-go{transform:none}
+  .bl-fig img,.bl-alt svg{transition:none}
+  .card--link:hover .bl-fig img,.bl-alt:hover svg{transform:none}
 }

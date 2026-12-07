@@ -69,7 +69,7 @@
       var v = b.getAttribute(n);
       if (v == null) { if (a.hasAttribute(n)) a.removeAttribute(n); } else if (a.getAttribute(n) !== v) a.setAttribute(n, v);
     });
-    if (a.tagName === 'IMG' && b.getAttribute('src') != null && a.getAttribute('src') !== b.getAttribute('src')) a.setAttribute('src', b.getAttribute('src'));
+    if ((a.tagName === 'IMG' || a.tagName === 'VIDEO') && b.getAttribute('src') != null && a.getAttribute('src') !== b.getAttribute('src')) a.setAttribute('src', b.getAttribute('src'));   // a film per language: the new cut loads, a playing film stops
   }
   function adopt(n) {   // a node that enters the page during a language change appears settled, not animating in
     if (n.nodeType === 1) { each([n].concat(Array.prototype.slice.call(n.querySelectorAll('[data-reveal]'))), function (e) { if (e.hasAttribute('data-reveal')) { e.setAttribute('data-reveal-seen', ''); e.classList.add('is-in'); } }); }
@@ -161,14 +161,15 @@
   P.lockup = function () { return '<span class="brand-lockup"><span class="brand-symbol" aria-hidden="true">' + P.symbolSvg() + '</span><span class="brand-name">' + P.esc(P.brand.name) + '</span></span>'; };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  P.fmtDate = function (iso, short) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return '';
+  P.fmtDate = function (iso, short) {   // 'YYYY-MM-DD', or 'YYYY-MM' when only the month is known
+    var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(iso || ''); if (!m) return '';
+    if (!m[3]) return P.fmtMonth(m[1] + '-' + m[2], short);
     if (P.lang === 'zh') return m[1] + ' 年 ' + (+m[2]) + ' 月 ' + (+m[3]) + ' 日';
     return (short ? MON3 : MONTHS)[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
   };
-  P.fmtMonth = function (ym) {
+  P.fmtMonth = function (ym, short) {
     var m = /^(\d{4})-(\d{2})$/.exec(ym || ''); if (!m) return '';
-    return P.lang === 'zh' ? m[1] + ' 年 ' + (+m[2]) + ' 月' : MONTHS[+m[2] - 1] + ' ' + m[1];
+    return P.lang === 'zh' ? m[1] + ' 年 ' + (+m[2]) + ' 月' : (short ? MON3 : MONTHS)[+m[2] - 1] + ' ' + m[1];
   };
   /* An external link opens in a new tab: P.ext(url) gives its attributes, P.newTab(zhOnly) goes inside it as a screen-reader note (the visible text stays the link's name).
      zhOnly: the page it leads to is Chinese only; an English page says so quietly, in the accessible name. */

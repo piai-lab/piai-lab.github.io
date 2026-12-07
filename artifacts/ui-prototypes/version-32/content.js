@@ -32,8 +32,7 @@
     'meta.news.title': L('News · πAI Lab', '动态 · πAI Lab'),
     'meta.news.desc': L('Releases, papers and milestones from πAI Lab.', 'πAI Lab 的发布、论文与大事记'),
     'meta.blog.title': L('Blog · πAI Lab', '博客 · πAI Lab'),
-    'meta.blog.desc': L('Technical write-ups from πAI Lab’s engineering and research, starting with the OmniKnowledge paper.',
-                        'πAI Lab 工程与研究的技术文章，首篇为 OmniKnowledge 论文'),
+    'meta.blog.desc': L('Technical write-ups from πAI Lab’s engineering and research.', 'πAI Lab 工程与研究的技术文章'),
     'meta.team.title': L('Team · πAI Lab', '团队 · πAI Lab'),
     'meta.team.desc': L('The people behind πAI Lab: the founder, team members and collaborators.', 'πAI Lab 的创始人、团队成员与合作者'),
 
@@ -83,13 +82,14 @@
     'kind.release': L('Release', '发布'), 'kind.article': L('Article', '文章'), 'kind.paper': L('Paper', '论文'), 'kind.milestone': L('Milestone', '大事记'),
     'news.items': L('{n} items', '{n} 项'),
     'news.item': L('{n} item', '{n} 项'),
-    'news.empty': L('Nothing here yet.', '暂无内容'),
+    'news.empty': L('Nothing here yet', '暂无内容'),
     'news.more': L('Read more', '了解更多'),
-    'news.film': L('Watch the launch film', '观看宣传片'),
+    'news.film': L('Watch the film', '观看宣传片'),
     'news.filmBack': L('Back to the figure', '返回配图'),
 
     /* ---- team ---- */
-    'team.lede': L('The people behind πAI Lab, part of the International Academy of Phronesis Medicine (Guangdong) and led by Academician Fuchu He', '⟦πAI Lab⟧ 的团队，隶属⟪广东智慧医学国际研究院⟫，由⟪贺福初院士⟫领衔'),
+    'team.lede': L('The people behind πAI Lab, part of the International Academy of Phronesis Medicine (Guangdong) and led by Fuchu He, President of the Academy and Academician of the Chinese Academy of Sciences',
+                   '⟦πAI Lab⟧ 的团队，隶属⟪广东智慧医学国际研究院⟫，由⟪研究院院长⟫、⟪中国科学院院士⟫⟪贺福初⟫领衔'),
     'team.bio': L('Principal Investigator at the International Academy of Phronesis Medicine (Guangdong). Founded πAI Lab, whose mission is Scaling Discovery.',
                   '⟪广东智慧医学国际研究院⟫课题组负责人（PI），创立 ⟦πAI Lab⟧，以 ⟦Scaling Discovery⟧ 为使命。'),
     'team.personal': L('Personal website', '个人主页'),
@@ -98,10 +98,7 @@
     'team.collab': L('Collaborators', '合作者'),
 
     /* ---- blog ---- */
-    'blog.inside': L('Inside the paper', '论文要点'),
-    'blog.read': L('Read', '阅读'),
-    'blog.art': L('A stack of thin ceramic pages threaded on a deep-blue spine; one page is lifted, and a lit paragraph on it matches the lit paragraph on the page below',
-                  '细薄的陶瓷书页串在深蓝色的轴上；一页被抬起，其上点亮的段落与下方书页上点亮的段落相对应')
+    'blog.tags': L('Topics', '话题')
   };
 
   /* ---- Work: five products. Order: OmniMind first. Do not imply a product belongs to one of the three layers. Product names stay English. ---- */
@@ -110,13 +107,13 @@
       line: L('A research workbench where an AI agent reads, analyses and searches the literature with you', '装在电脑上的 AI 智能体科研工作台'),
       icon: 'assets/products/omnimind.svg', iconKind: 'glyph', iconFlat: 'assets/products/omnimind-logo-flat.svg' },
     { id: 'omniknowledge', name: 'OmniKnowledge', host: 'omniknowledge.piailab.cn', url: 'https://omniknowledge.piailab.cn',
-      line: L('Full-text search across the world’s papers and patents', '全球论文与专利全文检索'),
+      line: L('A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text', '论文与专利的 ⟦Science-Ready⟧ ⟪统一知识底座⟫，可检索，可回到原文'),
       icon: 'assets/products/omniknowledge.svg', iconKind: 'glyph' },
     { id: 'omnischolar', name: 'OmniScholar', host: 'omnischolar.piailab.cn', url: 'https://omnischolar.piailab.cn',
       line: L('Scholarly question answering for researchers', '面向科研人员的学术问答'),
       icon: 'assets/products/omnischolar.svg', iconKind: 'tile' },
     { id: 'ai4snews', name: 'AI4S News', host: 'ai4snews.piailab.cn', url: 'https://ai4snews.piailab.cn',
-      line: L('Daily news on AI for Science', '人工智能驱动科学研究的每日资讯'),
+      line: L('Source-traceable bilingual news on AI and AI for Science', 'AI 与科学智能前沿的可溯源双语资讯'),
       icon: 'assets/products/ai4snews.svg', iconKind: 'glyph' },
     { id: 'euler', name: 'Euler', host: null, url: null,           // no public page: show name and line, no outbound link
       line: L('Collaboration for research teams', '科研团队的协作空间'),
@@ -128,32 +125,32 @@
   var news = [
     { id: 'omniknowledge-release', kind: 'release', date: '2026-12-01', year: 2026, featured: true,
       title: L('OmniKnowledge released', '《⟦OmniKnowledge⟧：\n面向科学智能时代的⟪统一知识底座》⟫'),
-      summary: L('Full-text search across the world’s papers and patents.', '全球论文与专利全文检索'),
+      summary: L('A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text', '论文与专利的 ⟦Science-Ready⟧ ⟪统一知识底座⟫，可检索，可回到原文'),
       url: 'https://mp.weixin.qq.com/s/ayUUU_UwY1y6bJApAmlciw', zhOnly: true, urlLabel: L('Read the announcement', '阅读发布公告'),   // WeChat article published 2026-12-01
       product: 'omniknowledge',
       image: L('assets/news/omniknowledge-hero-en.jpg', 'assets/news/omniknowledge-hero-zh.jpg'), imageW: 1600, imageH: 900,
       imageAlt: L('OmniKnowledge: a unified knowledge foundation for scientific intelligence', 'OmniKnowledge：面向科学智能时代的统一知识底座'),
-      film: { src: 'assets/news/ok-film.mp4', duration: L('1 min 48 s', '1 分 48 秒'), label: L('OmniKnowledge launch film, 1 minute 48 seconds', 'OmniKnowledge 宣传片，时长 1 分 48 秒') } },
+      // the film of 2026-12-06 (conference cut), 720p; each language page plays its own version
+      film: { src: L('assets/news/ok-film-en.mp4', 'assets/news/ok-film-zh.mp4'), duration: L('57 s', '57 秒'), label: L('OmniKnowledge film, 57 seconds', 'OmniKnowledge 宣传片，时长 57 秒') } },
     { id: 'scaling-discovery-article', kind: 'article', date: '2026-11-28', year: 2026,
       title: L('πAI Lab: Scaling Discovery', '《⟦πAI Lab⟧：⟦Scaling Discovery⟧》'),
-      summary: L('The lab’s opening article.', '实验室的开篇文章'),
+      summary: L('The lab’s opening article', '实验室的开篇文章'),
       url: 'https://mp.weixin.qq.com/s/tC9dXmf3Ohyjxs0H0Jd_cg', zhOnly: true, urlLabel: L('Read the article', '阅读文章'),      // WeChat article published 2026-11-28
       image: L('assets/news/scaling-discovery-figure.jpg', 'assets/news/scaling-discovery-figure.jpg'), imageW: 1600, imageH: 805,
       imageAlt: L('Scaling Discovery: research agents, a biomedical world model and infrastructure as three layers, with results flowing back',
                   '⟦Scaling Discovery⟧：科研智能体、生物医学世界模型与基础设施三层贯通，成果回流体系') },
-    { id: 'omnischolar-release', kind: 'milestone', date: '2026-09-20', year: 2026, title: L('OmniScholar released', '⟦OmniScholar⟧ 发布'), url: 'https://omnischolar.piailab.cn', product: 'omnischolar' },
     { id: 'ai4snews-release', kind: 'milestone', date: '2026-09-15', year: 2026, title: L('AI4S News released', '⟦AI4S News⟧ 发布'), url: 'https://ai4snews.piailab.cn', product: 'ai4snews' },
-    { id: 'lab-founded', kind: 'milestone', date: '2026-09-01', year: 2026, title: L('πAI Lab founded', '⟦πAI Lab⟧ 成立'), url: null },
+    { id: 'lab-founded', kind: 'milestone', date: '2026-09', year: 2026, title: L('πAI Lab founded', '⟦πAI Lab⟧ 成立'), url: null },   // month only: no exact day is on record
     // Papers: venue text as the lab’s own paper posts state it. No dates, no numbers. Venue and paper names stay English.
     { id: 'knowmebenchv2', kind: 'paper', date: null, year: 2026, venue: 'EMNLP 2026', title: L('KnowMeBenchV2', '⟦KnowMeBenchV2⟧'),
-      summary: L('A benchmark built on long personal video logs: can an agent come to know a person across many encounters, stay grounded in evidence, and decline to answer when the evidence is thin?',
+      summary: L('A benchmark built on long personal video logs: whether an agent can come to know a person across many encounters, stay grounded in evidence, and decline to answer when the evidence is thin',
                  '以长时个人视频日志构建的评测：⟪智能体⟫能否在多次相处中了解一个人，始终以证据为依据，并在证据不足时拒绝作答'), url: null },
     { id: 'livecannbench', kind: 'paper', date: null, year: 2026, venue: 'Findings of ACL 2026', title: L('LiveCANNBench', '⟦LiveCANNBench⟧'),
-      summary: L('A benchmark of real engineering tasks that tests AI coding agents on the Huawei Ascend CANN software stack.',
+      summary: L('A benchmark of real engineering tasks that tests AI coding agents on the Huawei Ascend CANN software stack',
                  '以真实工程任务，检验 AI 编程⟪智能体⟫在华为昇腾 ⟦CANN⟧ 软件栈上的表现'),
       url: 'https://github.com/sijieaaa/LiveCANNBench', urlLabel: L('GitHub', 'GitHub') },
     { id: 'ecdd', kind: 'paper', date: null, year: 2026, venue: null, title: L('ECDD', '证据条件依赖蒸馏 ⟦ECDD⟧'),
-      summary: L('A distillation method that makes a small medical vision-language model rely on image evidence the way its teacher does, instead of answering without looking.',
+      summary: L('A distillation method that makes a small medical vision-language model rely on image evidence the way its teacher does, instead of answering without looking',
                  '一种蒸馏方法：使小型医学视觉语言模型像⟪教师模型⟫一样依赖图像证据，而不是不看图作答'), url: null }
   ];
 
@@ -169,7 +166,8 @@
     { id: 'qiuran-ren', name: L('Qiuran Ren', '任秋燃'), role: L('AI Algorithms & Backend Engineer', 'AI 算法与后端工程师'), photo: 'assets/team/qiuran-ren.webp' },
     { id: 'wenjun-li', name: L('Wenjun Li', '李文俊'), role: L('AI Platform Engineer', 'AI 平台工程师'), photo: 'assets/team/wenjun-li.webp' },
     { id: 'rongfeng-zheng', name: L('Rongfeng Zheng', '郑蓉锋'), role: L('Knowledge Discovery AI Engineer', '知识发现 AI 工程师'), photo: 'assets/team/rongfeng-zheng.webp' },
-    { id: 'kezhao-lai', name: L('Kezhao Lai', '赖柯兆'), role: null, photo: 'assets/team/kezhao-lai.webp' }          // no role shown
+    { id: 'kezhao-lai', name: L('Kezhao Lai', '赖柯兆'), role: null, photo: 'assets/team/kezhao-lai.webp' },         // no role shown
+    { id: 'yuhang-zhang', name: L('Yuhang Zhang', '张宇航'), role: L('Scientific Data Intern', '科学数据实习生'), photo: 'assets/team/yuhang-zhang.webp' }   // portrait restyled from his own photo to the team style (2026-12-07)
   ];
   // Fuchu He has no card: he is named once, in the Team page lede (team.html).
 
@@ -221,25 +219,31 @@
   window.PIAI = {
     L: L, ui: ui,
     brand: brand, nav: nav, products: products, news: news,
-    // Technical write-ups, newest first. Only real, public documents: today that is the OmniKnowledge paper (cover date November 2026).
-    // The primary button opens the paper in the reader's language; the page count is the count of that file (English preprint 18 pages, Chinese paper 16 pages).
+    // Technical write-ups, newest first, read as a feed: the newest is the lead card. Only real documents, as their own files state them.
+    // url opens the document in the reader's language; alt is the small link to the other language. An entry not yet public has a status and no url.
+    // Each card carries one figure from the document itself (cropped from the PDF; the OmniKnowledge figure is labelled in English in both versions).
     blog: [{
+      id: 'ai4snews-report', kind: L('Technical report', '技术报告'), month: '2026-12', product: 'ai4snews',
+      title: L('AI4S News: A\u00a0Source-Traceable Bilingual News System for AI and AI for Science', '⟦AI4S News⟧：面向 AI 与⟪科学智能前沿的⟫⟪可溯源双语资讯系统⟫'),   // the 2026-12-05 title; the PDF cover (v1.1) still carries the earlier one
+      summary: L('How AI4S News traces each report to its original source, checks every report the same way before publication, and answers questions only from what it has published',
+                 '介绍 ⟦AI4S News⟧ 如何把每篇报道⟪追溯到原始来源⟫、⟪发布前统一核验⟫，并只依据已发布的报道回答问题'),
+      url: L('https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-EN.pdf', 'https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-ZH.pdf'),
+      alt: L({ label: '中文版', lang: 'zh-CN', url: 'https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-ZH.pdf' },
+             { label: 'English', lang: 'en', url: 'https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-EN.pdf' }),
+      image: L('assets/blog/ai4snews-overview-en.webp', 'assets/blog/ai4snews-overview-zh.webp'), imageW: 1600, imageH: 860,   // Figure 1 of the report (v1.1), each language its own
+      imageAlt: L('Figure 1 of the report, an overview of AI4S News: the sources of seven content types on the left, the editorial pipeline in the middle, and the entry points for readers and agents on the right',
+                  '报告图 1，⟦AI4S News⟧ 系统总览：左侧是七类内容的来源，中间是编辑链路，右侧是读者与智能体的入口'),
+      tags: L(['type-aware provenance', 'span-anchored verification', 'grounded Q&A', 'bilingual'], ['按内容类型溯源', '全站统一核验', '站内受控问答', '中英双语'])   // from the report's own subtitle
+    }, {
       id: 'omniknowledge-paper', kind: L('Technical paper', '技术论文'), month: '2026-11', product: 'omniknowledge',
-      title: L('OmniKnowledge: A Unified Knowledge Foundation for Scientific Intelligence', '⟦OmniKnowledge⟧：面向科学智能时代的统一知识底座'),
-      summary: L('One structured, source-traceable corpus of papers and patents that scientific agents can search, read and cite.',
-                 '⟦πAI Lab⟧ 推出 ⟦OmniKnowledge⟧，把全球论文与专利组织为可检索、可溯源的知识体系，让每一项结论都能回到原始证据。现已免费开放。'),
-      byline: L('Jingkuan Yang et al.', '杨靖宽 等'),
-      meta: L(['18 pages', 'PDF'], ['16 页', 'PDF']),
-      links: L([{ label: 'Read the English preprint', url: 'https://omniknowledge.piailab.cn/reports/OmniKnowledge-Preprint-EN.pdf' },
-                { label: 'Chinese version', url: 'https://omniknowledge.piailab.cn/reports/OmniKnowledge-Paper-ZH.pdf' }],
-               [{ label: '中文论文', url: 'https://omniknowledge.piailab.cn/reports/OmniKnowledge-Paper-ZH.pdf' },
-                { label: '英文预印本', url: 'https://omniknowledge.piailab.cn/reports/OmniKnowledge-Preprint-EN.pdf' }]),
-      inside: [
-        { h: L('Four-layer architecture', '四层架构'), p: L('Offline construction, storage, online serving and a unified interface for agents and researchers.', '离线构建、存储、在线服务，以及面向⟪智能体⟫与研究者的统一接口') },
-        { h: L('Index and truth store apart', '索引与原文库分离'), p: L('Search ranks; a read-only store keeps the original paragraphs untruncated and unrewritten.', '检索索引负责排序，只读的原文库⟪完整⟫保存原始段落，不截断、不改写') },
-        { h: L('Public benchmarks', '公开基准'), p: L('Five agent frameworks on PaperFindingBench and ScholarQA-CS2, against a web-search baseline.', '五个⟪智能体⟫框架，⟪接入⟫ ⟦OmniKnowledge⟧ 与使用⟪网页搜索⟫，在 ⟦PaperFindingBench⟧ 与 ⟦ScholarQA-CS2⟧ 上对比') },
-        { h: L('Three case studies', '三个案例'), p: L('A cross-disciplinary literature network, methods matched across fields, and an interdisciplinary review.', '跨学科脉络发现、⟪跨领域⟫⟪方法⟫对照，以及可溯源的前沿综述') }
-      ]
+      title: L('OmniKnowledge: A Unified Science-Ready Knowledge Foundation for Scientific Intelligence', '⟦OmniKnowledge⟧：⟪为科学智能而建的⟫ ⟦Science-Ready⟧ ⟪统一知识底座⟫'),   // the 2026-12-05 title
+      summary: L('πAI Lab introduces OmniKnowledge, which organizes papers and patents so that agents and researchers can search, read and cite them, with open-access full text traceable to the original paragraph. Free to use.',
+                 '⟦πAI Lab⟧ 推出 ⟦OmniKnowledge⟧，把论文与专利组织为可检索、可通读、可引证的知识体系，开放获取的全文可回到原文段落。现已免费开放。'),
+      status: L('Coming soon on arXiv', '即将发布（arXiv 筹备中）'),   // wording of omniknowledge.piailab.cn; no public PDF until then
+      image: 'assets/blog/omniknowledge-architecture.webp', imageW: 1600, imageH: 1310,   // Figure 1-1 of the paper (2026-11-29 version)
+      imageAlt: L('Figure 1-1 of the paper, the overall architecture of OmniKnowledge: offline construction, a storage layer with an index store and a truth store, online serving, and interfaces for researchers and agents',
+                  '论文图 1-1，⟦OmniKnowledge⟧ 系统总体架构：离线构建、由索引库与原文库组成的存储层、在线服务，以及面向研究者与智能体的接口'),
+      tags: L(['Science-Ready', 'papers and patents', 'traceable evidence', 'MCP tools'], ['Science-Ready', '论文与专利', '可溯源证据', 'MCP 工具'])   // from the approved card title (the wording of omniknowledge.piailab.cn) and Figure 1-1
     }],
     team: team, collaborators: collaborators, social: social, institute: institute, copy: copy
   };

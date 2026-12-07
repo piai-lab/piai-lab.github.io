@@ -1,4 +1,4 @@
-/* πAI Lab · the studio the three-dimensional figures share (home page and Blog).
+/* πAI Lab · the studio the three-dimensional figures share (home page).
    One clock (a base period B = 6 s; every long motion is a whole multiple of it), one pointer and one scroll phase (the same slow
    parallax for every canvas), and one studio: environment, key light and the three materials of the family (satin ceramic, satin metal,
    anodised blue metal). Classic script, loaded after site.js and before the figure scripts. */
