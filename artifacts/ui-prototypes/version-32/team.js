@@ -81,7 +81,7 @@
       '</div></section>';
     }
 
-    /* 2. Members: one even grid, one tile size, one eye line */
+    /* 2. Members: five a row, one tile size, one eye line */
     html +=
     '<section class="tm-section" aria-labelledby="tm-members"><div class="tm-narrow">' +
       '<h2 class="sec-h" id="tm-members" data-reveal>' + P.th('team.members') + '</h2>' +
@@ -96,7 +96,7 @@
           '<span class="tm-position">' + esc(role) + '</span></span>';
         var label = [P.txt(m.name), role, P.t('team.personal').toLowerCase()].filter(Boolean).join(P.t('list.sep'));
         var tag = m.page ? '<a class="tm-card is-link" href="' + personal(m) + '" aria-label="' + esc(label) + '">' : '<div class="tm-card">';
-        return '<li class="tm-item" data-reveal style="--d:' + ((i % 3) * .09).toFixed(2) + 's">' + tag + inner + (m.page ? '</a>' : '</div>') + '</li>';
+        return '<li class="tm-item" data-reveal style="--d:' + ((i % 5) * .07).toFixed(2) + 's">' + tag + inner + (m.page ? '</a>' : '</div>') + '</li>';
       }).join('') + '</ul>' +
     '</div></section>';
 
