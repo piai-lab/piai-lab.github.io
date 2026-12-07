@@ -89,7 +89,7 @@
 
     /* ---- team ---- */
     'team.lede': L('The people behind πAI Lab, part of the International Academy of Phronesis Medicine (Guangdong) and led by Fuchu He, President of the Academy and Academician of the Chinese Academy of Sciences',
-                   '⟦πAI Lab⟧ 的团队，隶属⟪广东智慧医学国际研究院⟫，由研究院院长、⟪中国科学院院士⟫⟪贺福初⟫领衔'),
+                   '⟦πAI Lab⟧ 的团队，隶属⟪广东智慧医学国际研究院⟫，由⟪研究院院长⟫、⟪中国科学院院士⟫⟪贺福初⟫领衔'),
     'team.bio': L('Principal Investigator at the International Academy of Phronesis Medicine (Guangdong). Founded πAI Lab, whose mission is Scaling Discovery.',
                   '⟪广东智慧医学国际研究院⟫课题组负责人（PI），创立 ⟦πAI Lab⟧，以 ⟦Scaling Discovery⟧ 为使命。'),
     'team.personal': L('Personal website', '个人主页'),

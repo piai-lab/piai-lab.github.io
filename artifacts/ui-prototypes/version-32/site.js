@@ -69,7 +69,7 @@
       var v = b.getAttribute(n);
       if (v == null) { if (a.hasAttribute(n)) a.removeAttribute(n); } else if (a.getAttribute(n) !== v) a.setAttribute(n, v);
     });
-    if (a.tagName === 'IMG' && b.getAttribute('src') != null && a.getAttribute('src') !== b.getAttribute('src')) a.setAttribute('src', b.getAttribute('src'));
+    if ((a.tagName === 'IMG' || a.tagName === 'VIDEO') && b.getAttribute('src') != null && a.getAttribute('src') !== b.getAttribute('src')) a.setAttribute('src', b.getAttribute('src'));   // a film per language: the new cut loads, a playing film stops
   }
   function adopt(n) {   // a node that enters the page during a language change appears settled, not animating in
     if (n.nodeType === 1) { each([n].concat(Array.prototype.slice.call(n.querySelectorAll('[data-reveal]'))), function (e) { if (e.hasAttribute('data-reveal')) { e.setAttribute('data-reveal-seen', ''); e.classList.add('is-in'); } }); }
