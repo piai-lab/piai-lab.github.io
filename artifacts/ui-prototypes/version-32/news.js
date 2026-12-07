@@ -33,7 +33,7 @@
         (actions ? '<div class="nf-actions' + (film ? ' nf-actions--stack' : '') + '">' + actions + '</div>' : '') +
       '</div>' +
       '<div class="nf-art"><div class="nf-fig">' + (it.url ? '<a ' + P.ext(it.url) + ' tabindex="-1" aria-hidden="true">' : '<span>') + '<img src="' + src + '" width="' + it.imageW + '" height="' + it.imageH + '"' + (first ? '' : ' loading="lazy"') + ' decoding="async" alt="' + esc(alt) + '">' + (it.url ? '</a>' : '</span>') + '</div>' +
-        (film ? '<video class="nf-video" data-keep id="' + fid + '" controls preload="none" playsinline poster="' + src + '" aria-label="' + esc(P.txt(film.label)) + '"><source src="' + film.src + '" type="video/mp4"></video>' : '') +
+        (film ? '<video class="nf-video" data-keep id="' + fid + '" controls preload="none" playsinline poster="' + src + '" aria-label="' + esc(P.txt(film.label)) + '"><source src="' + P.tr(film.src) + '" type="video/mp4"></video>' : '') +
       '</div>' +
     '</article>';
   }
