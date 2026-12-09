@@ -15,18 +15,17 @@
         '<div class="wf-copy">' +
           '<h2 class="wf-name"' + P.enAttr() + '>' + esc(p.name) + '</h2>' +
           '<p class="wf-line">' + P.html(p.line) + '</p>' +
-          '<div class="wf-actions"><a class="btn" ' + P.ext(p.url) + '>' + P.html(P.ui['work.open'], { name: p.name }) + P.icon('arrow-up-right', 17) + P.newTab() + '</a><span class="wf-host">' + esc(p.host) + '</span></div>' +
+          '<div class="wf-actions"><a class="btn" ' + P.ext(p.url) + ' title="' + esc(p.name + ' — ' + P.txt(p.line)) + '">' + P.html(P.ui['work.open'], { name: p.name }) + P.icon('arrow-up-right', 17) + P.newTab() + '</a></div>' +
         '</div>' +
         '<div class="wf-art" aria-hidden="true"><span class="wf-halo"></span><img class="wf-logo" src="' + (p.iconFlat || p.icon) + '" alt="" width="260" height="260"></div>' +
       '</article></section>';
   }
 
   function cardHtml(p) {
-    return '<a class="card wp" ' + P.ext(p.url) + '>' +
+    return '<a class="card wp" ' + P.ext(p.url) + ' title="' + esc(p.name + ' — ' + P.txt(p.line)) + '">' +
       '<span class="wp-top">' + P.productIcon(p, 52) + '<span class="wp-go">' + P.icon('arrow-up-right', 18) + '</span></span>' +
       '<h3 class="wp-name"' + P.enAttr() + '>' + esc(p.name) + '</h3>' +
-      '<p class="wp-line">' + P.html(p.line) + '</p>' +
-      '<span class="wp-host">' + esc(p.host) + '</span>' + P.newTab() + '</a>';
+      '<p class="wp-line">' + P.html(p.line) + '</p>' + P.newTab() + '</a>';
   }
 
   function rowHtml(p) {

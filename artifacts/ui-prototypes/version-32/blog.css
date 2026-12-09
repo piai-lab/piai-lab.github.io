@@ -50,13 +50,20 @@ html[lang="zh-CN"] .bl-post--lead .bl-title{line-height:1.36}
   .bl-post--lead .bl-body{grid-row:2;grid-column:1;padding-inline:clamp(8px,2.6vw,22px)}
 }
 @media (max-width:760px){
-  .bl-post{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 12px 20px}
-  .bl-fig{grid-row:1;grid-column:1;aspect-ratio:16/9;border-radius:16px}
-  .bl-post--lead .bl-fig{aspect-ratio:auto}
+  .bl-post{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 12px 18px}
+  .bl-fig,.bl-post--lead .bl-fig{grid-row:1;grid-column:1;aspect-ratio:auto;padding:8px;border-radius:14px}
+  .bl-fig img{height:auto}
   .bl-body,.bl-post--lead .bl-body{grid-row:2;grid-column:1;padding-inline:8px}
-  .bl-post--lead .bl-title{font-size:22px}
-  .bl-post--lead .bl-sum{font-size:15.5px}
+  .bl-title{font-size:18px;line-height:1.36}
+  .bl-post--lead .bl-title{font-size:19.5px;line-height:1.36}
+  .bl-post--lead .bl-sum{font-size:14.5px;line-height:1.66}
   .bl-sum{-webkit-line-clamp:6;line-clamp:6}   /* a phone card has room for the whole summary */
+  .bl-foot{flex-direction:column;align-items:flex-start;margin-top:14px;gap:10px}
+  .bl-tags{gap:6px}
+  .bl-tags li{padding:3px 9px;border-radius:999px;background:rgba(var(--shadow-rgb),.048);font-size:12px;color:var(--muted)}
+  .bl-alt,.bl-status{margin-left:0}
+  .bl-alt{min-height:44px;margin-block:-6px;padding:0 2px;font-size:13.5px}
+  .bl-status{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .bl-fig img,.bl-alt svg{transition:none}

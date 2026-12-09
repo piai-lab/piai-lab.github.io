@@ -26,11 +26,13 @@
   .m-text{max-width:34em}
   .m-art{min-height:clamp(260px,50vw,360px);margin:0}
 }
-@media (max-width:600px){
+@media (max-width:640px){
+  .s-mission{padding-block:28px 22px}
   .m-long{display:none}.m-short{display:inline}
   .m-card{border-radius:var(--r-l)}
-  .m-copy{padding:30px 22px 0}
-  .m-text{font-size:17px;line-height:1.72;text-wrap:pretty;max-width:none}
-  .m-art{min-height:270px}
+  .m-copy{padding:26px 22px 0;text-align:center}
+  .m-text{font-size:16px;line-height:1.72;text-wrap:balance;max-width:22em;margin-inline:auto}
+  html[lang="zh-CN"] .m-text{font-size:15.5px;line-height:1.8}
+  .m-art{min-height:clamp(196px,50vw,236px);margin-top:-10px}
 }
 @media (prefers-reduced-motion:reduce){.m-canvas{transition:none}}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://piailab.cn/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/"/>
+  </url>
+  <url>
+    <loc>https://piailab.cn/work/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/work/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/work/"/>
+  </url>
+  <url>
+    <loc>https://piailab.cn/news/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/news/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/news/"/>
+  </url>
+  <url>
+    <loc>https://piailab.cn/blog/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/blog/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/blog/"/>
+  </url>
+  <url>
+    <loc>https://piailab.cn/team/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/team/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/team/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/team/"/>
+  </url>
+  <url>
+    <loc>https://piailab.cn/people/mingyang-yan/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://piailab.cn/people/ronghao-chen/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://piailab.cn/people/yushuai-wu/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://piailab.cn/people/zaoqu-liu/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
