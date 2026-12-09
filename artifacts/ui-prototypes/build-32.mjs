@@ -50,7 +50,7 @@ const ALLOWED_EXTERNAL_HOSTS = [
   'beian.miit.gov.cn', // the filing record in the footer
 ];
 // URLs that are identifiers, not links.
-const IDENTIFIER_URL = /^https?:\/\/(?:www\.w3\.org\/(?:1999|2000)\/|schema\.org\/)/;
+const IDENTIFIER_URL = /^https?:\/\/(?:www\.w3\.org\/(?:1999|2000)\/|schema\.org(?:\/|$))/;
 const OG_IMAGE_SOURCE = 'assets/hero/poster-desktop.jpg'; // the hero poster
 // Explicit allow-list of entry pages. Only these and what they reach are shipped.
 const PAGES = [
@@ -481,29 +481,41 @@ async function buildSite(srcDir) {
     }
     const og = await emit(OG_IMAGE_SOURCE).catch(() => null);
     if (!srcSet.has(OG_IMAGE_SOURCE)) problem(where, `Open Graph image source ${OG_IMAGE_SOURCE} is missing`);
+    const appleIcon = await emit('assets/brand/apple-touch-icon.png').catch(() => null);
+    const faviconSvg = await emit('assets/brand/piai-lab-favicon.svg').catch(() => null);
     const size = og && og.bytes ? jpegSize(og.bytes) : null;
     const esc = s => String(s).replace(/"/g, '&quot;');
     const absolute = `${SITE_ORIGIN}${page.url}`;
+    const ogUrl = `${SITE_ORIGIN}${og ? og.url : ''}`;
+    const logoUrl = `${SITE_ORIGIN}${appleIcon ? appleIcon.url : (faviconSvg ? faviconSvg.url : '')}`;
+    const jsonLd = piai ? buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title: title || '', description: description || ''}) : null;
     const head = [
+      `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">`,
       `<link rel="canonical" href="${absolute}">`,
       `<link rel="alternate" hreflang="en" href="${absolute}">`,
       `<link rel="alternate" hreflang="zh-CN" href="${absolute}?lang=zh">`,
       `<link rel="alternate" hreflang="x-default" href="${absolute}">`,
+      `<link rel="alternate" type="text/plain" title="LLMs.txt" href="${SITE_ORIGIN}/llms.txt">`,
+      `<link rel="manifest" href="/manifest.webmanifest">`,
       `<meta property="og:type" content="website">`,
+      `<meta property="og:locale" content="en_US">`,
+      `<meta property="og:locale:alternate" content="zh_CN">`,
       `<meta property="og:site_name" content="${SITE_NAME}">`,
       `<meta property="og:title" content="${esc(title || '')}">`,
       `<meta property="og:description" content="${esc(description || '')}">`,
       `<meta property="og:url" content="${absolute}">`,
-      `<meta property="og:image" content="${SITE_ORIGIN}${og ? og.url : ''}">`,
+      `<meta property="og:image" content="${ogUrl}">`,
       size ? `<meta property="og:image:width" content="${size.width}">` : null,
       size ? `<meta property="og:image:height" content="${size.height}">` : null,
       `<meta name="twitter:card" content="summary_large_image">`,
       `<meta name="twitter:title" content="${esc(title || '')}">`,
       `<meta name="twitter:description" content="${esc(description || '')}">`,
-      `<meta name="twitter:image" content="${SITE_ORIGIN}${og ? og.url : ''}">`,
+      `<meta name="twitter:image" content="${ogUrl}">`,
+      jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : null,
     ].filter(Boolean).join('\n');
     if (!/<\/head>/i.test(markup)) problem(where, 'page has no </head>');
     markup = markup.replace(/<\/head>/i, () => `${head}\n</head>`).replace(/\n{3,}/g, '\n\n');
+    if (piai) markup = injectStaticFallback(markup, page, piai);
     pageRecords.push({page, html: Buffer.from(markup), deps: ctx.deps, title, description});
   }
 
@@ -551,6 +563,7 @@ async function buildSite(srcDir) {
   }
 
   // ---- run
+  const piai = srcSet.has('content.js') ? loadPiaiData(readText('content.js')) : null;
   for (const page of PAGES) await buildPage(page);
   const notices = fs.readFileSync(path.join(dir, 'THIRD_PARTY_NOTICES.txt'));
   const noticesText = notices.toString('utf8');
@@ -602,7 +615,421 @@ async function buildSite(srcDir) {
   }
   if (unreachedReport.length) warnings.push(`not referenced, therefore not shipped:\n    ${unreachedReport.join('\n    ')}`);
 
-  return {problems, warnings, records, pageRecords, notices, srcFiles};
+  return {problems, warnings, records, pageRecords, notices, srcFiles, piai};
+}
+
+// ------------------------------------------------------------------------------------------------ SEO & GEO generators
+function loadPiaiData(code) {
+  const sandbox = {window: {}};
+  vm.runInNewContext(code, sandbox, {filename: 'content.js'});
+  return sandbox.window.PIAI || null;
+}
+
+function seoText(v, lang = 'en') {
+  const raw = v && typeof v === 'object' && !Array.isArray(v) && 'en' in v ? (v[lang] ?? v.en) : v;
+  return String(raw == null ? '' : raw).replace(/[⟦⟧⟪⟫]/g, '').replace(/\n/g, ' ').replace(/\s{2,}/g, ' ').trim();
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+
+function isSubsiteUrl(url) {
+  return /^https:\/\/[a-z0-9-]+\.piailab\.cn(?:\/|$)/i.test(String(url || ''));
+}
+
+function relAttrFor(url) {
+  return isSubsiteUrl(url) ? 'noopener' : 'noopener noreferrer';
+}
+
+function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description}) {
+  const orgId = `${SITE_ORIGIN}/#organization`;
+  const siteId = `${SITE_ORIGIN}/#website`;
+  const subsites = (piai.products || []).filter(p => p.url).map(p => p.url);
+  const socialUrls = (piai.social || []).filter(s => s.url).map(s => s.url);
+  const lead = (piai.team || []).find(m => m.lead);
+  const org = {
+    '@type': 'ResearchOrganization',
+    '@id': orgId,
+    name: piai.brand?.name || SITE_NAME,
+    alternateName: ['PiAI Lab', 'PIAI Lab'],
+    url: `${SITE_ORIGIN}/`,
+    logo: logoUrl ? {'@type': 'ImageObject', url: logoUrl} : undefined,
+    image: ogUrl || undefined,
+    description: seoText(piai.ui?.['meta.home.desc'], 'en'),
+    foundingDate: '2026-09',
+    email: piai.institute?.email ? `mailto:${piai.institute.email}` : undefined,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'International Academy of Phronesis Medicine (Guangdong)',
+    },
+    founder: lead ? {
+      '@type': 'Person',
+      name: seoText(lead.name, 'en'),
+      jobTitle: seoText(lead.title, 'en'),
+      url: lead.page ? `${SITE_ORIGIN}${lead.page}` : undefined,
+    } : undefined,
+    sameAs: [...new Set([...socialUrls, ...subsites])],
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': siteId,
+    url: `${SITE_ORIGIN}/`,
+    name: piai.brand?.name || SITE_NAME,
+    description: seoText(piai.ui?.['meta.home.desc'], 'en'),
+    inLanguage: ['en', 'zh-CN'],
+    publisher: {'@id': orgId},
+  };
+  const softwareItems = (piai.products || []).map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'SoftwareApplication',
+      name: p.name,
+      url: p.url || `${SITE_ORIGIN}/work/`,
+      description: seoText(p.line, 'en'),
+      applicationCategory: 'ScientificApplication',
+      operatingSystem: 'Web',
+      publisher: {'@id': orgId},
+      sameAs: p.url || undefined,
+    },
+  }));
+  const graph = [org, website];
+  if (page.url !== '/') {
+    const label = page.url.replace(/\//g, '');
+    const pageName = label.charAt(0).toUpperCase() + label.slice(1);
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {'@type': 'ListItem', position: 1, name: 'πAI Lab', item: `${SITE_ORIGIN}/`},
+        {'@type': 'ListItem', position: 2, name: pageName, item: absolute},
+      ],
+    });
+  }
+  if (page.url === '/') {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${absolute}#webpage`,
+      url: absolute,
+      name: title,
+      description,
+      isPartOf: {'@id': siteId},
+      about: {'@id': orgId},
+      inLanguage: ['en', 'zh-CN'],
+      hasPart: (piai.products || []).filter(p => p.url).map(p => ({
+        '@type': 'WebApplication',
+        name: p.name,
+        url: p.url,
+        description: seoText(p.line, 'en'),
+      })),
+    });
+  } else if (page.url === '/work/') {
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${absolute}#webpage`,
+      url: absolute,
+      name: title,
+      description,
+      isPartOf: {'@id': siteId},
+      mainEntity: {'@type': 'ItemList', numberOfItems: softwareItems.length, itemListElement: softwareItems},
+    });
+  } else if (page.url === '/news/') {
+    const newsItems = (piai.news || []).map((n, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': n.kind === 'paper' ? 'ScholarlyArticle' : 'NewsArticle',
+        headline: seoText(n.title, 'en'),
+        description: n.summary ? seoText(n.summary, 'en') : undefined,
+        datePublished: n.date || `${n.year}`,
+        url: n.url || absolute,
+        publisher: {'@id': orgId},
+      },
+    }));
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${absolute}#webpage`,
+      url: absolute,
+      name: title,
+      description,
+      isPartOf: {'@id': siteId},
+      mainEntity: {'@type': 'ItemList', numberOfItems: newsItems.length, itemListElement: newsItems},
+    });
+  } else if (page.url === '/blog/') {
+    const posts = (piai.blog || []).map(b => ({
+      '@type': 'TechArticle',
+      headline: seoText(b.title, 'en'),
+      description: seoText(b.summary, 'en'),
+      datePublished: b.month,
+      url: b.url ? seoText(b.url, 'en') : absolute,
+      inLanguage: b.alt ? ['en', 'zh-CN'] : ['en'],
+      keywords: Array.isArray(b.tags?.en) ? b.tags.en.join(', ') : undefined,
+      publisher: {'@id': orgId},
+    }));
+    graph.push({
+      '@type': 'Blog',
+      '@id': `${absolute}#blog`,
+      url: absolute,
+      name: title,
+      description,
+      isPartOf: {'@id': siteId},
+      publisher: {'@id': orgId},
+      blogPost: posts,
+    });
+  } else if (page.url === '/team/') {
+    const people = (piai.team || []).map(m => ({
+      '@type': 'Person',
+      name: seoText(m.name, 'en'),
+      jobTitle: seoText(m.title || m.role, 'en'),
+      url: m.page ? `${SITE_ORIGIN}${m.page}` : undefined,
+      worksFor: {'@id': orgId},
+    }));
+    graph.push({
+      '@type': 'AboutPage',
+      '@id': `${absolute}#webpage`,
+      url: absolute,
+      name: title,
+      description,
+      isPartOf: {'@id': siteId},
+      mainEntity: {'@type': 'ItemList', numberOfItems: people.length, itemListElement: people.map((p, i) => ({'@type': 'ListItem', position: i + 1, item: p}))},
+    });
+  }
+  return {'@context': 'https://schema.org', '@graph': graph};
+}
+
+function injectStaticFallback(markup, page, piai) {
+  const navLinks = `<nav aria-label="Site navigation"><a href="/">Home</a> <a href="/work/">Work</a> <a href="/news/">News</a> <a href="/blog/">Blog</a> <a href="/team/">Team</a></nav>`;
+  const subsiteLinks = (piai.products || []).filter(p => p.url)
+    .map(p => `<li><a href="${escHtml(p.url)}" rel="${relAttrFor(p.url)}" title="${escHtml(`${p.name} — ${seoText(p.line, 'en')}`)}">${escHtml(p.name)}</a>: ${escHtml(seoText(p.line, 'en'))}</li>`).join('');
+  if (page.url === '/') {
+    const missionHtml = `<div class="ssr-fallback"><p>${escHtml(seoText(piai.copy?.mission, 'en'))}</p>${navLinks}<ul>${subsiteLinks}</ul></div>`;
+    const layersHtml = `<div class="ssr-fallback"><h2>${escHtml(seoText(piai.ui?.['layers.h'], 'en'))}</h2><ol>${(piai.copy?.layers || []).map(l => `<li><h3>${escHtml(seoText(l.name, 'en'))}</h3><p>${escHtml(seoText(l.text, 'en'))}</p></li>`).join('')}</ol></div>`;
+    return markup
+      .replace(/(<section\b[^>]*\bid="mission"[^>]*>)([\s\S]*?)(<\/section>)/i, `$1${missionHtml}$3`)
+      .replace(/(<section\b[^>]*\bid="layers"[^>]*>)([\s\S]*?)(<\/section>)/i, `$1${layersHtml}$3`);
+  }
+  let body = '';
+  if (page.url === '/work/') {
+    const all = (piai.products || []).map(p => {
+      const desc = escHtml(seoText(p.line, 'en'));
+      if (p.url) return `<li><a href="${escHtml(p.url)}" rel="${relAttrFor(p.url)}" title="${escHtml(`${p.name} — ${seoText(p.line, 'en')}`)}">${escHtml(p.name)}</a> — ${desc} (${escHtml(p.host)})</li>`;
+      return `<li>${escHtml(p.name)} — ${desc} (Used within πAI Lab)</li>`;
+    }).join('');
+    body = `${navLinks}<ul>${all}</ul>`;
+  } else if (page.url === '/news/') {
+    const items = (piai.news || []).map(n => {
+      const t = escHtml(seoText(n.title, 'en'));
+      const sum = n.summary ? `: ${escHtml(seoText(n.summary, 'en'))}` : '';
+      const when = escHtml(n.date || n.venue || String(n.year));
+      const head = n.url ? `<a href="${escHtml(n.url)}" rel="${relAttrFor(n.url)}">${t}</a>` : t;
+      return `<li>${when} · ${head}${sum}</li>`;
+    }).join('');
+    body = `${navLinks}<ul>${items}</ul>`;
+  } else if (page.url === '/blog/') {
+    const posts = (piai.blog || []).map(b => {
+      const t = escHtml(seoText(b.title, 'en'));
+      const sum = escHtml(seoText(b.summary, 'en'));
+      const url = b.url ? seoText(b.url, 'en') : '';
+      const head = url ? `<a href="${escHtml(url)}" rel="${relAttrFor(url)}">${t}</a>` : t;
+      return `<article><h2>${head}</h2><p>${sum}</p></article>`;
+    }).join('');
+    body = `${navLinks}${posts}`;
+  } else if (page.url === '/team/') {
+    const members = (piai.team || []).map(m => {
+      const name = escHtml(seoText(m.name, 'en'));
+      const role = escHtml(seoText(m.title || m.role, 'en'));
+      const who = m.page ? `<a href="${escHtml(m.page)}">${name}</a>` : name;
+      return `<li>${who} — ${role}</li>`;
+    }).join('');
+    const collabs = (piai.collaborators || []).map(c => {
+      const name = escHtml(seoText(c.name, 'en'));
+      const aff = c.affiliation ? ` — ${escHtml(seoText(c.affiliation, 'en'))}` : '';
+      return `<li>${name}${aff}</li>`;
+    }).join('');
+    body = `${navLinks}<h2>Members</h2><ul>${members}</ul><h2>Collaborators</h2><ul>${collabs}</ul>`;
+  }
+  return body ? markup.replace(/<div id="page-body"><\/div>/i, `<div id="page-body"><div class="ssr-fallback">${body}</div></div>`) : markup;
+}
+
+function buildRobotsTxt() {
+  return [
+    '# πAI Lab (https://piailab.cn/) — Search & AI Crawler Policy',
+    'User-agent: *',
+    'Allow: /',
+    '',
+    '# AI Search & Generative Engine Crawlers (GEO)',
+    'User-agent: GPTBot',
+    'Allow: /',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    'User-agent: ChatGPT-User',
+    'Allow: /',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    'User-agent: Baiduspider',
+    'Allow: /',
+    'User-agent: Bytespider',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+    `# LLMs.txt: ${SITE_ORIGIN}/llms.txt`,
+    '',
+  ].join('\n');
+}
+
+function buildSitemapXml(slugs) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [];
+  for (const page of PAGES) {
+    const loc = `${SITE_ORIGIN}${page.url}`;
+    const priority = page.url === '/' ? '1.0' : '0.8';
+    urls.push([
+      '  <url>',
+      `    <loc>${loc}</loc>`,
+      `    <lastmod>${today}</lastmod>`,
+      `    <changefreq>weekly</changefreq>`,
+      `    <priority>${priority}</priority>`,
+      `    <xhtml:link rel="alternate" hreflang="en" href="${loc}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${loc}?lang=zh"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${loc}"/>`,
+      '  </url>',
+    ].join('\n'));
+  }
+  for (const slug of slugs) {
+    const loc = `${SITE_ORIGIN}/people/${slug}/`;
+    urls.push([
+      '  <url>',
+      `    <loc>${loc}</loc>`,
+      `    <lastmod>${today}</lastmod>`,
+      `    <changefreq>monthly</changefreq>`,
+      `    <priority>0.6</priority>`,
+      '  </url>',
+    ].join('\n'));
+  }
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+function buildLlmsTxt(piai, slugs) {
+  const products = (piai?.products || []).map(p => p.url
+    ? `- [${p.name}](${p.url}): ${seoText(p.line, 'en')}`
+    : `- ${p.name} (internal): ${seoText(p.line, 'en')}`);
+  const blogs = (piai?.blog || []).map(b => {
+    const u = b.url ? seoText(b.url, 'en') : `${SITE_ORIGIN}/blog/`;
+    return `- [${seoText(b.title, 'en')}](${u}) (${b.month}): ${seoText(b.summary, 'en')}`;
+  });
+  const people = (piai?.team || []).filter(m => m.page).map(m => `- [${seoText(m.name, 'en')}](${SITE_ORIGIN}${m.page}): ${seoText(m.title || m.role, 'en')}`);
+  const socials = (piai?.social || []).filter(s => s.url).map(s => `- [${seoText(s.label, 'en')} (${s.handle})](${s.url})`);
+  return [
+    '# πAI Lab',
+    '',
+    `> ${seoText(piai?.ui?.['meta.home.desc'], 'en')}`,
+    '',
+    'πAI Lab is a scientific intelligence research laboratory founded in September 2026, part of the International Academy of Phronesis Medicine (Guangdong) and led by Fuchu He (President of the Academy, Academician of the Chinese Academy of Sciences), founded by Zaoqu Liu. Its mission is **Scaling Discovery**: constructing a coherent three-layer scientific intelligence system of Infrastructure, World Models, and Research Agents.',
+    '',
+    '## Main Pages',
+    `- [Home](${SITE_ORIGIN}/): Mission (Scaling Discovery) and the three-layer scientific intelligence architecture`,
+    `- [Work](${SITE_ORIGIN}/work/): Products built and operated by πAI Lab`,
+    `- [News](${SITE_ORIGIN}/news/): Releases, papers, and milestones`,
+    `- [Blog](${SITE_ORIGIN}/blog/): Technical reports and research write-ups`,
+    `- [Team](${SITE_ORIGIN}/team/): Founder, team members, and collaborators`,
+    `- [Chinese Version](${SITE_ORIGIN}/?lang=zh): Full bilingual Chinese site`,
+    `- [Full Context for LLMs](${SITE_ORIGIN}/llms-full.txt): Complete English & Chinese authoritative reference`,
+    '',
+    '## Products & Sub-sites',
+    ...products,
+    '',
+    '## Technical Reports & Papers',
+    ...blogs,
+    '',
+    '## Team Personal Pages',
+    ...people,
+    '',
+    '## Official Accounts & Contact',
+    `- Email: ${piai?.institute?.email || 'liuzaoqu@163.com'}`,
+    ...socials,
+    '',
+  ].join('\n');
+}
+
+function buildLlmsFullTxt(piai, slugs) {
+  const layers = (piai?.copy?.layers || []).map(l => `- **${seoText(l.name, 'en')} / ${seoText(l.name, 'zh')}**: ${seoText(l.text, 'en')} (${seoText(l.text, 'zh')})`);
+  const products = (piai?.products || []).map(p => [
+    `### ${p.name}`,
+    `- URL: ${p.url || 'Internal to πAI Lab'}`,
+    `- EN: ${seoText(p.line, 'en')}`,
+    `- ZH: ${seoText(p.line, 'zh')}`,
+  ].join('\n'));
+  const news = (piai?.news || []).map(n => `- [${n.date || n.venue || n.year}] **${seoText(n.title, 'en')}** (${seoText(n.title, 'zh')})${n.summary ? ` — ${seoText(n.summary, 'en')}` : ''}${n.url ? ` (${n.url})` : ''}`);
+  const blogs = (piai?.blog || []).map(b => [
+    `### ${seoText(b.title, 'en')}`,
+    `- ZH Title: ${seoText(b.title, 'zh')}`,
+    `- Date: ${b.month}`,
+    `- EN URL: ${b.url ? seoText(b.url, 'en') : seoText(b.status, 'en')}`,
+    b.alt ? `- ZH URL: ${seoText(b.url, 'zh')}` : null,
+    `- Summary (EN): ${seoText(b.summary, 'en')}`,
+    `- Summary (ZH): ${seoText(b.summary, 'zh')}`,
+  ].filter(Boolean).join('\n'));
+  const members = (piai?.team || []).map(m => `- **${seoText(m.name, 'en')} (${seoText(m.name, 'zh')})** — ${seoText(m.title || m.role, 'en')} / ${seoText(m.title || m.role, 'zh')}${m.page ? ` · ${SITE_ORIGIN}${m.page}` : ''}`);
+  const collabs = (piai?.collaborators || []).map(c => `- **${seoText(c.name, 'en')} (${seoText(c.name, 'zh')})**${c.affiliation ? ` — ${seoText(c.affiliation, 'en')} / ${seoText(c.affiliation, 'zh')}` : ''}`);
+  return [
+    '# πAI Lab — Complete Authoritative Reference (EN / ZH)',
+    '',
+    `Canonical URL: ${SITE_ORIGIN}/`,
+    `Chinese URL: ${SITE_ORIGIN}/?lang=zh`,
+    `Contact: ${piai?.institute?.email || 'liuzaoqu@163.com'}`,
+    `Institute: ${seoText(piai?.institute?.line, 'en')} | ${seoText(piai?.institute?.line, 'zh')}`,
+    '',
+    '## Mission (Scaling Discovery)',
+    `- EN: ${seoText(piai?.copy?.mission, 'en')}`,
+    `- ZH: ${seoText(piai?.copy?.mission, 'zh')}`,
+    '',
+    '## Three-Layer Scientific Intelligence System',
+    ...layers,
+    '',
+    '## Products & Sub-sites',
+    ...products,
+    '',
+    '## Blog & Technical Write-ups',
+    ...blogs,
+    '',
+    '## News, Papers & Milestones',
+    ...news,
+    '',
+    '## Team',
+    ...members,
+    '',
+    '## Collaborators',
+    ...collabs,
+    '',
+  ].join('\n');
+}
+
+function buildManifest(site) {
+  const icon180 = site.records.get('assets/brand/apple-touch-icon.png')?.url;
+  const iconSvg = site.records.get('assets/brand/piai-lab-favicon.svg')?.url;
+  const icons = [];
+  if (icon180) icons.push({src: icon180, sizes: '180x180', type: 'image/png'});
+  if (iconSvg) icons.push({src: iconSvg, sizes: 'any', type: 'image/svg+xml'});
+  return JSON.stringify({
+    name: 'πAI Lab',
+    short_name: 'πAI Lab',
+    description: seoText(site.piai?.ui?.['meta.home.desc'], 'en'),
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#ffffff',
+    theme_color: '#ffffff',
+    icons,
+  }, null, 2) + '\n';
 }
 
 // ------------------------------------------------------------------------------------------------ stage, verify, sync
@@ -618,6 +1045,11 @@ function assemble(site, stage) {
   write('404.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>πAI Lab</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">πAI Lab</a></body></html>\n');
   write('THIRD_PARTY_NOTICES.txt', site.notices);
   const slugs = buildPersonalPages(posix(path.relative(repository, stage)));
+  write('robots.txt', buildRobotsTxt());
+  write('sitemap.xml', buildSitemapXml(slugs));
+  write('llms.txt', buildLlmsTxt(site.piai, slugs));
+  write('llms-full.txt', buildLlmsFullTxt(site.piai, slugs));
+  write('manifest.webmanifest', buildManifest(site));
   return {assets: assets.map(r => r.out), slugs};
 }
 
@@ -645,6 +1077,9 @@ function verifyTree(root, owned, expectedAssets, label) {
     if (!exists(file)) bad(from, `"${url}" does not resolve to a file in the output`);
     else if (!local.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(local)) bad(from, `"${url}" is a page URL without trailing slash`);
   };
+  for (const seoFile of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'manifest.webmanifest']) {
+    if (!exists(seoFile)) bad(seoFile, 'missing required SEO/GEO file');
+  }
   for (const rel of owned) {
     const ext = extOf(rel);
     const bytes = fs.readFileSync(path.join(root, rel));
@@ -701,9 +1136,18 @@ function verifyTree(root, owned, expectedAssets, label) {
     for (const m of bare.matchAll(/(?<![\w/.-])(?:assets|vendor)\/[\w.-]/g)) { bad(rel, `relative asset reference left: "${snip(bare, m.index, 10, 40)}"`); break; }
     for (const m of bare.matchAll(/(?<![\w/-])(?:index|work|news|blog|team)\.html\b/g)) { bad(rel, `.html page link left: "${snip(bare, m.index, 10, 40)}"`); break; }
     if (/\bdocument\s*\.\s*write\s*\(/.test(text)) bad(rel, 'document.write left in the output');
-    const scripts = ext === '.js' ? [text] : ext === '.html' ? [...text.matchAll(/<script\b[^>]*>([^<]+(?:<(?!\/script)[^<]*)*)<\/script>/gi)].map(m => m[1]) : [];
-    for (const code of scripts) {
-      try { new vm.Script(code, {filename: rel}); } catch (error) { bad(rel, `JavaScript does not compile: ${error.message}`); }
+    const scripts = ext === '.js' ? [text] : ext === '.html' ? [...text.matchAll(/<script\b([^>]*)>([^<]+(?:<(?!\/script)[^<]*)*)<\/script>/gi)] : [];
+    for (const item of scripts) {
+      if (typeof item === 'string') {
+        try { new vm.Script(item, {filename: rel}); } catch (error) { bad(rel, `JavaScript does not compile: ${error.message}`); }
+      } else {
+        const type = /\btype\s*=\s*["']?([^"'\s>]+)/i.exec(item[1])?.[1]?.toLowerCase();
+        if (type === 'application/ld+json') {
+          try { JSON.parse(item[2]); } catch (error) { bad(rel, `JSON-LD is not valid JSON: ${error.message}`); }
+        } else {
+          try { new vm.Script(item[2], {filename: rel}); } catch (error) { bad(rel, `JavaScript does not compile: ${error.message}`); }
+        }
+      }
     }
   }
   return errors;
@@ -763,7 +1207,7 @@ function crawlTree(root, files) {
     const file = pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
     if (!exists(file)) return report(out, from, `"${url.slice(0, 80)}" does not resolve to a file in the tree`);
     if (!pathname.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(pathname)) report(out, from, `"${url.slice(0, 80)}" is a page URL without the trailing slash`);
-    if (hash.length > 1 && file.endsWith('.html') && !file.startsWith('people/') && !idsOf(file).has(decodeURIComponent(hash.slice(1)))) {
+    if (hash.length > 1 && file.endsWith('.html') && !file.startsWith('people/') && !['organization', 'website', 'webpage', 'blog'].includes(hash.slice(1)) && !idsOf(file).has(decodeURIComponent(hash.slice(1)))) {
       report(warnings, from, `"${url.slice(0, 80)}": no element with id "${hash.slice(1)}" in the static HTML of ${pathname} (fine only if a script creates it)`);
     }
   }

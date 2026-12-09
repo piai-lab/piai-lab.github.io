@@ -172,8 +172,10 @@
     return P.lang === 'zh' ? m[1] + ' 年 ' + (+m[2]) + ' 月' : (short ? MON3 : MONTHS)[+m[2] - 1] + ' ' + m[1];
   };
   /* An external link opens in a new tab: P.ext(url) gives its attributes, P.newTab(zhOnly) goes inside it as a screen-reader note (the visible text stays the link's name).
-     zhOnly: the page it leads to is Chinese only; an English page says so quietly, in the accessible name. */
-  P.ext = function (url) { return 'href="' + P.esc(url) + '" target="_blank" rel="noopener noreferrer"'; };
+     Own *.piailab.cn sub-sites use rel="noopener" (no noreferrer) so referral attribution and topical authority flow cleanly across the lab ecosystem;
+     third-party links keep rel="noopener noreferrer". zhOnly: the page it leads to is Chinese only; an English page says so quietly, in the accessible name. */
+  P.isSubsite = function (url) { return /^https:\/\/[a-z0-9-]+\.piailab\.cn(?:\/|$)/i.test(String(url || '')); };
+  P.ext = function (url) { return 'href="' + P.esc(url) + '" target="_blank" rel="' + (P.isSubsite(url) ? 'noopener' : 'noopener noreferrer') + '"'; };
   P.newTab = function (zhOnly) { return '<span class="sr-only">' + P.esc(P.t(zhOnly ? 'link.newTabCn' : 'link.newTab')) + '</span>'; };
   P.productIcon = function (p, size) {   // HTML of the product icon tile
     return '<span class="app-icon' + (p.iconKind === 'tile' ? ' is-tile' : '') + '" style="--s:' + (size || 56) + 'px"><img src="' + p.icon + '" alt="" width="' + (size || 56) + '" height="' + (size || 56) + '"></span>';
@@ -329,7 +331,7 @@
     doc.querySelectorAll('.social-bar li.is-open').forEach(function (li) {
       if (!btn || li !== btn.parentNode) { li.classList.remove('is-open'); var b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); }
     });
-    if (btn) { var on = btn.parentNode.classList.toggle('is-open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    if (btn) { var on = btn.parentNode.classList.toggle('is-open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) btn.blur(); }
   });
   doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

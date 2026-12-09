@@ -1,0 +1,82 @@
+# πAI Lab — Complete Authoritative Reference (EN / ZH)
+
+Canonical URL: https://piailab.cn/
+Chinese URL: https://piailab.cn/?lang=zh
+Contact: liuzaoqu@163.com
+Institute: Founded in September 2026 · Part of the International Academy of Phronesis Medicine (Guangdong) | 成立于 2026 年 9 月 · 隶属广东智慧医学国际研究院
+
+## Mission (Scaling Discovery)
+- EN: πAI Lab builds upon the π-HuB (The Proteomic Navigator of the Human Body) international big science programme. With the mission of Scaling Discovery, it constructs a coherent three-layer scientific intelligence system of infrastructure, world models and research agents, fostering an autonomously accumulating discovery loop to explore the paradigm for scaling scientific discovery.
+- ZH: πAI Lab 依托人体蛋白质组导航（π-HuB）国际大科学计划，以 Scaling Discovery 为使命，构建基础设施、世界模型、科研智能体三层贯通的科学智能体系，形成自主积累的发现闭环，探索科学发现的规模化范式。
+
+## Three-Layer Scientific Intelligence System
+- **Research agents / 科研智能体**: Build on infrastructure and models to carry out research independently (依托基础设施与模型，独立开展研究)
+- **World models / 世界模型**: Learn how natural and living systems work (学习自然与生命系统的运行规律)
+- **Infrastructure / 基础设施**: Makes scientific resources usable, trustworthy and cumulative for agents (使科学资源对智能体可用、可信、可积累)
+
+## Products & Sub-sites
+### OmniMind
+- URL: https://omnimind.piailab.cn
+- EN: A research workbench where an AI agent reads, analyses and searches the literature with you
+- ZH: 装在电脑上的 AI 智能体科研工作台
+### OmniKnowledge
+- URL: https://omniknowledge.piailab.cn
+- EN: A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text
+- ZH: 论文与专利的 Science-Ready 统一知识底座，可检索，可回到原文
+### OmniScholar
+- URL: https://omnischolar.piailab.cn
+- EN: Scholarly question answering for researchers
+- ZH: 面向科研人员的学术问答
+### AI4S News
+- URL: https://ai4snews.piailab.cn
+- EN: Source-traceable bilingual news on AI and AI for Science
+- ZH: AI 与科学智能前沿的可溯源双语资讯
+### Euler
+- URL: Internal to πAI Lab
+- EN: Collaboration for research teams
+- ZH: 科研团队的协作空间
+
+## Blog & Technical Write-ups
+### AI4S News: A Source-Traceable Bilingual News System for AI and AI for Science
+- ZH Title: AI4S News：面向 AI 与科学智能前沿的可溯源双语资讯系统
+- Date: 2026-12
+- EN URL: https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-EN.pdf
+- ZH URL: https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-ZH.pdf
+- Summary (EN): How AI4S News traces each report to its original source, checks every report the same way before publication, and answers questions only from what it has published
+- Summary (ZH): 介绍 AI4S News 如何把每篇报道追溯到原始来源、发布前统一核验，并只依据已发布的报道回答问题
+### OmniKnowledge: A Unified Science-Ready Knowledge Foundation for Scientific Intelligence
+- ZH Title: OmniKnowledge：为科学智能而建的 Science-Ready 统一知识底座
+- Date: 2026-11
+- EN URL: Coming soon on arXiv
+- Summary (EN): πAI Lab introduces OmniKnowledge, which organizes papers and patents so that agents and researchers can search, read and cite them, with open-access full text traceable to the original paragraph. Free to use.
+- Summary (ZH): πAI Lab 推出 OmniKnowledge，把论文与专利组织为可检索、可通读、可引证的知识体系，开放获取的全文可回到原文段落。现已免费开放。
+
+## News, Papers & Milestones
+- [2026-12-01] **OmniKnowledge released** (《OmniKnowledge： 面向科学智能时代的统一知识底座》) — A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text (https://mp.weixin.qq.com/s/ayUUU_UwY1y6bJApAmlciw)
+- [2026-11-28] **πAI Lab: Scaling Discovery** (《πAI Lab：Scaling Discovery》) — The lab’s opening article (https://mp.weixin.qq.com/s/tC9dXmf3Ohyjxs0H0Jd_cg)
+- [2026-09-15] **AI4S News released** (AI4S News 发布) (https://ai4snews.piailab.cn)
+- [2026-09] **πAI Lab founded** (πAI Lab 成立)
+- [EMNLP 2026] **KnowMeBenchV2** (KnowMeBenchV2) — A benchmark built on long personal video logs: whether an agent can come to know a person across many encounters, stay grounded in evidence, and decline to answer when the evidence is thin
+- [Findings of ACL 2026] **LiveCANNBench** (LiveCANNBench) — A benchmark of real engineering tasks that tests AI coding agents on the Huawei Ascend CANN software stack (https://github.com/sijieaaa/LiveCANNBench)
+- [2026] **ECDD** (证据条件依赖蒸馏 ECDD) — A distillation method that makes a small medical vision-language model rely on image evidence the way its teacher does, instead of answering without looking
+
+## Team
+- **Zaoqu Liu (刘灶渠)** — Biomedical Multimodal Large Model Scientist / 生物医学多模态大模型科学家 · https://piailab.cn/people/zaoqu-liu/
+- **Ronghao Chen (陈镕浩)** — AI Agent Systems Architect / AI 智能体系统架构师 · https://piailab.cn/people/ronghao-chen/
+- **Yushuai Wu (吴俣帅)** — Researcher / 研究员 · https://piailab.cn/people/yushuai-wu/
+- **Jingkuan Yang (杨靖宽)** — Knowledge Discovery AI Engineer / 知识发现 AI 工程师
+- **Zhihao Xu (徐志豪)** — Knowledge Discovery AI Engineer / 知识发现 AI 工程师
+- **Mingyang Yan (闫明阳)** — AI Product & Full-Stack Engineer / AI 产品与全栈工程师 · https://piailab.cn/people/mingyang-yan/
+- **Qiuran Ren (任秋燃)** — AI Algorithms & Backend Engineer / AI 算法与后端工程师
+- **Wenjun Li (李文俊)** — AI Platform Engineer / AI 平台工程师
+- **Rongfeng Zheng (郑蓉锋)** — Knowledge Discovery AI Engineer / 知识发现 AI 工程师
+- **Kezhao Lai (赖柯兆)** — Scientific Data Intern / 科学数据实习生
+- **Yuhang Zhang (张宇航)** — Scientific Data Intern / 科学数据实习生
+
+## Collaborators
+- **Jingping Liu (刘井平)** — Associate Professor, Sun Yat-sen University / 中山大学副教授
+- **Huacan Wang (汪华灿)** — AI Agent Algorithm Lead, Midea AI Research / 美的 AI 研究院 AI Agent 算法负责人
+- **Shuo Zhang (张硕)**
+- **Yifan Zhou (周奕帆)** — Master’s Student, Shanghai Jiao Tong University / 上海交通大学硕士生
+- **Tingyu Wu (吴挺煜)** — Master’s Student, Institute of Computing Technology, Chinese Academy of Sciences / 中国科学院计算技术研究所硕士生
+- **Guangyu Cao (曹广雨)** — Master’s Student, Institute of Automation, Chinese Academy of Sciences / 中国科学院自动化研究所硕士生

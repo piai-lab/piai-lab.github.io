@@ -58,26 +58,47 @@
   .tm-grid{--n:4}
   .tm-collab{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:600px){
-  .tm-feature{grid-template-columns:1fr}
-  .tm-feature-photo{aspect-ratio:4/3}
-  .tm-feature-photo img{object-position:50% 18%}
-  .tm-feature-body{padding:clamp(24px,6vw,36px) clamp(22px,6vw,36px) clamp(28px,7vw,40px);text-align:center}
-  .tm-feature-bio{margin-inline:auto}
-  /* members become a quiet list of round thumbnails: no ragged last row, no cramped captions */
+@media (max-width:640px){
+  /* Mobile: disable opacity/zoom hide so every member and founder bio is 100% crisp immediately */
+  .js .tm-feature:not(.is-in) .tm-in{opacity:1;transform:none}
+  .js .tm-feature:not(.is-in),.js .tm-item:not(.is-in){--zoom:1;--rise:0}
+  .tm-section{padding-top:40px}
+  .tm-section--lead{padding-top:2px}
+  /* Founder card: clean white ceramic surface so the studio portrait blends seamlessly on all 4 edges */
+  .tm-feature.tm-feature{grid-template-columns:1fr;background:var(--ceramic)}
+  .tm-feature .tm-feature-photo{background:#fff}
+  .tm-feature-photo{aspect-ratio:16/11;max-height:228px;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)}
+  .tm-feature-photo img{object-position:50% 16%}
+  .tm-feature-body{padding:10px 20px 22px;text-align:left}
+  .tm-feature-name{margin-top:4px;font-size:24px}
+  .tm-feature-alias{margin-top:2px;font-size:13px}
+  .tm-feature-title{margin-top:6px;font-size:15px}
+  .tm-feature-bio{margin-inline:0;margin-top:10px;font-size:14px;line-height:1.7}
+  .tm-feature-link{margin-top:6px}
+  /* Members: crisp left-aligned list with trailing affordance for personal pages and subtle avatar rings */
   .tm-grid{display:grid;grid-template-columns:1fr;gap:0}
   .tm-item{border-top:1px solid var(--hair)}
   .tm-item:first-child{border-top:0}
-  .tm-card{display:flex;align-items:center;gap:18px;padding:14px 0;text-align:left}
-  .tm-photo{flex:none;width:72px;aspect-ratio:1/1;border-radius:50%;box-shadow:0 0 0 1px rgba(var(--shadow-rgb),.08)}
+  .tm-card{position:relative;display:flex;align-items:center;gap:14px;padding:13px 0;text-align:left}
+  .tm-card.is-link{padding-right:42px}
+  .tm-name{position:static}
+  .tm-photo{flex:none;width:60px;aspect-ratio:1/1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(var(--shadow-rgb),.1),0 0 0 1px rgba(var(--shadow-rgb),.08)}
   .tm-photo img{width:var(--w2);left:var(--l2);top:var(--t2)}
-  .tm-card.is-link:hover .tm-photo{transform:none;box-shadow:0 0 0 1px rgba(var(--shadow-rgb),.08)}
-  .tm-text{margin-top:0}
-  .tm-person{font-size:17px}
-  .tm-position{min-height:0;margin-top:3px}
-  .tm-go{position:static;display:inline-flex;margin-left:6px;vertical-align:-1px;transform:none}
-  .tm-card.is-link:hover .tm-go{transform:none}
-  .tm-collab{grid-template-columns:1fr;gap:22px}
+  .tm-card.is-link:hover .tm-photo{transform:none;box-shadow:inset 0 0 0 1px rgba(var(--shadow-rgb),.1),0 0 0 1px rgba(var(--shadow-rgb),.08)}
+  .tm-text{margin-top:0;min-width:0;flex:1}
+  .tm-person{font-size:16px}
+  .tm-position{min-height:0;margin-top:2px;font-size:13.5px}
+  .tm-go{position:absolute;right:0;top:50%;left:auto;margin-left:0;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);transform:translateY(-50%)}
+  .tm-card.is-link:hover .tm-go{transform:translateY(-50%)}
+  /* Collaborators: match members cadence with subtle hairlines and crisp avatar rings */
+  .tm-section--collab .tm-narrow{padding-top:32px}
+  .tm-collab{grid-template-columns:1fr;gap:0}
+  .tm-collab-item{gap:14px;padding:13px 0;border-top:1px solid var(--hair);align-items:center}
+  .tm-collab-item:first-child{border-top:0;padding-top:0}
+  .tm-collab-text{padding-top:0}
+  .tm-face{width:54px;height:54px;box-shadow:inset 0 0 0 1px rgba(var(--shadow-rgb),.1),0 0 0 1px rgba(var(--shadow-rgb),.08)}
+  .tm-person--sm{font-size:15.5px}
+  .tm-affil{font-size:13px;line-height:1.45}
 }
 
 /* Founder card: one seamless warm surface that continues the portrait's studio backdrop (#f8f2ef); its rim, bevel and shadow are the system's */

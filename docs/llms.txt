@@ -1,0 +1,37 @@
+# πAI Lab
+
+> πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine
+
+πAI Lab is a scientific intelligence research laboratory founded in September 2026, part of the International Academy of Phronesis Medicine (Guangdong) and led by Fuchu He (President of the Academy, Academician of the Chinese Academy of Sciences), founded by Zaoqu Liu. Its mission is **Scaling Discovery**: constructing a coherent three-layer scientific intelligence system of Infrastructure, World Models, and Research Agents.
+
+## Main Pages
+- [Home](https://piailab.cn/): Mission (Scaling Discovery) and the three-layer scientific intelligence architecture
+- [Work](https://piailab.cn/work/): Products built and operated by πAI Lab
+- [News](https://piailab.cn/news/): Releases, papers, and milestones
+- [Blog](https://piailab.cn/blog/): Technical reports and research write-ups
+- [Team](https://piailab.cn/team/): Founder, team members, and collaborators
+- [Chinese Version](https://piailab.cn/?lang=zh): Full bilingual Chinese site
+- [Full Context for LLMs](https://piailab.cn/llms-full.txt): Complete English & Chinese authoritative reference
+
+## Products & Sub-sites
+- [OmniMind](https://omnimind.piailab.cn): A research workbench where an AI agent reads, analyses and searches the literature with you
+- [OmniKnowledge](https://omniknowledge.piailab.cn): A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text
+- [OmniScholar](https://omnischolar.piailab.cn): Scholarly question answering for researchers
+- [AI4S News](https://ai4snews.piailab.cn): Source-traceable bilingual news on AI and AI for Science
+- Euler (internal): Collaboration for research teams
+
+## Technical Reports & Papers
+- [AI4S News: A Source-Traceable Bilingual News System for AI and AI for Science](https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-EN.pdf) (2026-12): How AI4S News traces each report to its original source, checks every report the same way before publication, and answers questions only from what it has published
+- [OmniKnowledge: A Unified Science-Ready Knowledge Foundation for Scientific Intelligence](https://piailab.cn/blog/) (2026-11): πAI Lab introduces OmniKnowledge, which organizes papers and patents so that agents and researchers can search, read and cite them, with open-access full text traceable to the original paragraph. Free to use.
+
+## Team Personal Pages
+- [Zaoqu Liu](https://piailab.cn/people/zaoqu-liu/): Biomedical Multimodal Large Model Scientist
+- [Ronghao Chen](https://piailab.cn/people/ronghao-chen/): AI Agent Systems Architect
+- [Yushuai Wu](https://piailab.cn/people/yushuai-wu/): Researcher
+- [Mingyang Yan](https://piailab.cn/people/mingyang-yan/): AI Product & Full-Stack Engineer
+
+## Official Accounts & Contact
+- Email: liuzaoqu@163.com
+- [Xiaohongshu (PiAI Lab)](https://www.xiaohongshu.com/user/profile/6af52fdc000000000500c404)
+- [X (@piailab)](https://x.com/piailab)
+- [GitHub (piai-lab)](https://github.com/piai-lab)

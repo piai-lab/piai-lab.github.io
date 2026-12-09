@@ -1,0 +1,21 @@
+{
+  "name": "πAI Lab",
+  "short_name": "πAI Lab",
+  "description": "πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon-6743105c87730895.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/piai-lab-favicon-a2be1f468aabca04.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
