@@ -315,7 +315,8 @@ a.card:active,.card--link:active{transform:translateY(-1px);box-shadow:var(--rim
 .foot-brand .brand-name{font-size:15px}
 .foot-meta a{transition:color var(--fast)}
 .foot-meta a:hover{color:var(--ink)}
-.foot-icp{justify-self:end}
+.foot-icp{justify-self:center}
+.foot-mail{justify-self:end}
 @media (max-width:820px){
   .social-bar{grid-template-columns:1fr 1fr}
   .social-bar li:nth-child(3)::before{display:none}
@@ -326,7 +327,7 @@ a.card:active,.card--link:active{transform:translateY(-1px);box-shadow:var(--rim
 }
 @media (max-width:720px){
   .foot-meta{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding-block:20px calc(24px + env(safe-area-inset-bottom,0px))}
-  .foot-mail{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-size:14px;color:var(--ink-2)}
+  .foot-mail{justify-self:center;display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-size:14px;color:var(--ink-2)}
   .foot-icp{justify-self:center;display:inline-flex;align-items:center;min-height:36px}
 }
 

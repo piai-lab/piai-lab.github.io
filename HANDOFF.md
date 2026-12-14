@@ -6,6 +6,11 @@
 
 ## 当前事实
 
+- 2026-12-14 页脚备案号更新并居中对齐（分支 `fix/icp-number-center`，基于 `main` `772d37a`）：
+  - 在 `artifacts/ui-prototypes/version-32/content.js` 将备案号由 `粤ICP备2026125776号` 改为 `粤ICP备2026125776号-2`（链接仍为 `https://beian.miit.gov.cn/`）。
+  - 在 `artifacts/ui-prototypes/version-32/site.js` 与 `site.css` 调整 `.foot-meta`（`1fr auto 1fr`）列序与对齐：桌面端备案号 `.foot-icp` 置于正中列（`justify-self: center`），邮箱 `.foot-mail` 移至右侧列（`justify-self: end`）；`<= 720px` 单列纵向居中时按 品牌 → 备案号 → 邮箱 纵向排列（全部居中，保持与 DOM 焦点顺序一致）。
+  - 运行 `pnpm build:site` 更新 `docs/`（自检 0 错 0 警；新增 `-`、`2` 为 ASCII，无需重生成 CJK 子集字体）；本机无头 Chrome 实测 `1440×900` 与 `390×844` 中英文页面，桌面端备案号中心与页脚版心中心严格重合（`712.5px` vs `712.5px`），0 控制台异常、无横向溢出。
+
 - 2026-12-14 动态页更新（分支 `feat/news-omniknowledge-conference`，从 `main` `c6c07b7` 开出）。创始人看过本地小样（一行版与大卡片版）后选大卡片版，授权直接上线。
   - 新增 2026-12-11「会议」条目：OmniKnowledge 亮相第七届生物制造产业大会。配图是大会幻灯封面（抹去了主讲人姓名行）；按钮链到《科技日报》大会报道（该稿只有一句提到 OmniKnowledge，没有提实验室）；`build-32.mjs` 的外链白名单为此增加 `www.stdaily.com`。
   - 按创始人裁决删去「大事记」分类（筛选按钮、页面副标题、meta 与 `llms.txt` 小节名）：AI4S News 一条归「发布」，「πAI Lab 成立」只显示月份、不挂标签；动态标题、摘要与配图不提个人。
@@ -64,7 +69,7 @@
 - 站点结构：首页 = 首屏玻璃视频 + 使命（标志图）+ 三层图（基础设施—世界模型—科研智能体，一束光上升、成果回流）；Work、News、Blog、Team 各为独立页面，页脚是社交条（微信、小红书、X、GitHub）。Work 页五个产品，OmniMind 排第一。Team 页突出创始人，成员显示职位、合作者显示单位（未提供的不补）。贺福初院士只在文字里提及，不做人物卡、不放链接（创始人 2026-12-02 裁决，取代此前整卡链接 π-HuB 页面的约定）。视觉：一套浅色语言，玻璃只在首屏视频里用（细则见 [AGENTS.md](AGENTS.md)「视觉品味」）。
 - 源码约定（构建器依赖它，违反时构建失败并逐条列出，不写任何文件）：五个页面是源码根目录的 `index/work/news/blog/team.html`，用静态 `<link>`/`<script>` 与相对地址；站内页面链接写 `index.html` / `work.html` 等，构建器改写为目录地址；对 `assets/`、`vendor/` 下文件的引用一律是以 `assets/` 或 `vendor/` 开头的整串字面量（不拼接）；个人页链接写根路径 `/people/<slug>/?lang=<en|zh>&theme=light`；不用 `document.write`、ES 模块、CDN 或运行时 fetch；页面判断逻辑不拿页面文件名做比较。源码文件直接从文件夹打开也能用。开发说明在本地的 `version-32/README-dev.md`（git 排除，不发布）。
 - 语言：默认英文，只有 URL 带 `?lang=zh` 才显示中文（不用 localStorage、cookie、`navigator.language`）。每页 `<head>` 在任何样式表之前有逐字固定的首帧脚本（`build-32.mjs` 的 `FIRST_FRAME`，构建器不压缩它、逐页检查位置），CSS 以 `html[lang="zh-CN"]` 区分中文排版。所有中英文案在 `content.js` 的一张表里（每条 `{en, zh}`）。构建器给每页加 canonical 与 hreflang（`en` 与 `x-default` 指向页面本身，`zh-CN` 指向页面加 `?lang=zh`）。
-- 中文字体：只有一个子集文件 `assets/fonts/noto-sans-sc-subset.woff2`，在 `site.css` 里用 CJK `unicode-range` 声明，所以英文页面不下载；不得 preload。旁边的 `assets/fonts/noto-sans-sc-subset.chars.txt` 记录它覆盖的全部字符（只做检查，不发布）。改了中文文案或人名之后重新生成两者：`node artifacts/ui-prototypes/version-32/tools/make-cjk-subset.mjs`（生成器随源码入库，不发布）；漏字时 `build-32` 会报出缺哪些字及其所在文件并失败。字体许可（SIL OFL 1.1）已写进 `THIRD_PARTY_NOTICES.txt`。页脚备案号「粤ICP备2026125776号」在英文页也显示，属于 CJK 文字。
+- 中文字体：只有一个子集文件 `assets/fonts/noto-sans-sc-subset.woff2`，在 `site.css` 里用 CJK `unicode-range` 声明，所以英文页面不下载；不得 preload。旁边的 `assets/fonts/noto-sans-sc-subset.chars.txt` 记录它覆盖的全部字符（只做检查，不发布）。改了中文文案或人名之后重新生成两者：`node artifacts/ui-prototypes/version-32/tools/make-cjk-subset.mjs`（生成器随源码入库，不发布）；漏字时 `build-32` 会报出缺哪些字及其所在文件并失败。字体许可（SIL OFL 1.1）已写进 `THIRD_PARTY_NOTICES.txt`。页脚备案号「粤ICP备2026125776号-2」在英文页也显示，属于 CJK 文字。
 - 构建器做的事：从页面出发发现文件（不扫目录），把引用改成根路径并按内容哈希命名（自底向上），esbuild 压缩 CSS/JS，加 canonical / hreflang / Open Graph / Twitter 标签，页面写成 `<目录>/index.html`，再对写出的树自检：`assets/` 恰好等于清单；链接与资源爬检（每个 href/src/url 都落在树内，外链须在 `build-32.mjs` 的 `ALLOWED_EXTERNAL_HOSTS` 里并逐条打印）；CJK 字符都在子集里；不含内网地址、主机名、密钥名、家目录路径或开发工具名。`docs/` 里手放的文件保留，`docs/assets/` 由构建器独占。
 - 构建、预览与验证（本机不开浏览器）：
   - `pnpm build:site:preview` 或 `node artifacts/ui-prototypes/build-32.mjs [--out .build-test/<名字>]` 生成预览树（`--out` 只能在 `.build-test/` 或 `.build-preview/` 里，`--src` 可指向另一份源码）。已构建的树用根路径，不能直接双击打开，要在服务器根目录下访问。
