@@ -48,6 +48,7 @@ const CJK_RE = /[\u2e80-\u2fdf\u3000-\u303f\u3040-\u30ff\u31c0-\u31ef\u3400-\u4d
 const ALLOWED_EXTERNAL_HOSTS = [
   'piailab.cn', '*.piailab.cn', 'github.com', 'x.com', 'mp.weixin.qq.com', 'www.xiaohongshu.com', // the lab's own sites and accounts
   'beian.miit.gov.cn', // the filing record in the footer
+  'www.stdaily.com', // Science and Technology Daily: the conference report linked from News
 ];
 // URLs that are identifiers, not links.
 const IDENTIFIER_URL = /^https?:\/\/(?:www\.w3\.org\/(?:1999|2000)\/|schema\.org(?:\/|$))/;
@@ -742,7 +743,9 @@ function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description})
         headline: seoText(n.title, 'en'),
         description: n.summary ? seoText(n.summary, 'en') : undefined,
         datePublished: n.date || `${n.year}`,
-        url: n.url || absolute,
+        // a conference entry links to someone else's report: the item is ours, the report is only cited
+        url: n.kind === 'event' ? absolute : n.url || absolute,
+        citation: n.kind === 'event' ? n.url : undefined,
         publisher: {'@id': orgId},
       },
     }));
@@ -939,7 +942,7 @@ function buildLlmsTxt(piai, slugs) {
     '## Main Pages',
     `- [Home](${SITE_ORIGIN}/): Mission (Scaling Discovery) and the three-layer scientific intelligence architecture`,
     `- [Work](${SITE_ORIGIN}/work/): Products built and operated by πAI Lab`,
-    `- [News](${SITE_ORIGIN}/news/): Releases, papers, and milestones`,
+    `- [News](${SITE_ORIGIN}/news/): Releases, articles, and papers`,
     `- [Blog](${SITE_ORIGIN}/blog/): Technical reports and research write-ups`,
     `- [Team](${SITE_ORIGIN}/team/): Founder, team members, and collaborators`,
     `- [Chinese Version](${SITE_ORIGIN}/?lang=zh): Full bilingual Chinese site`,
@@ -1002,7 +1005,7 @@ function buildLlmsFullTxt(piai, slugs) {
     '## Blog & Technical Write-ups',
     ...blogs,
     '',
-    '## News, Papers & Milestones',
+    '## News & Papers',
     ...news,
     '',
     '## Team',

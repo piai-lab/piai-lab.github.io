@@ -30,7 +30,7 @@
     'meta.work.desc': L('The products πAI Lab has built and put to use: OmniMind, OmniKnowledge, OmniScholar, AI4S News and Euler.',
                         'πAI Lab 已建成并投入使用的产品：OmniMind、OmniKnowledge、OmniScholar、AI4S News 与 Euler'),
     'meta.news.title': L('News · πAI Lab', '动态 · πAI Lab'),
-    'meta.news.desc': L('Releases, papers and milestones from πAI Lab.', 'πAI Lab 的发布、论文与大事记'),
+    'meta.news.desc': L('Releases, articles and papers from πAI Lab.', 'πAI Lab 的发布、文章与论文'),
     'meta.blog.title': L('Blog · πAI Lab', '博客 · πAI Lab'),
     'meta.blog.desc': L('Technical write-ups from πAI Lab’s engineering and research.', 'πAI Lab 工程与研究的技术文章'),
     'meta.team.title': L('Team · πAI Lab', '团队 · πAI Lab'),
@@ -76,10 +76,10 @@
     'work.used': L('Used within {name}', '在 {name} 内部使用'),
 
     /* ---- news ---- */
-    'news.lede': L('Releases, papers and milestones', '发布、论文与大事记'),
+    'news.lede': L('Releases, articles and papers', '发布、文章与论文'),
     'news.filter': L('Filter by type', '按类型筛选'),
-    'news.all': L('All', '全部'), 'news.releases': L('Releases', '发布'), 'news.articles': L('Articles', '文章'), 'news.papers': L('Papers', '论文'), 'news.milestones': L('Milestones', '大事记'),
-    'kind.release': L('Release', '发布'), 'kind.article': L('Article', '文章'), 'kind.paper': L('Paper', '论文'), 'kind.milestone': L('Milestone', '大事记'),
+    'news.all': L('All', '全部'), 'news.releases': L('Releases', '发布'), 'news.articles': L('Articles', '文章'), 'news.papers': L('Papers', '论文'),
+    'kind.release': L('Release', '发布'), 'kind.article': L('Article', '文章'), 'kind.paper': L('Paper', '论文'), 'kind.event': L('Conference', '会议'), 'kind.founding': L('', ''),
     'news.items': L('{n} items', '{n} 项'),
     'news.item': L('{n} item', '{n} 项'),
     'news.empty': L('Nothing here yet', '暂无内容'),
@@ -120,9 +120,16 @@
       icon: 'assets/products/euler.svg', iconKind: 'tile' }
   ];
 
-  /* ---- News: one list, newest first. kind: release | article | milestone | paper.
+  /* ---- News: one list, newest first. kind: release | article | paper | event | founding. Filters: release, article, paper only; a founding entry carries no label.
+     Titles and summaries name no individual (founder, 2026-12-14).
      Papers carry no exact date (date null, year 2026); they follow the dated items of their year. zhOnly: the link leads to a Chinese-only page. ---- */
   var news = [
+    { id: 'omniknowledge-conference', kind: 'event', date: '2026-12-11', year: 2026, product: 'omniknowledge',
+      title: L('OmniKnowledge presented at the 7th Biomanufacturing Industry Conference', '⟦OmniKnowledge⟧ 亮相\n⟪第七届⟫⟪生物制造产业大会⟫'),
+      summary: L('Presented by the lab at the conference in Shenzhen', '实验室在深圳大会上作⟪专题介绍⟫'),
+      url: 'https://www.stdaily.com/web/gdxw/2026-12/11/content_628613.html', zhOnly: true, urlLabel: L('Conference report', '《科技日报》大会报道'),   // Science and Technology Daily, 2026-12-11
+      image: 'assets/news/conf-2026-12-11.jpg', imageW: 1600, imageH: 900,   // title slide of the conference talk, speaker line removed
+      imageAlt: L('Title slide of the conference talk on OmniKnowledge', '⟦OmniKnowledge⟧ 大会报告首页') },
     { id: 'omniknowledge-release', kind: 'release', date: '2026-12-01', year: 2026, featured: true,
       title: L('OmniKnowledge released', '《⟦OmniKnowledge⟧：\n面向科学智能时代的⟪统一知识底座》⟫'),
       summary: L('A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text', '论文与专利的 ⟦Science-Ready⟧ ⟪统一知识底座⟫，可检索，可回到原文'),
@@ -139,8 +146,8 @@
       image: L('assets/news/scaling-discovery-figure.jpg', 'assets/news/scaling-discovery-figure.jpg'), imageW: 1600, imageH: 805,
       imageAlt: L('Scaling Discovery: research agents, a biomedical world model and infrastructure as three layers, with results flowing back',
                   '⟦Scaling Discovery⟧：科研智能体、生物医学世界模型与基础设施三层贯通，成果回流体系') },
-    { id: 'ai4snews-release', kind: 'milestone', date: '2026-09-15', year: 2026, title: L('AI4S News released', '⟦AI4S News⟧ 发布'), url: 'https://ai4snews.piailab.cn', product: 'ai4snews' },
-    { id: 'lab-founded', kind: 'milestone', date: '2026-09', year: 2026, title: L('πAI Lab founded', '⟦πAI Lab⟧ 成立'), url: null },   // month only: no exact day is on record
+    { id: 'ai4snews-release', kind: 'release', date: '2026-09-15', year: 2026, title: L('AI4S News released', '⟦AI4S News⟧ 发布'), url: 'https://ai4snews.piailab.cn', product: 'ai4snews' },
+    { id: 'lab-founded', kind: 'founding', date: '2026-09', year: 2026, title: L('πAI Lab founded', '⟦πAI Lab⟧ 成立'), url: null },   // month only: no exact day is on record
     // Papers: venue text as the lab’s own paper posts state it. No dates, no numbers. Venue and paper names stay English.
     { id: 'knowmebenchv2', kind: 'paper', date: null, year: 2026, venue: 'EMNLP 2026', title: L('KnowMeBenchV2', '⟦KnowMeBenchV2⟧'),
       summary: L('A benchmark built on long personal video logs: whether an agent can come to know a person across many encounters, stay grounded in evidence, and decline to answer when the evidence is thin',

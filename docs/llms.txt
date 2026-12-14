@@ -7,7 +7,7 @@
 ## Main Pages
 - [Home](https://piailab.cn/): Mission (Scaling Discovery) and the three-layer scientific intelligence architecture
 - [Work](https://piailab.cn/work/): Products built and operated by πAI Lab
-- [News](https://piailab.cn/news/): Releases, papers, and milestones
+- [News](https://piailab.cn/news/): Releases, articles, and papers
 - [Blog](https://piailab.cn/blog/): Technical reports and research write-ups
 - [Team](https://piailab.cn/team/): Founder, team members, and collaborators
 - [Chinese Version](https://piailab.cn/?lang=zh): Full bilingual Chinese site
