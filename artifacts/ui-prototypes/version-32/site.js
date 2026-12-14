@@ -319,8 +319,8 @@
       '<p class="foot-line">' + P.html(I.line) + '</p>' +
       '<div class="foot-meta">' +
         '<div class="foot-brand">' + P.lockup() + '<span>© 2026 ' + P.esc(I.name) + '</span></div>' +
-        '<a class="foot-mail" href="mailto:' + I.email + '">' + I.email + '</a>' +
         '<a class="foot-icp" ' + P.ext(I.icp.url) + ' lang="zh-CN">' + I.icp.number + P.newTab() + '</a>' +
+        '<a class="foot-mail" href="mailto:' + I.email + '">' + I.email + '</a>' +
       '</div>' +
     '</div></footer>';
   }
