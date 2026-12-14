@@ -6,6 +6,10 @@
 
 ## 当前事实
 
+- 2026-12-14 动态页更新（分支 `feat/news-omniknowledge-conference`，从 `main` `c6c07b7` 开出）。创始人看过本地小样（一行版与大卡片版）后选大卡片版，授权直接上线。
+  - 新增 2026-12-11「会议」条目：OmniKnowledge 亮相第七届生物制造产业大会。配图是大会幻灯封面（抹去了主讲人姓名行）；按钮链到《科技日报》大会报道（该稿只有一句提到 OmniKnowledge，没有提实验室）；`build-32.mjs` 的外链白名单为此增加 `www.stdaily.com`。
+  - 按创始人裁决删去「大事记」分类（筛选按钮、页面副标题、meta 与 `llms.txt` 小节名）：AI4S News 一条归「发布」，「πAI Lab 成立」只显示月份、不挂标签；动态标题、摘要与配图不提个人。
+
 - 2026-12-09 移动端专属排版体系重构与 SEO/GEO 全面优化（分支 `feat/mobile-layout-seo-geo`，基于 `main` `c8af163`）：
   - **移动端专属排版（`version-32/`）**：全站 5 页升级 `viewport-fit=cover` 与安全区适配（`env(safe-area-inset-top/bottom)`）；在 `site.css` 建立 `<= 640px` 统一移动端比例尺（边距 `18px`、圆角、中英字号与行高、`>= 44px` 触控热区、触屏取消粘滞 hover）、关闭移动端首屏淡入与滚动隐藏（消除成员/卡片残影与不可见行）、强化滚动顶栏磨砂底防透字、页脚微信二维码改为屏幕底部居中悬浮卡且支持二次点击收起。首页 Mission 居中收紧消除死白断层，Layers 改为三阶渐变竖条陶瓷微卡并收紧 3D 纵横比；Work 去掉卡片露出域名、保留点击跳转，手机端主推卡（OmniMind）与更多产品/内部工具全部居中对称；News 筛选条居中并补齐中文首字悬挂标点；Blog 恢复 OmniKnowledge 原图比例、微胶囊标签与底部左对齐；Team 创始人卡改为白陶瓷融合与首屏可见个人主页链接，成员行尾圆形 `↗` 不压字，合作者补齐细分隔线。
   - **SEO / GEO 与子站链接优化（`build-32.mjs`、`site.js`、`work.js`）**：构建期由 `content.js` 自动生成 `robots.txt`（放行搜索与主流 AI 爬虫）、`sitemap.xml`（含 `xhtml:link` 中英互链与 4 个 `/people/<slug>/` 个人页）、`llms.txt`、`llms-full.txt`（中英双语权威事实文档）、`manifest.webmanifest`；全站 5 页 `<head>` 注入 `robots`、`og:locale`、`LLMs.txt` 发现标签及每页专属 Schema.org JSON-LD（`ResearchOrganization`、`WebSite`、`SoftwareApplication`、`NewsArticle`、`TechArticle`、`Person` 等）并在构建自检中做 JSON 解析校验；`<main>` 内注入 `.ssr-fallback` 静态语义 HTML 供非 JS 爬虫与 AI 引擎抓取（JS 环境下零闪烁）。同属 `*.piailab.cn` 的子站链接改用 `rel="noopener"`（移除 `noreferrer`，不加 `nofollow`）并补齐描述性 `title`。

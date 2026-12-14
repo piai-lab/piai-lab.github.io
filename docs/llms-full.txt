@@ -51,7 +51,8 @@ Institute: Founded in September 2026 · Part of the International Academy of Phr
 - Summary (EN): πAI Lab introduces OmniKnowledge, which organizes papers and patents so that agents and researchers can search, read and cite them, with open-access full text traceable to the original paragraph. Free to use.
 - Summary (ZH): πAI Lab 推出 OmniKnowledge，把论文与专利组织为可检索、可通读、可引证的知识体系，开放获取的全文可回到原文段落。现已免费开放。
 
-## News, Papers & Milestones
+## News & Papers
+- [2026-12-11] **OmniKnowledge presented at the 7th Biomanufacturing Industry Conference** (OmniKnowledge 亮相 第七届生物制造产业大会) — Presented by the lab at the conference in Shenzhen (https://www.stdaily.com/web/gdxw/2026-12/11/content_628613.html)
 - [2026-12-01] **OmniKnowledge released** (《OmniKnowledge： 面向科学智能时代的统一知识底座》) — A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text (https://mp.weixin.qq.com/s/ayUUU_UwY1y6bJApAmlciw)
 - [2026-11-28] **πAI Lab: Scaling Discovery** (《πAI Lab：Scaling Discovery》) — The lab’s opening article (https://mp.weixin.qq.com/s/tC9dXmf3Ohyjxs0H0Jd_cg)
 - [2026-09-15] **AI4S News released** (AI4S News 发布) (https://ai4snews.piailab.cn)

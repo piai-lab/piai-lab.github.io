@@ -4,9 +4,9 @@
   var P = window.PIAI, mount = document.getElementById('page-body');
   if (!P || !mount) return;
   var esc = P.esc;
-  var FILTERS = ['all', 'release', 'article', 'paper', 'milestone'];   // keys; the words are in the language table
-  var FILTER_KEY = { all: 'news.all', release: 'news.releases', article: 'news.articles', paper: 'news.papers', milestone: 'news.milestones' };
-  var HASH = { release: 'releases', article: 'articles', paper: 'papers', milestone: 'milestones' };   // language-neutral #fragments
+  var FILTERS = ['all', 'release', 'article', 'paper'];   // keys; the words are in the language table
+  var FILTER_KEY = { all: 'news.all', release: 'news.releases', article: 'news.articles', paper: 'news.papers' };
+  var HASH = { release: 'releases', article: 'articles', paper: 'papers' };   // language-neutral #fragments
   function product(it) { return it.product ? P.products.filter(function (p) { return p.id === it.product; })[0] : null; }
 
   /* newest first: dated items by date, undated ones keep their order after the dated items of the same year */
