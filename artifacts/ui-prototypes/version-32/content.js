@@ -117,7 +117,7 @@
       icon: 'assets/products/ai4snews.svg', iconKind: 'glyph' },
     { id: 'euler', name: 'Euler', host: null, url: null,           // no public page: show name and line, no outbound link
       line: L('Collaboration for research teams', '科研团队的协作空间'),
-      icon: 'assets/products/euler.svg', iconKind: 'tile' }
+      icon: 'assets/products/euler.svg', iconKind: 'glyph' }
   ];
 
   /* ---- News: one list, newest first. kind: release | article | paper | event | founding. Filters: release, article, paper only; a founding entry carries no label.
