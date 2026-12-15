@@ -6,6 +6,11 @@
 
 ## 当前事实
 
+- 2026-12-15 Euler 换新 logo（分支 `feat/euler-swan-logo`，从 `main` `d73a1c3` 开出；合并即对外发布，须维护者确认）：
+  - Euler 只出现在 Work 页「实验室内部 / Inside the lab」一行（桌面 48px、窄屏 46px）。`version-32/assets/products/euler.svg` 换成飞鸟形 e：取自 Euler 仓库品牌文件 `branding/euler-logo.svg`，去掉白底圆角板，路径原样，viewBox 四边各收 26 单位，使图形占格子约 51%，与 OmniKnowledge（约 48%×52%）、AI4S News（约 56%×43%）一致。`content.js` 里 Euler 的 `iconKind` 由 `tile` 改为 `glyph`，白底格子、圆角与阴影用站点现有 `.app-icon`。
+  - `pnpm build:site` 重新生成 `docs/`。构建会把 7 个文件改名（OmniKnowledge、OmniScholar、AI4S News、OmniMind 扁平版图标、站点 favicon、`three.iife`、`site.js`），内容逐字节不变：PR #28 与 #30 的 `docs/` 是在 CRLF 换行的检出里构建的，文件名按 CRLF 字节算哈希、入库时被 Git 转成 LF，名字与内容不符；LF 检出重建会改回内容哈希。今后在 CRLF 与 LF 检出之间交替构建还会来回改名，不影响页面，只让老访客多下载一次这几个文件。`sitemap.xml` 只有日期变化，已还原。
+  - 历史原型里的旧 Euler 图（`version-22/platforms/euler.png`、`version-29/media/glass/plate-euler.jpg`）不被 v32 引用，保留未改。
+
 - 2026-12-14 页脚备案号更新并居中对齐（分支 `fix/icp-number-center`，基于 `main` `772d37a`）：
   - 在 `artifacts/ui-prototypes/version-32/content.js` 将备案号由 `粤ICP备2026125776号` 改为 `粤ICP备2026125776号-2`（链接仍为 `https://beian.miit.gov.cn/`）。
   - 在 `artifacts/ui-prototypes/version-32/site.js` 与 `site.css` 调整 `.foot-meta`（`1fr auto 1fr`）列序与对齐：桌面端备案号 `.foot-icp` 置于正中列（`justify-self: center`），邮箱 `.foot-mail` 移至右侧列（`justify-self: end`）；`<= 720px` 单列纵向居中时按 品牌 → 备案号 → 邮箱 纵向排列（全部居中，保持与 DOM 焦点顺序一致）。
