@@ -6,6 +6,8 @@
 
 ## 当前事实
 
+- 2026-12-18 个人页动态更新（分支 `docs/omnifigure-iclr-2027`，PR #32 已 squash 合并入 `main`）：`client/public/people/zaoqu-liu/index.html` 与 `client/public/people/mingyang-yan/index.html` 的 OmniFigure 动态改为「被 ICLR 2027 接收」（2026-12-16），撤下另一篇被拒论文的投稿动态，闫明阳页论文状态改为「已接收」；重新生成中文字体子集并运行 `pnpm build:site`。广州 K8s 已滚动到 `v32-202612180419-9464021d`；网关本地磁盘热备仍因本机无密钥未同步（与 2026-12-07 一条相同）；GitHub Pages 与 Vercel 随合并自动发布。
+
 - 2026-12-15 Euler 换新 logo（分支 `feat/euler-swan-logo`，从 `main` `d73a1c3` 开出；合并即对外发布，须维护者确认）：
   - Euler 只出现在 Work 页「实验室内部 / Inside the lab」一行（桌面 48px、窄屏 46px）。`version-32/assets/products/euler.svg` 换成飞鸟形 e：取自 Euler 仓库品牌文件 `branding/euler-logo.svg`，去掉白底圆角板，路径原样，viewBox 四边各收 26 单位，使图形占格子约 51%，与 OmniKnowledge（约 48%×52%）、AI4S News（约 56%×43%）一致。`content.js` 里 Euler 的 `iconKind` 由 `tile` 改为 `glyph`，白底格子、圆角与阴影用站点现有 `.app-icon`。
   - `pnpm build:site` 重新生成 `docs/`。构建会把 7 个文件改名（OmniKnowledge、OmniScholar、AI4S News、OmniMind 扁平版图标、站点 favicon、`three.iife`、`site.js`），内容逐字节不变：PR #28 与 #30 的 `docs/` 是在 CRLF 换行的检出里构建的，文件名按 CRLF 字节算哈希、入库时被 Git 转成 LF，名字与内容不符；LF 检出重建会改回内容哈希。今后在 CRLF 与 LF 检出之间交替构建还会来回改名，不影响页面，只让老访客多下载一次这几个文件。`sitemap.xml` 只有日期变化，已还原。
@@ -168,7 +170,7 @@
 - **结尾**：标题与说明、邮箱改为底边对齐，消除左低右高；中文说明在逗号处换行。
 - **节奏**：章节间距收为 `clamp(112px,9.5vw,144px)`；研究系统四列标题对齐；自主发现图形与标题拉开、手机端隐藏走位异常的流程点。
 - **自主发现**：保留“粒子轨迹被隐藏的力弯折”的具体物理画面（用户否决了更抽象的假设地形）。青色扇面是后验仍允许的解释各自预测的路径，每次观测后收拢；两个力的光核随后验均值与不确定性变亮、变紧；删除标题 HUD、图例、浮动标签与四步流程条；数字全部来自 `discovery-model.mjs`（新增导出 `weights`、`hypotheses`，对 v21 无影响）。用户否决了剩余解释数读数和研究方向→成果之间的过渡句（“说得太具体”），均已删除，不再加回。
-- **下半页**：研究方向之后依次为 News & Events、团队、联系。用户已删除 Selected work（论文列表）与 Research systems，研究系统未来另做独立页面。News & Events 时间线按日期倒序：2026.10.10 OmniKnowledge 发布、09.20 OmniScholar 发布、09.18 PathWeaver 投稿 ICLR 2027、09.16 OmniFigure 投稿 ICLR 2027、09.15 AI4S News 发布、09.01 πAI Lab 成立；发布条目整行链接对应平台，不写介绍。时间线下方一行 Platforms：AI4S News、OmniScholar、OmniKnowledge、Euler，只放图标、名称和外链（新标签页，rel=noopener）。图标取自各产品的线上站点或仓库：AI4S News 用小信鸟（`apps/web/public/messenger-bird.svg`），OmniScholar 用 `icon.svg` 的白色主形，Euler 用 `euler-logo-dark-white-exact.png` 转成 alpha，OmniKnowledge 没有图片图标，沿用其界面中的 Lucide `BookOpen`。四个图标统一以 CSS mask 单色渲染，跟随 `--ink`，悬停时取 `--accent`，深浅主题都适用，源文件在 `version-22/platforms/`。人像加细光边；联系区以三道倾斜轨道和缓行光点收束（SVG，离屏/减少动态时暂停）。间距统一用 `--section`，收尾标题用 `--closing`。Founder 保持与成员同尺寸（用户否决放大）。字级整体上调一档：导航 15px、语言 14px、栏目小标 13px、人物职位 14px、页脚 13px、方法说明 12.5px。
+- **下半页**：研究方向之后依次为 News & Events、团队、联系。用户已删除 Selected work（论文列表）与 Research systems，研究系统未来另做独立页面。News & Events 时间线按日期倒序：2026.10.10 OmniKnowledge 发布、09.20 OmniScholar 发布、09.16 OmniFigure 投稿 ICLR 2027、09.15 AI4S News 发布、09.01 πAI Lab 成立；发布条目整行链接对应平台，不写介绍。时间线下方一行 Platforms：AI4S News、OmniScholar、OmniKnowledge、Euler，只放图标、名称和外链（新标签页，rel=noopener）。图标取自各产品的线上站点或仓库：AI4S News 用小信鸟（`apps/web/public/messenger-bird.svg`），OmniScholar 用 `icon.svg` 的白色主形，Euler 用 `euler-logo-dark-white-exact.png` 转成 alpha，OmniKnowledge 没有图片图标，沿用其界面中的 Lucide `BookOpen`。四个图标统一以 CSS mask 单色渲染，跟随 `--ink`，悬停时取 `--accent`，深浅主题都适用，源文件在 `version-22/platforms/`。人像加细光边；联系区以三道倾斜轨道和缓行光点收束（SVG，离屏/减少动态时暂停）。间距统一用 `--section`，收尾标题用 `--closing`。Founder 保持与成员同尺寸（用户否决放大）。字级整体上调一档：导航 15px、语言 14px、栏目小标 13px、人物职位 14px、页脚 13px、方法说明 12.5px。
 
 ## 已知未决
 
