@@ -7,6 +7,7 @@
 ## 当前事实
 
 - 2026-12-18 个人页动态更新（分支 `docs/omnifigure-iclr-2027`，PR #32 已 squash 合并入 `main`）：`client/public/people/zaoqu-liu/index.html` 与 `client/public/people/mingyang-yan/index.html` 的 OmniFigure 动态改为「被 ICLR 2027 接收」（2026-12-16），撤下另一篇被拒论文的投稿动态，闫明阳页论文状态改为「已接收」；重新生成中文字体子集并运行 `pnpm build:site`。广州 K8s 已滚动到 `v32-202612180419-9464021d`；网关本地磁盘热备仍因本机无密钥未同步（与 2026-12-07 一条相同）；GitHub Pages 与 Vercel 随合并自动发布。
+- 2026-12-21 陈镕浩个人页更新（分支 `docs/ronghao-chen-profile-sync`，待 PR 合并）：`client/public/people/ronghao-chen/index.html` 的 Google Scholar 指标改为被引 851、H 指数 16（2026-12-21）；QuantaAlpha 论文数改为 30 余篇并去掉「一年内」；研究方向新增「面向原创假说生成的类比推理」并排在第二，简介、经历、联系与页面描述按三个方向的新顺序改写；论文列表新增 ICLR 2027 的 OmniFigure 与 LongEmo（均为共同通讯作者）。另更正三处论文信息：ALPHES 的题名更正为 ALRPHFS，MemGovern 标为 EMNLP 2026 Findings，KnowMeBenchV2 标为 EMNLP 2026 Oral。只运行了 `pnpm build:site` 对应的 `build-32.mjs --production`，未重新生成中文字体子集（个人页不使用该子集）；产物只变了 `docs/people/ronghao-chen/index.html` 和 `docs/sitemap.xml` 的日期。合并后 GitHub Pages 与 Vercel 自动发布，广州 K8s 仍需手动 `pnpm deploy:k8s`。
 
 - 2026-12-15 Euler 换新 logo（分支 `feat/euler-swan-logo`，从 `main` `d73a1c3` 开出；合并即对外发布，须维护者确认）：
   - Euler 只出现在 Work 页「实验室内部 / Inside the lab」一行（桌面 48px、窄屏 46px）。`version-32/assets/products/euler.svg` 换成飞鸟形 e：取自 Euler 仓库品牌文件 `branding/euler-logo.svg`，去掉白底圆角板，路径原样，viewBox 四边各收 26 单位，使图形占格子约 51%，与 OmniKnowledge（约 48%×52%）、AI4S News（约 56%×43%）一致。`content.js` 里 Euler 的 `iconKind` 由 `tile` 改为 `glyph`，白底格子、圆角与阴影用站点现有 `.app-icon`。
