@@ -106,7 +106,7 @@ const collaborators = [
     affiliationEn: "Master's Student, Shanghai Jiao Tong University",
   },
   {
-    zh: "吴挺煜",
+    zh: "吴挺俣",
     en: "Tingyu Wu",
     avatar: "/team/collaborators/wu-tingyu.png",
     affiliationZh: "中国科学院计算技术研究所硕士生",
