@@ -11,7 +11,7 @@ if (!fs.existsSync(path.join(docsDir, 'index.html'))) {
   throw new Error('docs/index.html not found. Run `pnpm build:site` first.');
 }
 
-const buildHost = process.env.PIAILAB_BUILD_HOST || 'omnimind-web-deploy';
+const buildHost = process.env.PIAILAB_BUILD_HOST || 'omnimind-web';
 const gatewayHost = process.env.PIAILAB_GATEWAY_HOST || 'root@10.31.0.1';
 const registry = process.env.PIAILAB_REGISTRY || '10.16.4.31:30010';
 const repo = `${registry}/piailab/piailab-site`;
