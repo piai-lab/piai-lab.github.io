@@ -77,7 +77,7 @@ const FORBIDDEN = [
   [/\/Users\/[A-Za-z0-9._-]+|\/home\/[A-Za-z0-9._-]+|[A-Za-z]:\\Users\\|\/private\/tmp\b/, 'absolute home path'],
   [/\.ssh\b|\bid_(?:rsa|dsa|ecdsa|ed25519)|BEGIN [A-Z ]*PRIVATE KEY|\.pem\b|\.ppk\b/, 'ssh key or key file name'],
   [/\b[a-z0-9-]+\.(?:internal|lan|local|intranet|corp|home\.arpa)\b/i, 'internal host name'],
-  [/omnimind-web-deploy|ymy-piailab|nginx-proxy|safeline|regcred|harbor/i, 'internal deployment name'],
+  [/omnimind-web(?:-deploy)?|ymy-piailab|nginx-proxy|safeline|regcred|harbor/i, 'internal deployment name'],
   [/\b(?:shoot|frames)\.sh\b|\bpshot\.mjs\b|\bframes\.mjs\b|README-dev/, 'development tool name'],
 ];
 
