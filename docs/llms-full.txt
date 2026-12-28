@@ -79,5 +79,5 @@ Institute: Founded in September 2026 · Part of the International Academy of Phr
 - **Huacan Wang (汪华灿)** — AI Agent Algorithm Lead, Midea AI Research / 美的 AI 研究院 AI Agent 算法负责人
 - **Shuo Zhang (张硕)**
 - **Yifan Zhou (周奕帆)** — Master’s Student, Shanghai Jiao Tong University / 上海交通大学硕士生
-- **Tingyu Wu (吴挺煜)** — Master’s Student, Institute of Computing Technology, Chinese Academy of Sciences / 中国科学院计算技术研究所硕士生
+- **Tingyu Wu (吴挺俣)** — Master’s Student, Institute of Computing Technology, Chinese Academy of Sciences / 中国科学院计算技术研究所硕士生
 - **Guangyu Cao (曹广雨)** — Master’s Student, Institute of Automation, Chinese Academy of Sciences / 中国科学院自动化研究所硕士生

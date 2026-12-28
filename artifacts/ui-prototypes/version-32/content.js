@@ -183,7 +183,7 @@
     { id: 'huacan-wang', name: L('Huacan Wang', '汪华灿'), affiliation: L('AI Agent Algorithm Lead, Midea AI Research', '美的 AI 研究院 AI Agent ⟪算法负责人⟫'), photo: 'assets/collab/huacan-wang.webp' },
     { id: 'shuo-zhang', name: L('Shuo Zhang', '张硕'), affiliation: null, photo: 'assets/collab/shuo-zhang.png' },
     { id: 'yifan-zhou', name: L('Yifan Zhou', '周奕帆'), affiliation: L('Master’s Student, Shanghai Jiao Tong University', '上海交通大学⟪硕士生⟫'), photo: 'assets/collab/yifan-zhou.webp' },
-    { id: 'tingyu-wu', name: L('Tingyu Wu', '吴挺煜'), affiliation: L('Master’s Student, Institute of Computing Technology, Chinese Academy of Sciences', '中国科学院⟪计算技术研究所⟫⟪硕士生⟫'), photo: 'assets/collab/tingyu-wu.webp' },
+    { id: 'tingyu-wu', name: L('Tingyu Wu', '吴挺俣'), affiliation: L('Master’s Student, Institute of Computing Technology, Chinese Academy of Sciences', '中国科学院⟪计算技术研究所⟫⟪硕士生⟫'), photo: 'assets/collab/tingyu-wu.webp' },
     { id: 'guangyu-cao', name: L('Guangyu Cao', '曹广雨'), affiliation: L('Master’s Student, Institute of Automation, Chinese Academy of Sciences', '中国科学院⟪自动化研究所⟫⟪硕士生⟫'), photo: 'assets/collab/guangyu-cao.webp' }
   ];
 
