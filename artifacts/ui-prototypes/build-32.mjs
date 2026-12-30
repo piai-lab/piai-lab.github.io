@@ -667,18 +667,21 @@ const newsUrl = n => (n.page ? SITE_ORIGIN + n.page : n.url);
 // The English text of an article as plain HTML, for readers without JavaScript and for crawlers.
 function articleHtml(article) {
   const t = v => escHtml(seoText(v)).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/news\/[\w-]+\/)\)/g, '<a href="$2">$1</a>');
-  return article.body.map(b => {
+  const chart = m => `<p>${t(m.title)} (${t(m.note)})</p><ul>${m.bars.flatMap(g => g.rows.map(r => `<li>${[t(g.label), t(r.name)].filter(Boolean).join(', ')}: ${r.value.toFixed(m.digits || 2)}${m.unit ?? '%'}</li>`)).join('')}</ul>`;
+  const render = b => {
+    if (b.story) return b.story.map(s => (s.h ? `<h2>${t(s.h)}</h2>` : '') + (s.t ? `<h3>${t(s.t)}</h3>` : '') + s.body.map(render).join('') + (s.scene.meter ? chart(s.scene.meter) : '')).join('');
     if (b.h) return `<h2>${t(b.h)}</h2>`;
     if (b.p || b.ask || b.paper || b.credits) return `<p>${t(b.p || b.ask || b.paper || b.credits)}</p>`;
-    if (b.bars) return `<p>${t(b.title)} (${t(b.note)})</p><ul>${b.bars.flatMap(g => g.rows.map(r => `<li>${t(g.label)}, ${t(r.name)}: ${r.value.toFixed(b.digits || 2)}${b.unit ?? '%'}</li>`)).join('')}</ul>`;
-    const pairs = b.terms || b.topics || b.steps;
+    if (b.bars) return chart(b);
+    const pairs = b.terms || b.topics;
     if (pairs) return `<ul>${pairs.map(x => `<li><strong>${t(x.t)}</strong>: ${t(x.d)}</li>`).join('')}</ul>`;
     if (b.stats) return `<p>${b.stats.map(s => `${t(s.n)} ${t(s.label)}`).join(', ')}${b.caption ? ` (${t(b.caption)})` : ''}</p>`;
     if (b.table) return `<ul>${b.table.map(r => `<li>${t(r[0])}: ${t(r[1])}</li>`).join('')}</ul>`;
     if (b.people) return `<ul>${b.people.map(m => `<li>${t(m.name)}, ${t(m.role)}</li>`).join('')}</ul>`;
     if (b.actions) return `<p>${b.actions.map(a => `<a href="${escHtml(seoText(a.url))}">${t(a.label)}</a>`).join(' ')}</p>`;
     return b.caption ? `<p>${t(b.caption)}</p>` : '';
-  }).join('');
+  };
+  return article.body.map(render).join('');
 }
 
 function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description}) {

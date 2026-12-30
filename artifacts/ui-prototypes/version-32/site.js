@@ -151,6 +151,7 @@
     'arrow-up-right': '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
     'qr': '<rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z" fill="currentColor" stroke="none"/><path d="M20 14v1M14 20h1"/>',
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'check': '<path d="m6 12.5 4 4 8-9"/>',
     'close': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'play': '<path d="M8 5.2v13.6a.9.9 0 0 0 1.4.75l10.6-6.8a.9.9 0 0 0 0-1.5L9.4 4.45A.9.9 0 0 0 8 5.2z" fill="currentColor" stroke="none"/>'
   };

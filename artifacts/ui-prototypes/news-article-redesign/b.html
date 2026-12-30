@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN" class="js"><head><meta charset="utf-8"><script>document.documentElement.lang=/[?&]lang=zh/.test(location.search)?"zh-CN":"en"</script><base href="../version-32/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>杂志版面</title>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="../news-article-redesign/shared.css"><style>.hero{padding:128px 24px 0;text-align:center}.hero .when{margin-top:18px}
+.plate{width:1240px;margin:52px auto 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:56px 88px 56px 72px;gap:80px}
+.eyes{padding:0 12px}.side{display:flex;flex-direction:column;gap:44px;align-items:flex-start}.side .meter{width:100%}.side .r{margin-top:28px}.side .r em{font-size:40px}
+.row{width:1160px;margin:120px auto 0;display:grid;grid-template-columns:400px 1fr;gap:100px;align-items:start}.row>.h,.row>.lead{position:sticky;top:96px}
+.row.first{margin-top:96px}.row .lead{font-size:26px;line-height:1.6;color:var(--ink)}.row .lead b{color:var(--own)}
+.wide{width:1240px;margin:56px auto 0;padding:56px 190px}
+.duo{width:1240px;margin:56px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.duo .ph{border-radius:28px}</style></head>
+<body data-page="news"><div data-shell="nav"></div><main id="main"></main><div data-shell="footer"></div>
+<script src="content.js"></script><script src="../news-article-redesign/shared.js"></script><script>
+document.getElementById('main').innerHTML='<header class="hero"><h1 class="t">'+T.title+'</h1><p class="when">'+T.when+'</p></header>'+
+'<div class="plate card"><div class="eyes">'+eye()+'</div><div class="side">'+seg()+meter()+'</div></div>'+
+'<section class="row first"><p class="lead">'+T.lead+'</p><div>'+ps(T.open)+'</div></section>'+
+'<section class="row"><h2 class="h">'+T.h1+'</h2><div>'+ps(T.s)+'</div></section>'+
+'<section class="row"><h2 class="h">'+T.h2+'</h2><div>'+ps(T.g)+'</div></section><div class="wide card">'+gap()+'</div>'+
+'<section class="row"><h2 class="h">'+T.h3+'</h2><div>'+ps(T.q)+'</div></section><div class="duo">'+ph('ecdd-surgery-original','手术画面')+ph('ecdd-surgery-masked','遮住手术器械')+ph('ecdd-pathology-original','病理切片')+'</div>';ready(1);
+</script><script src="site.js"></script></body></html>

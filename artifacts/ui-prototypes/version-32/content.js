@@ -84,6 +84,8 @@
     'news.item': L('{n} item', '{n} 项'),
     'news.empty': L('Nothing here yet', '暂无内容'),
     'news.back': L('All news', '全部动态'),
+    'article.yes': L('Yes', '有'),
+    'article.no': L('No', '没有'),
     'news.read': L('Read the article', '阅读全文'),
     'news.more': L('Read more', '了解更多'),
     'news.film': L('Watch the film', '观看宣传片'),
