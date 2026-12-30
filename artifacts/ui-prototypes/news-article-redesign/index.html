@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对比页</title>
+<!--
+  用法：复制本文件到样张所在目录，只改下面的 PAGE。
+  src 写相对路径；.html 用内嵌页面显示，图片（png/jpg/webp）直接显示。
+  w、h 是这一版要按多大的屏幕看（手机 390×844，桌面 1440×900）。
+-->
+<script>
+const PAGE = {
+  title: '动态文章页 · 整页怎么排（点开放大，里面能滚动、能点）',
+  groups: [
+  { name: '中文', w: 1440, h: 900, items: [
+    { id: 'A', name: '滚动讲述', note: '图停在左边，往下读到哪一步，图和数字就变到哪一步', src: 'a.html?lang=zh' },
+    { id: 'B', name: '杂志版面', note: '开头一张能切换的大图，下面左边标题、右边正文', src: 'b.html?lang=zh' },
+    { id: 'C', name: '图文大卡', note: '一个意思一张大卡，图文并排', src: 'c.html?lang=zh' },
+  ] },
+  { name: '英文', w: 1440, h: 900, items: [
+    { id: 'A 英', name: '滚动讲述', note: '图停在左边，往下读到哪一步，图和数字就变到哪一步', src: 'a.html' },
+    { id: 'B 英', name: '杂志版面', note: '开头一张能切换的大图，下面左边标题、右边正文', src: 'b.html' },
+    { id: 'C 英', name: '图文大卡', note: '一个意思一张大卡，图文并排', src: 'c.html' },
+  ] } ],
+  baseline: { name: '你现在的样子', src: 'current.jpg', w: 1440, h: 900 },
+};
+</script>
+<style>
+  :root { color-scheme: light; scrollbar-gutter: stable; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 32px 64px; background: #f3f4f6; color: #1d1d1f;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  h1 { margin: 0 0 24px; font-size: 20px; font-weight: 600; }
+  h2 { margin: 36px 0 14px; font-size: 15px; font-weight: 600; color: #515154; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .item { display: flex; flex-direction: column; gap: 10px; }
+  .label { display: flex; align-items: baseline; gap: 8px; max-width: 100%; }
+  .id {
+    flex: none; min-width: 26px; padding: 1px 7px; border-radius: 7px; text-align: center;
+    background: #1d1d1f; color: #fff; font-weight: 600; font-size: 14px;
+  }
+  .name { flex: none; font-weight: 600; white-space: nowrap; }
+  .note { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #6e6e73; font-size: 13px; }
+  .frame {
+    display: block; position: relative; overflow: hidden; border-radius: 14px; background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08); cursor: zoom-in;
+  }
+  .frame iframe, .frame img { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+  .frame iframe { pointer-events: none; }
+  dialog { padding: 0; border: 0; border-radius: 16px; max-width: none; max-height: calc(100vh - 32px); overflow: auto; background: #fff; }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog iframe, dialog img { display: block; border: 0; }
+  .tools { position: fixed; right: 20px; bottom: 18px; display: flex; gap: 8px; }
+  .tools button {
+    border: 0; border-radius: 10px; padding: 7px 12px; background: #fff; color: #1d1d1f; font: inherit;
+    font-size: 13px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.08); cursor: pointer;
+  }
+</style>
+<h1 id="title"></h1>
+<main id="main"></main>
+<dialog id="zoom"></dialog>
+<div class="tools">
+  <button id="smaller" title="缩小">缩小</button>
+  <button id="bigger" title="放大">放大</button>
+</div>
+<script>
+const isImage = (src) => /\.(png|jpe?g|webp|gif|svg)$/i.test(src);
+let userScale = 1;
+
+function media(src, w, h) {
+  const el = document.createElement(isImage(src) ? 'img' : 'iframe');
+  el.src = src;
+  el.width = w;
+  if (!isImage(src)) { el.height = h; el.loading = 'lazy'; }
+  return el;
+}
+
+function fitScale(w, count) {
+  const perRow = w <= 520 ? Math.min(count, 5) : Math.min(count, 2);
+  const room = document.body.clientWidth - 64 - 28 * (perRow - 1);
+  return Math.floor(w * Math.min(1, room / (perRow * w)) * userScale) / w;
+}
+
+function card(item, w, h, count) {
+  const scale = fitScale(w, count);
+  const box = document.createElement('div');
+  box.className = 'item';
+  const label = document.createElement('div');
+  label.className = 'label';
+  label.style.width = Math.round(w * scale) + 'px';
+  if (item.id) label.innerHTML = '<span class="id"></span>';
+  label.insertAdjacentHTML('beforeend', '<span class="name"></span><span class="note"></span>');
+  if (item.id) label.querySelector('.id').textContent = item.id;
+  label.querySelector('.name').textContent = item.name || '';
+  label.querySelector('.note').textContent = item.note || '';
+  const frame = document.createElement('div');
+  frame.className = 'frame';
+  frame.style.width = Math.round(w * scale) + 'px';
+  const inner = media(item.src, w, h);
+  inner.style.transform = 'scale(' + scale + ')';
+  if (isImage(item.src)) {
+    inner.onload = () => { frame.style.height = Math.round(inner.naturalHeight * (w / inner.naturalWidth) * scale) + 'px'; };
+    frame.style.height = Math.round(h * scale) + 'px';
+  } else {
+    frame.style.height = Math.round(h * scale) + 'px';
+  }
+  frame.append(inner);
+  frame.onclick = () => zoom(item, w, h);
+  box.append(label, frame);
+  return box;
+}
+
+function zoom(item, w, h) {
+  const dialog = document.getElementById('zoom');
+  const fit = Math.min(1, (innerHeight - 48) / h, (innerWidth - 48) / w);
+  dialog.replaceChildren();
+  if (isImage(item.src)) {
+    const img = media(item.src, Math.round(w * fit), h);
+    dialog.append(img);
+  } else {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'width:' + Math.round(w * fit) + 'px;height:' + Math.round(h * fit) + 'px;overflow:hidden';
+    const frame = media(item.src, w, h);
+    frame.loading = 'eager';
+    frame.style.cssText = 'transform:scale(' + fit + ');transform-origin:0 0';
+    wrap.append(frame);
+    dialog.append(wrap);
+  }
+  dialog.showModal();
+}
+
+function render() {
+  document.title = PAGE.title;
+  document.getElementById('title').textContent = PAGE.title;
+  const main = document.getElementById('main');
+  main.replaceChildren();
+  for (const group of PAGE.groups) {
+    if (PAGE.groups.length > 1 || group.name) {
+      const heading = document.createElement('h2');
+      heading.textContent = group.name || '';
+      main.append(heading);
+    }
+    const row = document.createElement('div');
+    row.className = 'row';
+    for (const item of group.items) {
+      row.append(card(item, item.w || group.w, item.h || group.h, group.items.length));
+    }
+    main.append(row);
+  }
+  if (PAGE.baseline) {
+    const heading = document.createElement('h2');
+    heading.textContent = PAGE.baseline.name || '你现在的样子';
+    const row = document.createElement('div');
+    row.className = 'row';
+    const sources = [].concat(PAGE.baseline.src);
+    for (const src of sources) {
+      const same = PAGE.groups.find((group) => group.w === PAGE.baseline.w);
+      row.append(card({ src }, PAGE.baseline.w, PAGE.baseline.h, same ? same.items.length : Math.max(sources.length, 3)));
+    }
+    main.append(heading, row);
+  }
+}
+
+document.getElementById('zoom').onclick = (event) => { if (event.target.id === 'zoom') event.target.close(); };
+document.getElementById('smaller').onclick = () => { userScale = Math.max(0.4, userScale - 0.15); render(); };
+document.getElementById('bigger').onclick = () => { userScale = Math.min(2, userScale + 0.15); render(); };
+render();
+</script>
+</html>

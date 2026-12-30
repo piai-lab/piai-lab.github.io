@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN" class="js"><head><meta charset="utf-8"><script>document.documentElement.lang=/[?&]lang=zh/.test(location.search)?"zh-CN":"en"</script><base href="../version-32/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图文大卡</title>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="../news-article-redesign/shared.css"><style>.hero{padding:128px 24px 0;text-align:center}.hero .when{margin-top:18px}
+.g{width:1240px;margin:52px auto 0;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}
+.top{display:grid;grid-template-columns:440px 1fr;gap:88px;align-items:center;padding:60px 88px 60px 72px}.top .lead{font-size:28px;line-height:1.55;color:var(--ink);margin-bottom:24px}.top .lead b{color:var(--own)}
+.q{padding:60px 64px;display:flex;flex-direction:column;justify-content:center}.q .h{margin-bottom:28px}
+.d{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:28px;padding:44px 52px}.d .eye{width:290px}.d .meter{width:100%}.d .r{margin-top:12px}
+.m{padding:64px 88px}.m>.h{text-align:center;margin-bottom:40px}.m .gap{padding:0 90px}.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:44px}.two .p+.p{margin-top:0}
+.im{overflow:hidden;display:flex;flex-direction:column}.im>div:last-child{padding:40px 48px 52px}.im .h{font-size:26px;margin-bottom:16px}.im .ph{border-radius:0}.im>.ph img{aspect-ratio:2/1}.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}</style></head>
+<body data-page="news"><div data-shell="nav"></div><main id="main"></main><div data-shell="footer"></div>
+<script src="content.js"></script><script src="../news-article-redesign/shared.js"></script><script>
+document.getElementById('main').innerHTML='<header class="hero"><h1 class="t">'+T.title+'</h1><p class="when">'+T.when+'</p></header><div class="g">'+
+'<section class="card c12 top"><div>'+eye().replace('eye"','eye still"')+'</div><div><p class="lead">'+T.lead+'</p>'+ps(T.open.slice(0,1))+'</div></section>'+
+'<section class="card c7 q"><h2 class="h">'+T.h1+'</h2>'+ps(T.s)+'</section>'+
+'<section class="card c5 d">'+seg()+eye()+meter()+'</section>'+
+'<section class="card c12 m"><h2 class="h">'+T.h2+'</h2>'+gap()+'<div class="two">'+ps(T.g)+'</div></section>'+
+'<section class="card c6 im">'+ph('ecdd-pathology-original','病理切片')+'<div><h2 class="h">'+T.h3+'</h2>'+ps(T.q.slice(1))+'</div></section>'+
+'<section class="card c6 im"><div class="pair">'+ph('ecdd-surgery-original','手术画面')+ph('ecdd-surgery-masked','遮住手术器械')+'</div><div><h2 class="h">'+T.hsurg+'</h2>'+ps(T.q.slice(0,1))+'</div></section></div>';ready(1);
+</script><script src="site.js"></script></body></html>
