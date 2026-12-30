@@ -2,10 +2,11 @@
 // Run it again whenever Chinese copy, names or any CJK character in a shipped text file changes:
 //   node artifacts/ui-prototypes/version-32/tools/make-cjk-subset.mjs [--dry]
 // Nobody lists characters by hand: the script reads every shipped text file of the source folder (pages, stylesheets, scripts, svg), takes every character in the
-// CJK ranges below (the same ranges the @font-face in site.css declares as its unicode-range) and asks Google Fonts for exactly those glyphs of Noto Sans SC.
-// Only the character list and the font name leave this machine. The woff2 is a variable-weight face (400..500: body and headings), one file.
+// CJK ranges below (the same ranges the @font-face in site.css declares as its unicode-range) and cuts exactly those glyphs out of Noto Sans SC. Needs uv (fonttools runs through it).
+// The woff2 is a variable-weight face (400..500: body and headings), one file.
 // The sidecar chars.txt (UTF-8, the exact set of covered characters, sorted, not shipped) is what the builder checks shipped text against.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 
@@ -36,17 +37,26 @@ const chars = [...new Set([...text].filter(c => CJK.test(c)))].sort((a, b) => a.
 console.log(`${files.length} files scanned, ${chars.length} distinct CJK characters`);
 if (process.argv.includes('--dry')) process.exit(0);
 
-// curl honours the proxy environment of this machine (HTTPS_PROXY); the request carries the font name and the character list only.
-const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';   // asks for woff2
-const get = (url, binary) => execFileSync('curl', ['-fsSL', '--max-time', '60', '-A', ua, url], {maxBuffer: 64 * 1024 * 1024, encoding: binary ? 'buffer' : 'utf8'});
-const cssUrl = `https://fonts.googleapis.com/css2?family=${FONT.replace(/ /g, '+')}:wght@${WEIGHTS}&display=swap&text=${encodeURIComponent(chars.join(''))}`;
-const css = get(cssUrl);
-const faces = [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m => m[0]);
-if (faces.length !== 1) throw new Error(`Expected one @font-face for the subset, got ${faces.length}:\n` + css.slice(0, 400));
-const src = /url\((https:[^)]+)\)\s*format\('woff2'\)/.exec(faces[0]);
-if (!src) throw new Error('Expected a woff2 source:\n' + faces[0]);
-const bytes = get(src[1], true);
-if (bytes.length < 1000 || bytes.toString('latin1', 0, 4) !== 'wOF2') throw new Error('The download is not a woff2 file');
+// The font's own variable source from the Google Fonts repository, kept in the system cache folder; subset here with fonttools.
+// (The css2 text= service returns the whole family once the list passes a few hundred characters, so it cannot serve articles.)
+const cache = path.join(os.homedir(), '.cache/piai-site/NotoSansSC[wght].ttf');
+if (!fs.existsSync(cache)) {
+  fs.mkdirSync(path.dirname(cache), {recursive: true});
+  execFileSync('curl', ['-fsSL', '--retry', '2', '--max-time', '100', '-o', cache + '.part', 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf']);
+  fs.renameSync(cache + '.part', cache);
+}
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cjk-subset-'));
+let bytes;
+try {
+  const list = path.join(work, 'chars.txt'), cut = path.join(work, 'cut.ttf'), out = path.join(work, 'out.woff2');
+  fs.writeFileSync(list, chars.join(''), 'utf8');
+  const uv = (...args) => execFileSync('uv', ['run', '-q', '--no-project', '--with', 'fonttools==4.60.1', '--with', 'brotli', ...args], {stdio: 'inherit'});
+  uv('fonttools', 'subset', cache, `--text-file=${list}`, `--output-file=${cut}`, '--layout-features=*', '--no-hinting');
+  uv('fonttools', 'varLib.instancer', cut, `wght=${WEIGHTS.replace('..', ':')}`, '-q', '-o', path.join(work, 'range.ttf'));
+  uv('fonttools', 'ttLib.woff2', 'compress', '-o', out, path.join(work, 'range.ttf'));
+  bytes = fs.readFileSync(out);
+} finally { fs.rmSync(work, {recursive: true, force: true}); }
+if (bytes.length < 1000 || bytes.toString('latin1', 0, 4) !== 'wOF2') throw new Error('The result is not a woff2 file');
 fs.mkdirSync(path.dirname(OUT), {recursive: true});
 fs.writeFileSync(OUT, bytes);
 fs.writeFileSync(SIDECAR, chars.join(''), 'utf8');

@@ -49,7 +49,8 @@
 - 官网内个人页以 `client/public/people/zaoqu-liu/` 为唯一维护入口，允许必要的站内路径与元信息适配；`docs/` 与原型目录的副本由构建生成，不手动重复修改。**原 `zaoqu-liu.github.io` 仓库与已发布个人站保持不动**。英文姓名无需再追加中文；中文界面正常显示中文姓名。
 - ~~贺福初整卡链接用户指定的 π-HuB 官方页面~~（已取代：创始人 2026-12-02 裁决，贺福初**只在文字里提及**，不做人物卡、不放链接；此前的整卡链接约定作废）。凡展示职衔的地方，先写“广东智慧医学国际研究院院长 / President, IAPM”，再写“中国科学院院士 / Academician of the Chinese Academy of Sciences”。既有人物照片不擅自生成替代或修改服装，新的肖像生成或替换需有针对该照片的明确要求。
 - 页脚保留备案号「粤ICP备2026125776号-2」（居中），链接 https://beian.miit.gov.cn/（PR #12 起）。
-- 对外邮箱为 **liuzaoqu@163.com**。邮件入口仍用 mailto，不能因为人物卡链接规则把邮箱改成主页链接。页脚社交条列出实验室自己的账号：微信、小红书、X（@piailab）、GitHub（piai-lab），内容以 `version-32/content.js` 为准；不写粉丝数，不编造帖子。Work 页产品顺序固定 OmniMind 在前，其后 OmniKnowledge、OmniScholar、AI4S News、Euler。
+- 对外邮箱为 **liuzaoqu@163.com**。邮件入口仍用 mailto，不能因为人物卡链接规则把邮箱改成主页链接。页脚社交条列出实验室自己的账号：微信、小红书、X（@piailab）、GitHub（piai-lab），内容以 `version-32/content.js` 为准；不写粉丝数，不编造帖子。Work 页产品顺序固定 SailX（原 OmniMind）在前，其后 OmniKnowledge、OmniScholar、AI4S News、Beember（宾宝，原 Euler）。
+- 动态里的文章做成站内网页 `/news/<id>/`，正文、图和视频都在站内，不跳转微信公众号（创始人 2026-12-30 裁决）。正文在 `version-32/articles.js`，卡片在 `content.js` 的同名条目，构建器按篇生成页面。
 - 正式论文题名、期刊、作者角色、发表状态和数据必须有依据；不编造系统地址、日期、规模、荣誉或尚未公开的成果。此处不沿用个人主页专属的论文列表和荣誉排版要求。
 
 ## 实施与交付
