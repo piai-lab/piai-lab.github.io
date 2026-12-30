@@ -9,7 +9,7 @@
   if (!art || !item) return;
 
   function rich(v) {   // **emphasis** and [text](url) on top of the shared markup
-    return P.html(v).replace(/π-HuB/g, '<span class="nowrap">π-HuB</span>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, function (m, t, u) { return '<a ' + P.ext(u) + '>' + t + '</a>'; });
+    return P.html(v).replace(/π-HuB/g, '<span class="nowrap">π-HuB</span>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:[^)\s]+|\/news\/[\w-]+\/)\)/g, function (m, t, u) { return '<a ' + (u[0] === '/' ? 'href="' + u + '"' : P.ext(u)) + '>' + t + '</a>'; });
   }
   function caption(b) { return b.caption ? '<figcaption>' + P.html(b.caption) + '</figcaption>' : ''; }
   function img(i, lazy) { return '<img src="' + P.tr(i.src) + '" width="' + i.w + '" height="' + i.h + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async" alt="' + esc(P.txt(i.alt)) + '">'; }
@@ -26,14 +26,15 @@
       }).join('') + '</div>' + caption(b) + '</figure>';
     },
     bars: function (b) {
+      var max = b.max || 100, digits = b.digits || 2, unit = b.unit == null ? '%' : b.unit;
       return '<figure class="ar-fig"><div class="ar-sheet ar-bars"><p class="ar-sheet-t">' + P.html(b.title) + '</p><p class="ar-sheet-n">' + P.html(b.note) + '</p>' + b.bars.map(function (g) {
         return '<div class="ar-group"><p>' + P.html(g.label) + '</p><ul>' + g.rows.map(function (r) {
-          return '<li' + (r.own ? ' class="is-own"' : '') + '><span>' + P.html(r.name) + '</span><i aria-hidden="true"><b style="width:' + r.value + '%"></b></i><em>' + r.value.toFixed(2) + '%</em></li>';
+          return '<li' + (r.own ? ' class="is-own"' : '') + '><span>' + P.html(r.name) + '</span><i aria-hidden="true"><b style="width:' + (r.value / max * 100).toFixed(2) + '%"></b></i><em>' + r.value.toFixed(digits) + unit + '</em></li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div>' + caption(b) + '</figure>';
     },
     stats: function (b) {
-      return '<figure class="ar-fig"><div class="ar-sheet ar-stats">' + b.stats.map(function (s) { return '<div><b>' + esc(s.n) + '</b><span>' + P.html(s.label) + '</span></div>'; }).join('') + '</div>' + caption(b) + '</figure>';
+      return '<figure class="ar-fig"><div class="ar-sheet ar-stats" style="--n:' + b.stats.length + '">' + b.stats.map(function (s) { return '<div><b>' + P.html(s.n) + '</b><span>' + P.html(s.label) + '</span></div>'; }).join('') + '</div>' + caption(b) + '</figure>';
     },
     topics: function (b) {
       return '<figure class="ar-fig"><ul class="ar-topics">' + b.topics.map(function (t) { return '<li><b>' + P.html(t.t) + '</b><span>' + P.html(t.d) + '</span></li>'; }).join('') + '</ul>' + caption(b) + '</figure>';

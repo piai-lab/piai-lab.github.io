@@ -64,6 +64,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/news/ai4s-news/"/>
   </url>
   <url>
+    <loc>https://piailab.cn/news/omniknowledge/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/omniknowledge/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/news/omniknowledge/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/news/omniknowledge/"/>
+  </url>
+  <url>
+    <loc>https://piailab.cn/news/scaling-discovery/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/scaling-discovery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/news/scaling-discovery/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/news/scaling-discovery/"/>
+  </url>
+  <url>
     <loc>https://piailab.cn/people/mingyang-yan/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>

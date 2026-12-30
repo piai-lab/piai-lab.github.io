@@ -47,7 +47,7 @@ const CJK_SIDECAR = 'assets/fonts/noto-sans-sc-subset.chars.txt';
 const CJK_RE = /[\u2e80-\u2fdf\u3000-\u303f\u3040-\u30ff\u31c0-\u31ef\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]|[\ud840-\ud87f][\udc00-\udfff]/g;
 // Hosts the site may link to (a plain <a href> or a string in content.js). A new host is a decision: check it, then add it here.
 const ALLOWED_EXTERNAL_HOSTS = [
-  'piailab.cn', '*.piailab.cn', 'github.com', 'x.com', 'mp.weixin.qq.com', 'www.xiaohongshu.com', // the lab's own sites and accounts
+  'piailab.cn', '*.piailab.cn', 'github.com', 'x.com', 'www.xiaohongshu.com', // the lab's own sites and accounts
   'beian.miit.gov.cn', // the filing record in the footer
   'arxiv.org', // the lab's own papers
   'www.stdaily.com', // Science and Technology Daily: the conference report linked from News
@@ -666,14 +666,14 @@ const newsUrl = n => (n.page ? SITE_ORIGIN + n.page : n.url);
 
 // The English text of an article as plain HTML, for readers without JavaScript and for crawlers.
 function articleHtml(article) {
-  const t = v => escHtml(seoText(v)).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const t = v => escHtml(seoText(v)).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/news\/[\w-]+\/)\)/g, '<a href="$2">$1</a>');
   return article.body.map(b => {
     if (b.h) return `<h2>${t(b.h)}</h2>`;
     if (b.p || b.ask || b.paper || b.credits) return `<p>${t(b.p || b.ask || b.paper || b.credits)}</p>`;
-    if (b.bars) return `<p>${t(b.title)} (${t(b.note)})</p><ul>${b.bars.flatMap(g => g.rows.map(r => `<li>${t(g.label)}, ${t(r.name)}: ${r.value.toFixed(2)}%</li>`)).join('')}</ul>`;
+    if (b.bars) return `<p>${t(b.title)} (${t(b.note)})</p><ul>${b.bars.flatMap(g => g.rows.map(r => `<li>${t(g.label)}, ${t(r.name)}: ${r.value.toFixed(b.digits || 2)}${b.unit ?? '%'}</li>`)).join('')}</ul>`;
     const pairs = b.terms || b.topics || b.steps;
     if (pairs) return `<ul>${pairs.map(x => `<li><strong>${t(x.t)}</strong>: ${t(x.d)}</li>`).join('')}</ul>`;
-    if (b.stats) return `<p>${b.stats.map(s => `${s.n} ${t(s.label)}`).join(', ')} (${t(b.caption)})</p>`;
+    if (b.stats) return `<p>${b.stats.map(s => `${t(s.n)} ${t(s.label)}`).join(', ')}${b.caption ? ` (${t(b.caption)})` : ''}</p>`;
     if (b.table) return `<ul>${b.table.map(r => `<li>${t(r[0])}: ${t(r[1])}</li>`).join('')}</ul>`;
     if (b.people) return `<ul>${b.people.map(m => `<li>${t(m.name)}, ${t(m.role)}</li>`).join('')}</ul>`;
     if (b.actions) return `<p>${b.actions.map(a => `<a href="${escHtml(seoText(a.url))}">${t(a.label)}</a>`).join(' ')}</p>`;

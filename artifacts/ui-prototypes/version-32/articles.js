@@ -1,8 +1,8 @@
 /* πAI Lab website: the news articles that live on the site itself (/news/<id>/). Classic script, loaded after content.js by article.html only.
    One record per article; its card on the News page is the entry of the same id in content.js (date, kind, title, cover).
    To add an article: a record here, an entry with `page: '/news/<id>/'` in content.js, then tools/make-cjk-subset.mjs and the build.
-   Text is an {en, zh} pair. In running text **x** is emphasis and [x](url) a link. Block types (rendered by article.js):
-     p text · h heading · ask a question set on its own line · figure images with labels · bars a bar chart · terms name and description
+   Text is an {en, zh} pair. In running text **x** is emphasis and [x](url) a link (https, or /news/<id>/ on this site). Block types (rendered by article.js):
+     p text · h heading · ask a question set on its own line · figure images with labels · bars a bar chart (max, digits and unit default to 100, 2 and %) · terms name and description
      stats large numbers · topics small cards · table two columns · steps numbered process · film · people · actions buttons · credits */
 (function () {
   function L(en, zh) { return { en: en, zh: zh }; }
@@ -217,6 +217,141 @@
           { label: L('Technical report', '技术报告'), quiet: true, url: L('https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-EN.pdf', 'https://ai4snews.piailab.cn/static/technical-report/AI4S-News-Technical-Report-ZH.pdf') }
         ] },
       { credits: L('Text: Mingyang Yan · Editing: Ronghao Chen · Review: Zaoqu Liu', '文案：闫明阳 · 责编：陈镕浩 · 审核：刘灶渠') }
+    ]
+  }, {
+    // The WeChat announcement of 2026-12-01, brought up to date for the site (2026-12-30): product names, corpus size, the 2026-12-05 title,
+    // and the benchmark figures of the paper's latest manuscript (R6), which replaced two sets of numbers in the announcement.
+    id: 'omniknowledge',
+    desc: L('πAI Lab introduces OmniKnowledge, which organizes papers and patents worldwide into a searchable, traceable body of knowledge, so that every conclusion can return to its original evidence',
+            'πAI Lab 推出 OmniKnowledge，把全球论文与专利组织为可检索、可溯源的知识体系，让每一项结论都能回到原始证据'),
+    cover: { src: 'assets/news/omniknowledge-hero.jpg', w: 1600, h: 900, plain: true,
+      alt: L('OmniKnowledge: a tray of documents whose highlighted passages connect to a network of knowledge', 'OmniKnowledge：一叠文献中的高亮段落与知识网络相连') },
+    body: [
+      { p: L('In [πAI Lab: Scaling Discovery](/news/scaling-discovery/) we set out a scientific intelligence system of three connected layers: infrastructure, world models and research agents. Infrastructure is the root of scientific intelligence, and knowledge comes first in it: organizing the scientific understanding held in papers and patents worldwide into a searchable, traceable body of knowledge, so that every conclusion can return to its original evidence.',
+             '在[《πAI Lab：Scaling Discovery》](/news/scaling-discovery/)中，我们提出基础设施、世界模型、科研智能体三层贯通的科学智能体系。基础设施是科学智能的根基，知识居其首：把全球论文与专利中的科学认识，组织为可检索、可溯源的知识体系，让每一项结论都能回到原始证据。') },
+      { p: L('Today πAI Lab releases **OmniKnowledge, a unified Science-Ready knowledge foundation for scientific intelligence**, free for researchers to use.',
+             '今天，πAI Lab 正式推出**为科学智能而建的 Science-Ready 统一知识底座 OmniKnowledge**，并向研究者免费开放。') },
+      { ask: L('Every search into the unknown\nstands on the shoulders of all human knowledge', '让每一次对未知的求索\n都站在全人类知识的肩膀上') },
+      { actions: [{ label: L('Open OmniKnowledge', '打开 OmniKnowledge'), url: 'https://omniknowledge.piailab.cn' }] },
+      { film: L('assets/news/ok-film-en.mp4', 'assets/news/ok-film-zh.mp4'), poster: L('assets/news/ok-poster-en.jpg', 'assets/news/ok-poster-zh.jpg'), label: L('OmniKnowledge film, 57 seconds', 'OmniKnowledge 宣传片，时长 57 秒') },
+
+      { h: L('Hard to find, hard to read, hard to trust', '难查全、难读透、难采信') },
+      { p: L('Over the past two years the reasoning of large language models has grown steadily stronger and their context windows ever longer. Placed in a real literature investigation, however, research agents are still held back by three problems.',
+             '过去两年，大语言模型的推理能力持续增强，上下文窗口也越拉越长。但把科研智能体放进真实的文献调研现场，依然常常受限于三类问题。') },
+      { terms: [
+          { t: L('Scattered sources', '跨源知识分散'), d: L('Biomedical work sits in specialist journal databases, new results in computing and physics appear first on preprint servers, and process know-how stays in patent databases. General web search or a single academic database rarely offers both breadth across disciplines and precision', '生物医学工作集中在专业期刊库，计算与物理前沿优先发布在预印本平台，工艺方案则留在专利库。通用网页搜索或单一学术库很难兼顾跨学科的覆盖广度与检索精度') },
+          { t: L('Details out of reach', '正文细节难以利用'), d: L('The instrument settings and formulations that decide whether an experiment can be reproduced are mostly written in the Methods and Results. Parsing the original PDF directly tends to scramble columns and tables; placing whole papers in a long context raises the cost and can miss key conditions in the middle', '决定实验能否复现的仪器条件与配方参数，大多写在方法和结果章节。直接解析原始 PDF 容易在多栏和表格处乱序；把整篇塞进长上下文又会推高计算开销，也容易漏掉中段关键条件') },
+          { t: L('Claims without a source', '结论缺少原文依据'), d: L('Without reliable search results, a model often writes down papers from memory that it has not checked, or mixes unreviewed preprints with retracted papers, and its conclusions cannot be verified', '当模型手头拿不到可靠检索结果时，往往会凭训练记忆写出并未查证的文献，甚至把未经同行评议的预印本与撤稿论文混作一谈，导致结论无法复核') }
+        ] },
+      { p: L('Stronger reasoning or a longer input window alone cannot take the place of an external knowledge foundation built for research.', '仅靠增强模型推理或拉长输入窗口，无法替代面向科研的外部知识底座。') },
+
+      { h: L('A unified foundation in four layers', '统一知识底座与四层架构') },
+      { p: L('OmniKnowledge follows two principles. **First, open protocols, shared by people and machines.** It connects to agents of every kind through the Model Context Protocol (MCP) and an accompanying Skill, is built into SailX, the research agent of πAI Lab, and offers a free web workspace that researchers can use directly. **Second, supplying knowledge is kept separate from reasoning on it.** The foundation concentrates on structured parsing, precise retrieval and verification down to the paragraph, and leaves research planning and scientific judgment to the agents and scholars above it.',
+             'OmniKnowledge 的设计遵循两条原则。**第一，协议开放、人机共用**，既通过标准模型上下文协议（MCP）与配套工作流规范（Skill）接入各类智能体，也内置于 πAI Lab 自研科研智能体 SailX，并免费开放人类研究者可直接使用的 Web 工作台。**第二，知识供给与上层推理职责分离**，底层专注结构化解析、精准检索与段落级查证，将研究规划与科学判断交还上层智能体与学者。') },
+      { p: L('The system has four layers from the bottom up. Offline construction parses many sources in their native formats and checks quality on entry; the storage layer keeps records and full text under one document model; online serving handles multi-mode retrieval and tracing to the original; and a unified interface offers the same capabilities to agents and researchers.',
+             '系统自底向上分为四层：离线构建层完成多源原生解析与入库质检；存储层按统一文档模型保存题录与正文；在线服务层执行多模式检索与原文追溯；统一接口层向智能体与研究者开放一致能力。') },
+      { stats: [{ n: L('476 million', '4.76 亿'), label: L('bibliographic records', '条题录') }, { n: L('28 million', '2,800 万'), label: L('structured full texts, approximately', '份结构化全文（约）') }] },
+      { figure: [{ src: 'assets/blog/omniknowledge-architecture.webp', w: 1600, h: 1310, alt: L('Architecture of OmniKnowledge: offline construction, storage with an index store and a truth store, online serving, and interfaces for researchers and agents', 'OmniKnowledge 总体架构：离线构建、由索引库与原文库组成的存储层、在线服务，以及面向研究者与智能体的接口') }], caption: L('Overall architecture', '系统总体架构') },
+
+      { h: L('Four core mechanisms', '四个核心机制') },
+      { terms: [
+          { t: L('Native parsing', '原生格式解析'), d: L('XML, LaTeX and PDF each follow their own path, keeping the section tree, a unique number for every paragraph, and the markers of figures, tables and equations, so that agents can read the Methods and Results directly', '依据源码形态区分 XML、LaTeX 与 PDF 流程，保留章节树、段落唯一编号以及图表公式标记，让智能体可以直接读取方法与结果章节') },
+          { t: L('Two indexes, one ID', '双索引与统一标识'), d: L('Every document receives one internal identifier that links its academic and patent numbers, and a broad index of records leads into a full-text index at paragraph level', '为每篇文献分配统一内部标识，打通外部学术与专利编号，以广覆盖题录索引衔接段落级全文索引') },
+          { t: L('Original text kept whole', '原文完整留存'), d: L('The index that ranks results and the store that holds the text are independent, so that indexing never damages the text and every check reads the original, unaltered paragraph', '负责排序的检索索引与保存正文的原文库相互独立，避免索引切分破坏正文，保证每次查证读到的都是未经改写的原始段落') },
+          { t: L('Multi-mode retrieval', '多模式检索'), d: L('Exact matching works alongside hybrid semantic ranking. References and similar papers are offered as separate functions, and results are marked as peer-reviewed, preprint or retracted', '兼顾精确字面匹配与语义混合重排，并将参考文献获取与相似文献发现独立提供，接口在版权合规前提下同步标明同行评议、预印本与撤稿状态') }
+        ] },
+      { figure: [{ src: 'assets/news/ok-mechanisms.webp', w: 1600, h: 800, alt: L('Three panels: offline construction with format-aware parsing, the document model, and online serving with source traceability', '三个分图：按格式解析的离线构建、文档模型，以及可回到原文的在线服务') }], caption: L('How the core mechanisms work together', '核心机制的协作关系') },
+
+      { h: L('Public benchmarks', '公开基准') },
+      { p: L('With the same underlying model, neutral prompts and the same budget of calls, we compared agents connected to OmniKnowledge with agents using unified web search. Five agent frameworks took part: OpenCode, Claude Code, Codex, Pi Coding Agent and our own SailX (named OmniMind at the time of testing). The questions are a 50% sample of the official test sets of two literature tasks in AstaBench, a public benchmark for scientific agents: 134 from PaperFindingBench and 50 from ScholarQA-CS2. An independent third-party model did the scoring.',
+             '我们在相同的底层推理模型、中性提示词与调用预算下，把「接入 OmniKnowledge」与「统一网页搜索」做了直接对比。参与评测的有 OpenCode、Claude Code、Codex、Pi Coding Agent 与自研的 SailX（测试时名为 OmniMind）五款框架。题目抽取自公开科学智能体基准集 AstaBench 两套文献任务官方测试集的 50%，即 PaperFindingBench 134 题、ScholarQA-CS2 50 题，由独立第三方大模型自动评分。') },
+      { p: L('**PaperFindingBench** examines whether an agent can find the full and right set of papers on a topic. With OmniKnowledge all five frameworks score higher, and the mean rises from 0.2654 to 0.3172, **a relative gain of 19.5%**. When the title is already known, both groups are close to 0.88. The difference lies in finding papers from a question in plain language, where the mean gains 40.1%, and in filtering by conditions such as year and author, where it gains 29.3%.',
+             '**PaperFindingBench** 考察智能体围绕一个课题成组找全、找准相关文献的能力。接入 OmniKnowledge 后，五款框架全部领先对照组，综合得分均值从 0.2654 升至 0.3172，**相对提升 19.5%**。已有明确线索找指定单篇时，双方均接近 0.88；真正拉开差距的是不知标题、仅用自然语言问题找文献的语义发现，均值相对提升 40.1%，按年份、作者等字段筛选的元数据条件检索相对提升 29.3%。') },
+      { bars: [['SailX', .3575, .2764], ['Claude Code', .3131, .2687], ['Pi Coding Agent', .3130, .2686], ['Codex', .3105, .2660], ['OpenCode', .2917, .2473]].map(function (r) {
+          return { label: r[0], rows: [{ name: L('Web search', '网页搜索'), value: r[2] }, { name: 'OmniKnowledge', value: r[1], own: true }] }; }),
+        max: .5, digits: 4, unit: '',
+        title: L('Finding papers: overall score of five frameworks', '文献发现：五款框架的综合得分'), note: L('PaperFindingBench · 134 questions · full score 1', 'PaperFindingBench · 134 道题 · 满分 1') },
+      { p: L('**ScholarQA-CS2** examines answers that draw on many papers, and the accuracy of their citations. With OmniKnowledge the mean overall score of the five frameworks rises from 0.8280 to 0.8352, and the means for key points covered, citation precision and citation recall are all higher than in the control group. SailX scores highest, at 0.8592.',
+             '**ScholarQA-CS2** 检验多文献综述与精确归因的质量。接入 OmniKnowledge 后，五款框架的综合得分均值由 0.8280 升至 0.8352，要点召回、引文精确率与引文召回率的均值也都高于对照组。SailX 得分最高，达 0.8592。') },
+      { p: L('Citing from memory, without a check in the current search, is what scientific writing must avoid most. We counted the share of answers that cite papers not found in the current round of retrieval. With web search it is 19.70% and 14.40% on the two benchmarks; with OmniKnowledge it falls to **1.34%** and **5.20%**.',
+             '科研写作最怕脱离当次查证凭记忆引用。我们统计了作答中混入本轮未检出文献的比例：网页搜索对照组在两套基准上分别为 19.70% 和 14.40%，接入 OmniKnowledge 后分别降至 **1.34%** 与 **5.20%**。') },
+      { bars: [
+          { label: 'PaperFindingBench', rows: [{ name: L('Web search', '网页搜索'), value: 19.70 }, { name: 'OmniKnowledge', value: 1.34, own: true }] },
+          { label: 'ScholarQA-CS2', rows: [{ name: L('Web search', '网页搜索'), value: 14.40 }, { name: 'OmniKnowledge', value: 5.20, own: true }] }
+        ], max: 25, title: L('Answers citing papers not found in the current search', '引用了本轮未检出文献的作答比例'), note: L('Mean of five frameworks · lower is better', '五款框架的平均值 · 越低越好') },
+      { p: L('Higher scores did not take longer. The mean time per question falls by 5.5% on PaperFindingBench and by 11.5% on ScholarQA-CS2, which depends heavily on reading full text.',
+             '更高的得分并没有以更长的时间为代价。单题平均耗时在 PaperFindingBench 上缩短 5.5%，在重度依赖长文阅读的 ScholarQA-CS2 上缩短 11.5%。') },
+
+      { h: L('Research cases', '前沿科研案例') },
+      { p: L('Beyond the benchmarks, agents used the live system through its standard MCP interface to complete three interdisciplinary research tasks.', '除公开基准对比外，智能体依托已上线系统，通过标准 MCP 接口完成了三类前沿跨学科科研案例。') },
+      { terms: [
+          { t: L('Links across fields', '跨学科脉络发现'), d: L('Searching arXiv, PubMed and PMC for work on single-cell foundation models and proteomics, the agent identified four core papers cited in common, then used similar-paper discovery to cross the barrier of terminology and found five results from neighbouring fields', '横跨 arXiv、PubMed 与 PMC 检索单细胞基础模型与蛋白质组学文献，先由参考文献交集锁定四项共引核心文献，再通过相似文献发现跨越术语壁垒，发掘五篇跨界成果') },
+          { t: L('Methods compared', '跨领域方法对照'), d: L('Reading the methods sections of representative papers in crystal physics and protein docking, the agent drew out principles of geometric modelling that transfer between them, centred on the symmetries of rotation and translation in three dimensions', '直接读取材料晶体物理与蛋白质对接代表文献及领域综述的方法章节，围绕三维空间旋转、平移等刚体对称性约束，提炼可迁移的几何建模原则') },
+          { t: L('A traceable review', '可溯源前沿综述'), d: L('Covering advances in single-cell and spatial proteomics from 2024 to 2026, the agent confirmed that none of the 16 papers had been retracted and marked 14 as peer-reviewed and 2 as preprints; the key quantitative conclusions trace back to the original text', '跨库梳理 2024 至 2026 年单细胞与空间蛋白质组学进展，核验 16 篇文献无撤稿记录，并明确标出 14 篇同行评议与 2 篇预印本，关键定量结论均可追溯至原文出处') }
+        ] },
+      { figure: [{ src: 'assets/news/ok-cases.webp', w: 1600, h: 1092, alt: L('Two cases: citation-network discovery between single-cell foundation models and proteomics, and method alignment between crystal physics and protein docking', '两个案例：单细胞基础模型与蛋白质组学之间的引文脉络发现，以及晶体物理与蛋白质对接的方法对照') }], caption: L('The first two cases', '前两类案例的检索与对照过程') },
+
+      { h: L('Open access and next steps', '开放接入与演进路线') },
+      { p: L('Developers can connect OmniKnowledge to their own research agents through the MCP interface and the Skill, or call all of it directly in SailX. Researchers can search and verify paragraph by paragraph in the free web workspace at any time.',
+             '开发者可通过标准模型上下文协议（MCP）接口与工作流规范（Skill）将 OmniKnowledge 接入已有科研智能体，或直接在 SailX 中调用全部能力；研究者也可随时通过免费开放的 Web 工作台完成检索与逐段查证。') },
+      { p: L('Next, πAI Lab will extend the evaluation to longer, real research tasks in the life sciences, materials and engineering patents, and continue to improve the parsing of complex figures and equations, the modelling of citation chains across several steps, and the tools for agents working together.',
+             '后续，πAI Lab 将把评测任务延伸至生命科学、物理材料与工程专利等更多真实长程科研场景，继续推进复杂图表与数学公式的高保真解析、多跳引证脉络建模，并完善多智能体协同工具链。') },
+      { actions: [{ label: L('Open OmniKnowledge', '打开 OmniKnowledge'), url: 'https://omniknowledge.piailab.cn' }] }
+    ]
+  }, {
+    // The lab's opening article of 2026-11-28 without its section on a starting field (the founder's ruling of 2026-11-28: never mention it again).
+    id: 'scaling-discovery',
+    desc: L('The opening article of πAI Lab: its mission of Scaling Discovery, and a research system of infrastructure, models and agents that keeps accumulating',
+            'πAI Lab 的开篇文章：以 Scaling Discovery 为使命，构建基础设施、模型、智能体三层贯通、持续积累的研究体系'),
+    cover: { src: 'assets/news/scaling-discovery-figure.jpg', w: 1600, h: 805, plain: true,
+      alt: L('Scaling Discovery: research agents, a biomedical world model and infrastructure as three layers, with results flowing back', 'Scaling Discovery：科研智能体、生物医学世界模型与基础设施三层贯通，成果回流体系') },
+    body: [
+      { p: L('AI for Science has become a direction in which the world’s scientific frontiers and national strategies compete to invest. In 2024 the Nobel Prize in Chemistry was awarded for computational protein design and protein structure prediction; in 2023 China launched a dedicated programme for research driven by artificial intelligence. Research agents have followed, and AI has begun to plan studies, call tools and decide the next step from the results.',
+             '人工智能驱动的科学研究（AI for Science），已成为世界科技前沿与各国科技战略竞相布局的方向。2024 年，诺贝尔化学奖授予计算蛋白质设计与蛋白质结构预测；2023 年，我国启动「人工智能驱动的科学研究」专项部署。科研智能体随之兴起，人工智能开始规划研究、调用工具，并依据结果决定下一步。') },
+      { p: L('Artificial intelligence has found its own law of growth: as data, computing power and models are invested, capability keeps rising. Scientific discovery has not yet found such a law. Data are scattered across many databases, tools and methods are buried in papers and experience, and knowledge is hard to trace back to its original evidence. An agent entering a study has to understand all of these resources from the beginning. Agents come and go, while the foundation on which research unfolds has never accumulated.',
+             '人工智能已经找到自己的增长规律：数据、算力与模型持续投入，能力随之持续跃升。科学发现尚未找到这样的规律。数据散落于众多数据库，工具与方法沉淀在论文和经验之中，知识难以回溯到原始证据；智能体每进入一项研究，都要从头理解这些资源。智能体不断更替，科学研究赖以展开的基础却始终未能积累。') },
+      { ask: L('The mission of πAI Lab is Scaling Discovery:\nto build a system in which scientific discovery advances by its own iteration,\nand to make major original discoveries at the frontiers of science,\nabove all in biomedicine',
+               'πAI Lab 以 Scaling Discovery 为使命\n致力构筑科学发现自主迭代的跃迁体系\n在科学前沿，尤其是生物医学领域，\n做出重大原创发现') },
+      { p: L('This mission shares its origin with the Proteomic Navigator of the Human Body (π-HuB), an international big science programme. Initiated by Fuchu He, Academician of the Chinese Academy of Sciences, who serves as its chief scientist, π-HuB published a white paper signed by scientists from 18 countries in Nature in 2024 and received national approval in 2026. It is the first international big science programme approved in China’s biomedical field, and the International Academy of Phronesis Medicine (Guangdong) is its implementing institution.',
+             'πAI Lab 的这一使命，与人体蛋白质组导航国际大科学计划（π-HuB）一脉相承。π-HuB 由中国科学院院士贺福初倡议发起并担任首席科学家，18 国科学家联署的白皮书于 2024 年发表于《Nature》，2026 年经国家批准立项，是我国生物医药领域首个获批立项的国际大科学计划；广东智慧医学国际研究院是其实施主体。') },
+      { p: L('π-HuB describes the states of human health and disease through the proteome, uses artificial intelligence to project how those states change, and plans the path from disease back to health. Its aim meets that of πAI Lab’s research system. The standardized, large-scale human proteome data that π-HuB produces lay the ground for biomedical world models and research agents; the infrastructure, models and agents that πAI Lab builds provide scientific intelligence for the navigation of π-HuB.',
+             'π-HuB 以蛋白质组刻画人体的健康与疾病状态，借助人工智能推演状态演变，规划由疾病回归健康的路径。这与 πAI Lab 的研究体系目标相通：π-HuB 产出的标准化、大规模人体蛋白质组数据，为生物医学世界模型与科研智能体奠定根基；πAI Lab 构建的基础设施、模型与智能体，为 π-HuB 的导航提供科学智能。') },
+
+      { h: L('Three layers', '三层布局') },
+      { p: L('πAI Lab is building a research system of three connected layers: infrastructure, models and agents. Infrastructure makes scientific resources usable, trustworthy and cumulative for agents; models learn on it how natural and living systems work; research agents rely on both to carry out research independently.',
+             'πAI Lab 构建基础设施、模型、智能体三层贯通的研究体系：基础设施使科学资源对智能体可用、可信、可积累；模型在其上学习自然与生命系统的运行规律；科研智能体依托二者独立开展研究。') },
+      { figure: [{ src: 'assets/news/sd-layers.webp', w: 1600, h: 1213, alt: L('Three layers: infrastructure at the base, the biomedical world model above it, research agents at the top', '三层布局：底层为基础设施，其上为生物医学世界模型，顶层为科研智能体') }] },
+
+      { h: L('Infrastructure: knowledge, data, tools and environments', '基础设施：知识、数据、工具、环境') },
+      { p: L('Infrastructure is the root of scientific intelligence. It is open to agents of every kind and attached to none of them.', '基础设施是科学智能的根基，面向各类智能体开放，不依附于任何一个智能体。') },
+      { terms: [
+          { t: L('Knowledge', '知识'), d: L('Organizes the scientific understanding in papers and patents worldwide into a body of knowledge that can be searched, traced and reasoned over, so that every conclusion can return to its original evidence', '将全球论文与专利中的科学认识，组织为可检索、可溯源、可推理的知识体系，使每一项结论都能回到原始证据') },
+          { t: L('Data', '数据'), d: L('Organizes scattered omics, drug and clinical data into scientific objects that agents can discover and call, keeping their source, version and meaning', '将分散的组学、药物、临床等科学数据，组织为智能体可发现、可调用的科学对象，并保留来源、版本与语义') },
+          { t: L('Tools', '工具'), d: L('Organizes analytical methods and software, together with the conditions under which they apply, into tools that agents can call directly, knowing how to run them, when they apply and how to read the results', '将科学分析方法与软件连同其适用条件，组织为智能体可直接调用的科学工具，使智能体既能运行工具，也懂得何时适用、结果如何判读') },
+          { t: L('Environments', '环境'), d: L('Turns frontier studies into reproducible, scorable research tasks for evaluating and training agents, so that every gain in capability has evidence behind it', '将前沿研究改编为可复现、可评分的科研任务，用于评测和训练智能体，使智能体能力的每一次提升都有据可循') }
+        ] },
+      { figure: [{ src: 'assets/news/sd-infrastructure.webp', w: 1600, h: 1570, alt: L('Four parts of the infrastructure: knowledge, data, tools and environments, open to any agent', '基础设施的四个部分：知识、数据、工具、环境，面向各类智能体开放') }] },
+
+      { h: L('Models: a biomedical world model', '模型：生物医学世界模型') },
+      { p: L('On this infrastructure πAI Lab first develops a biomedical world model. Across the scales of molecule, cell, tissue and individual, it learns how the state of living systems changes under interventions such as genes and drugs; the virtual cell is a typical example. A world model gives agents the ability to simulate: large numbers of hypotheses are first simulated and screened in the model, and only the few most promising go on to experiment.',
+             '在基础设施之上，πAI Lab 首先发展生物医学世界模型。它面向分子、细胞、组织与个体等尺度，学习生命系统在基因、药物等干预下的状态变化，虚拟细胞是其中的典型代表。世界模型赋予智能体推演的能力：大量假说先在模型中推演、筛选，最有希望的少数再交付实验。') },
+      { figure: [{ src: 'assets/news/sd-world-model.webp', w: 1600, h: 1184, alt: L('The world model learns state changes from molecule to individual, and screens hypotheses before experiment', '世界模型学习从分子到个体的状态变化，并在实验前筛选假说') }] },
+
+      { h: L('Research agents: independent research and analogical reasoning', '科研智能体：独立研究与类比推理') },
+      { p: L('With infrastructure and models in place, research agents can truly carry out research. The agents that πAI Lab develops plan studies independently, call on knowledge, data, tools and models, conduct long-horizon analysis, and evolve with every study.',
+             '有了基础设施与模型，科研智能体方能真正开展研究。πAI Lab 发展的科研智能体，能够独立规划研究，调用知识、数据、工具与模型，开展长程分析，并在一次次研究中持续进化。') },
+      { p: L('Proposing an original hypothesis is often the most decisive step in scientific discovery. πAI Lab studies analogical reasoning, so that an agent whose research has stalled can draw on an idea of the same structure from another field, restate the scientific question and propose an original hypothesis.',
+             '原创假说的提出，往往是科学发现中最关键的一步。πAI Lab 研究类比推理，使智能体在研究受阻时，能够借鉴其他领域结构相同的思路，重新表述科学问题，提出原创假说。') },
+      { figure: [{ src: 'assets/news/sd-agents.webp', w: 1600, h: 1027, alt: L('A research agent calls on knowledge, data, tools and models; analogical reasoning maps the structure of another field onto the current problem', '科研智能体调用知识、数据、工具与模型；类比推理将其他领域的结构映射到当前问题') }] },
+
+      { h: 'Scaling Discovery' },
+      { p: L('The three layers together form a loop that keeps evolving. Predictions made by research agents are registered before the experiment begins and handed to partner laboratories, with the experimental result as the final judge. Results flow back into the system, enriching knowledge and data, calibrating the models and training the agents.',
+             '三层贯通，构成持续进化的闭环。科研智能体提出的预测在实验开始前登记，交由合作实验室开展实验，以实验结果为最终判据；实验结果回流体系，充实知识与数据，校准模型，训练智能体。') },
+      { figure: [{ src: 'assets/news/sd-loop.webp', w: 1536, h: 1050, alt: L('The loop: prediction, registration before the experiment, laboratories, and results flowing back into the three layers', '研究闭环：提出预测、实验前登记、实验室验证，结果回流三层体系') }] },
+      { p: L('Every study raises the starting point of the next. The more is invested, the deeper the infrastructure, the more accurate the models and the more capable the agents, and the breadth and depth of discovery grow with them. Models and agents will continue to be replaced; what the system has accumulated remains.',
+             '每一项研究，都在抬高下一项研究的起点。投入越多，基础设施越深厚，模型越精准，智能体越强大，发现的广度与深度随之拓展。模型与智能体会不断更替，体系中的积累长久留存。') },
+      { figure: [{ src: 'assets/news/sd-cumulative.webp', w: 1536, h: 560, alt: L('With every study the foundation grows by a layer', '每完成一项研究，体系的积累便增加一层') }] },
+      { ask: L('When scientific discovery has its own law of growth,\nmajor original discoveries can be expected to keep emerging', '当科学发现也拥有自己的增长规律，\n重大原创发现便有望源源不断地涌现') }
     ]
   }];
 })();

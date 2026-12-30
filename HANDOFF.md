@@ -6,10 +6,13 @@
 
 ## 当前事实
 
-- 2026-12-30 动态文章改成站内网页，并更新产品名与动态（分支 `feat/native-news-articles`；合并即对外发布，须创始人确认）：
+- 2026-12-30 两篇旧文也搬进站内并更新（分支 `feat/native-news-earlier`；创始人选「改好再搬」，看过后才合并发布）：
+  - `/news/scaling-discovery/`：去掉「起步方向」一节，正文与配图里的细胞治疗字样一并去掉，其余照原文。
+  - `/news/omniknowledge/`：标题与定位改用 12-05 的 Science-Ready 说法，规模改为 4.76 亿条题录、约 2,800 万份结构化全文，OmniMind 改为 SailX（评测处注明测试时的名字）；评测数按论文最新稿 R6：无检索依据引用率 19.70%→1.34%、14.40%→5.20%，案例三为 14 篇同行评议加 2 篇预印本；删去不成立的「全文读取次数减少」和 R6 不再写的 Token 降幅；论文 PDF 线上已撤，不再写「公开完整论文」。题图去掉旧标语，中英共用。
+  - 动态里不再有任何公众号链接；`mp.weixin.qq.com` 移出外链白名单，再链会构建失败。
+- 2026-12-30 动态文章改成站内网页，并更新产品名与动态（分支 `feat/native-news-articles`，PR #39 已合并；广州 K8s 已滚动，国内线路与仓库逐字节一致；网关本地热备仍因本机密钥登不上而没有同步）：
   - 新增 `/news/ecdd/` 与 `/news/ai4s-news/`，中英双语，正文、图、视频都在站内。中文正文照公众号原稿，图里的文字改成网页文字，去掉公众号的二维码与固定尾巴；英文为新译。模板 `article.html` / `article.js` / `article.css`，正文 `articles.js`，`build-32.mjs` 按篇生成页面、分享封面、结构化数据、站点地图与无脚本正文。
   - 产品改名：OmniMind → SailX（`sailx.piailab.cn`），Euler → Beember；闫明阳个人页同步。新增动态：SailX 0.5.1 发布（12-29）、OmniFigure 被 ICLR 2027 接收（12-16）；原无链接的 ECDD 一行并入新文章。
-  - 11-28《πAI Lab：Scaling Discovery》与 12-01 OmniKnowledge 发布两条仍链公众号：前者正文有已停用的「起步方向」一节，后者规模数字与产品名已过时，搬进站内要先改文，待创始人定。
   - `tools/make-cjk-subset.mjs` 改为下载 Noto Sans SC 源字体在本机裁字（需要 `uv`）：Google Fonts 的按字取字接口在字数多时会返回整套字体，不能再用。字体现为 804 字、180 KB。
   - 验证：构建自检通过；服务器 Chrome 实测中英 × 1440/390 无横向溢出、无报错，卡片同页打开、切语言换片、视频播放、返回与筛选均正常。
 - 2026-12-28 团队页姓名更正并发布（分支 `fix/team-name-tingyu-wu`，[PR #37](https://github.com/piai-lab/piai-lab.github.io/pull/37) 已合并）：「吴挺煜」改为「吴挺俣」，源文件三处（`client/src/pages/Team.tsx`、`version-32/content.js`、`discovery-data.json`），`pnpm build:site` 重新生成 `docs/`。广州 K8s 已滚动到 `v32-202612281321-c3365f1a`（3 副本分在 3 台节点），线上查到新名 1 处、旧名 0 处；这次把 12-22 以后积压的蜜蜂标志一起带上线了。部署前要指定本机的集群凭据文件（没设成默认）。**网关本地磁盘热备仍未同步**：本机密钥登不上网关主机，自 12-07 起每次发布都缺这一步，要补得由有网关权限的人跑脚本第 3 步。

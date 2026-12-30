@@ -150,19 +150,19 @@
       url: 'https://www.stdaily.com/web/gdxw/2026-12/11/content_628613.html', zhOnly: true, urlLabel: L('Conference report', '《科技日报》大会报道'),   // Science and Technology Daily, 2026-12-11
       image: 'assets/news/conf-2026-12-11.jpg', imageW: 1600, imageH: 900,   // title slide of the conference talk, speaker line removed
       imageAlt: L('Title slide of the conference talk on OmniKnowledge', '⟦OmniKnowledge⟧ 大会报告首页') },
-    { id: 'omniknowledge-release', kind: 'release', date: '2026-12-01', year: 2026, featured: true,
-      title: L('OmniKnowledge released', '《⟦OmniKnowledge⟧：\n面向科学智能时代的⟪统一知识底座》⟫'),
-      summary: L('A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text', '论文与专利的 ⟦Science-Ready⟧ ⟪统一知识底座⟫，可检索，可回到原文'),
-      url: 'https://mp.weixin.qq.com/s/ayUUU_UwY1y6bJApAmlciw', zhOnly: true, urlLabel: L('Read the announcement', '阅读发布公告'),   // WeChat article published 2026-12-01
+    { id: 'omniknowledge', kind: 'release', date: '2026-12-01', year: 2026, featured: true,
+      title: L('OmniKnowledge released: a unified Science-Ready knowledge foundation for scientific intelligence', '⟪⟦OmniKnowledge⟧：⟫⟪为科学智能而建的⟫ ⟪⟦Science-Ready⟧⟫ ⟪统一知识底座⟫'),
+      summary: L('Papers and patents, searchable and traceable to the original text', '论文与专利可检索，可回到原文'),
+      page: '/news/omniknowledge/',
       product: 'omniknowledge',
-      image: L('assets/news/omniknowledge-hero-en.jpg', 'assets/news/omniknowledge-hero-zh.jpg'), imageW: 1600, imageH: 900,
-      imageAlt: L('OmniKnowledge: a unified knowledge foundation for scientific intelligence', 'OmniKnowledge：面向科学智能时代的统一知识底座'),
+      image: 'assets/news/omniknowledge-hero.jpg', imageW: 1600, imageH: 900,
+      imageAlt: L('OmniKnowledge: a tray of documents whose highlighted passages connect to a network of knowledge', 'OmniKnowledge：一叠文献中的高亮段落与知识网络相连'),
       // the film of 2026-12-06 (conference cut), 720p; each language page plays its own version
       film: { src: L('assets/news/ok-film-en.mp4', 'assets/news/ok-film-zh.mp4'), duration: L('57 s', '57 秒'), label: L('OmniKnowledge film, 57 seconds', 'OmniKnowledge 宣传片，时长 57 秒') } },
-    { id: 'scaling-discovery-article', kind: 'article', date: '2026-11-28', year: 2026,
-      title: L('πAI Lab: Scaling Discovery', '《⟦πAI Lab⟧：⟦Scaling Discovery⟧》'),
+    { id: 'scaling-discovery', kind: 'article', date: '2026-11-28', year: 2026,
+      title: L('πAI Lab: Scaling Discovery', '⟦πAI Lab⟧：⟦Scaling Discovery⟧'),
       summary: L('The lab’s opening article', '实验室的开篇文章'),
-      url: 'https://mp.weixin.qq.com/s/tC9dXmf3Ohyjxs0H0Jd_cg', zhOnly: true, urlLabel: L('Read the article', '阅读文章'),      // WeChat article published 2026-11-28
+      page: '/news/scaling-discovery/',
       image: L('assets/news/scaling-discovery-figure.jpg', 'assets/news/scaling-discovery-figure.jpg'), imageW: 1600, imageH: 805,
       imageAlt: L('Scaling Discovery: research agents, a biomedical world model and infrastructure as three layers, with results flowing back',
                   '⟦Scaling Discovery⟧：科研智能体、生物医学世界模型与基础设施三层贯通，成果回流体系') },
