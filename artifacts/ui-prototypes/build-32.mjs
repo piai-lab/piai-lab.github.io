@@ -9,6 +9,7 @@
 //
 // SOURCE CONTRACT (what the source folder must look like; every violation is reported with file and snippet, nothing is written):
 //   * five pages <name>.html in the source root with STATIC <link>/<script> tags and relative URLs; no document.write loaders;
+//   * news articles: article.html is the one template; each record of articles.js becomes /news/<id>/ with its own title, description, cover and structured data;
 //   * page links are written index.html / work.html / news.html / blog.html / team.html (query and hash suffixes allowed);
 //   * every reference to a shipped file under assets/ or vendor/ - in HTML attributes, CSS url() and JS strings - is ONE FULL
 //     STRING LITERAL beginning with "assets/" or "vendor/" (no prefix concatenation, no bare 'home.js' style names);
@@ -48,6 +49,7 @@ const CJK_RE = /[\u2e80-\u2fdf\u3000-\u303f\u3040-\u30ff\u31c0-\u31ef\u3400-\u4d
 const ALLOWED_EXTERNAL_HOSTS = [
   'piailab.cn', '*.piailab.cn', 'github.com', 'x.com', 'mp.weixin.qq.com', 'www.xiaohongshu.com', // the lab's own sites and accounts
   'beian.miit.gov.cn', // the filing record in the footer
+  'arxiv.org', // the lab's own papers
   'www.stdaily.com', // Science and Technology Daily: the conference report linked from News
 ];
 // URLs that are identifiers, not links.
@@ -405,7 +407,13 @@ async function buildSite(srcDir) {
   async function buildPage(page) {
     const where = page.file;
     if (!srcSet.has(page.file)) { problem(where, 'entry page is missing from the source folder'); return; }
-    const srcText = readText(page.file);
+    let srcText = readText(page.file);
+    if (page.article) { // the template, filled with this article's id, title and description (English, the default language)
+      const t = escHtml(`${seoText(page.item.title)} · ${SITE_NAME}`), d = escHtml(seoText(page.article.desc));
+      srcText = srcText.replace('data-article=""', () => `data-article="${page.article.id}"`)
+        .replace(/<title>[^<]*<\/title>/, () => `<title>${t}</title>`)
+        .replace(/(<meta name="description" content=")[^"]*/, (m, a) => a + d);
+    }
     const ctx = {where, deps: []};
     const slots = [];
     // 1. cut out comments (dropped) and script/style blocks (processed separately)
@@ -480,8 +488,9 @@ async function buildSite(srcDir) {
       else if (headText.indexOf(FIRST_FRAME, at + 1) >= 0) problem(where, 'the language first-frame script appears twice in <head>');
       else if (firstSheet >= 0 && firstSheet < at) problem(where, 'the language first-frame script must come before every stylesheet in <head> (so <html lang> is right before first paint)');
     }
-    const og = await emit(OG_IMAGE_SOURCE).catch(() => null);
-    if (!srcSet.has(OG_IMAGE_SOURCE)) problem(where, `Open Graph image source ${OG_IMAGE_SOURCE} is missing`);
+    const ogSource = page.article ? page.article.cover.src : OG_IMAGE_SOURCE;
+    const og = await emit(ogSource).catch(() => null);
+    if (!srcSet.has(ogSource)) problem(where, `Open Graph image source ${ogSource} is missing`);
     const appleIcon = await emit('assets/brand/apple-touch-icon.png').catch(() => null);
     const faviconSvg = await emit('assets/brand/piai-lab-favicon.svg').catch(() => null);
     const size = og && og.bytes ? jpegSize(og.bytes) : null;
@@ -498,7 +507,7 @@ async function buildSite(srcDir) {
       `<link rel="alternate" hreflang="x-default" href="${absolute}">`,
       `<link rel="alternate" type="text/plain" title="LLMs.txt" href="${SITE_ORIGIN}/llms.txt">`,
       `<link rel="manifest" href="/manifest.webmanifest">`,
-      `<meta property="og:type" content="website">`,
+      `<meta property="og:type" content="${page.article ? 'article' : 'website'}">`,
       `<meta property="og:locale" content="en_US">`,
       `<meta property="og:locale:alternate" content="zh_CN">`,
       `<meta property="og:site_name" content="${SITE_NAME}">`,
@@ -564,7 +573,16 @@ async function buildSite(srcDir) {
   }
 
   // ---- run
-  const piai = srcSet.has('content.js') ? loadPiaiData(readText('content.js')) : null;
+  const piai = srcSet.has('content.js') ? loadPiaiData(readText('content.js'), srcSet.has('articles.js') ? readText('articles.js') : '') : null;
+  if (piai && srcSet.has('articles.js')) {
+    for (const article of piai.articles) {
+      const item = piai.news.find(n => n.id === article.id);
+      const url = `/news/${article.id}/`;
+      if (!item || item.page !== url || !item.date) { problem('articles.js', `article "${article.id}" needs a dated entry of the same id with page: '${url}' in the news list of content.js`); continue; }
+      PAGES.push({file: 'article.html', url, out: `news/${article.id}/index.html`, article, item});
+    }
+    for (const n of piai.news) if (n.page && !piai.articles.some(a => a.id === n.id)) problem('content.js', `news entry "${n.id}" has a page but no article in articles.js`);
+  }
   for (const page of PAGES) await buildPage(page);
   const notices = fs.readFileSync(path.join(dir, 'THIRD_PARTY_NOTICES.txt'));
   const noticesText = notices.toString('utf8');
@@ -620,9 +638,10 @@ async function buildSite(srcDir) {
 }
 
 // ------------------------------------------------------------------------------------------------ SEO & GEO generators
-function loadPiaiData(code) {
+function loadPiaiData(code, articles) {
   const sandbox = {window: {}};
   vm.runInNewContext(code, sandbox, {filename: 'content.js'});
+  if (articles) vm.runInNewContext(articles, sandbox, {filename: 'articles.js'});
   return sandbox.window.PIAI || null;
 }
 
@@ -641,6 +660,25 @@ function isSubsiteUrl(url) {
 
 function relAttrFor(url) {
   return isSubsiteUrl(url) ? 'noopener' : 'noopener noreferrer';
+}
+
+const newsUrl = n => (n.page ? SITE_ORIGIN + n.page : n.url);
+
+// The English text of an article as plain HTML, for readers without JavaScript and for crawlers.
+function articleHtml(article) {
+  const t = v => escHtml(seoText(v)).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return article.body.map(b => {
+    if (b.h) return `<h2>${t(b.h)}</h2>`;
+    if (b.p || b.ask || b.paper || b.credits) return `<p>${t(b.p || b.ask || b.paper || b.credits)}</p>`;
+    if (b.bars) return `<p>${t(b.title)} (${t(b.note)})</p><ul>${b.bars.flatMap(g => g.rows.map(r => `<li>${t(g.label)}, ${t(r.name)}: ${r.value.toFixed(2)}%</li>`)).join('')}</ul>`;
+    const pairs = b.terms || b.topics || b.steps;
+    if (pairs) return `<ul>${pairs.map(x => `<li><strong>${t(x.t)}</strong>: ${t(x.d)}</li>`).join('')}</ul>`;
+    if (b.stats) return `<p>${b.stats.map(s => `${s.n} ${t(s.label)}`).join(', ')} (${t(b.caption)})</p>`;
+    if (b.table) return `<ul>${b.table.map(r => `<li>${t(r[0])}: ${t(r[1])}</li>`).join('')}</ul>`;
+    if (b.people) return `<ul>${b.people.map(m => `<li>${t(m.name)}, ${t(m.role)}</li>`).join('')}</ul>`;
+    if (b.actions) return `<p>${b.actions.map(a => `<a href="${escHtml(seoText(a.url))}">${t(a.label)}</a>`).join(' ')}</p>`;
+    return b.caption ? `<p>${t(b.caption)}</p>` : '';
+  }).join('');
 }
 
 function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description}) {
@@ -698,16 +736,32 @@ function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description})
   const graph = [org, website];
   if (page.url !== '/') {
     const label = page.url.replace(/\//g, '');
-    const pageName = label.charAt(0).toUpperCase() + label.slice(1);
+    const pageName = page.article ? 'News' : label.charAt(0).toUpperCase() + label.slice(1);
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
         {'@type': 'ListItem', position: 1, name: 'πAI Lab', item: `${SITE_ORIGIN}/`},
-        {'@type': 'ListItem', position: 2, name: pageName, item: absolute},
+        {'@type': 'ListItem', position: 2, name: pageName, item: page.article ? `${SITE_ORIGIN}/news/` : absolute},
+        ...(page.article ? [{'@type': 'ListItem', position: 3, name: seoText(page.item.title), item: absolute}] : []),
       ],
     });
   }
-  if (page.url === '/') {
+  if (page.article) {
+    graph.push({
+      '@type': 'NewsArticle',
+      '@id': `${absolute}#article`,
+      url: absolute,
+      mainEntityOfPage: absolute,
+      headline: seoText(page.item.title),
+      description,
+      image: ogUrl,
+      datePublished: page.item.date,
+      inLanguage: ['en', 'zh-CN'],
+      isPartOf: {'@id': siteId},
+      author: {'@id': orgId},
+      publisher: {'@id': orgId},
+    });
+  } else if (page.url === '/') {
     graph.push({
       '@type': 'WebPage',
       '@id': `${absolute}#webpage`,
@@ -744,7 +798,7 @@ function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description})
         description: n.summary ? seoText(n.summary, 'en') : undefined,
         datePublished: n.date || `${n.year}`,
         // a conference entry links to someone else's report: the item is ours, the report is only cited
-        url: n.kind === 'event' ? absolute : n.url || absolute,
+        url: n.kind === 'event' ? absolute : newsUrl(n) || absolute,
         citation: n.kind === 'event' ? n.url : undefined,
         publisher: {'@id': orgId},
       },
@@ -812,6 +866,7 @@ function injectStaticFallback(markup, page, piai) {
       .replace(/(<section\b[^>]*\bid="layers"[^>]*>)([\s\S]*?)(<\/section>)/i, `$1${layersHtml}$3`);
   }
   let body = '';
+  if (page.article) body = `${navLinks}<article><h1>${escHtml(seoText(page.item.title))}</h1><p>${page.item.date}</p>${articleHtml(page.article)}</article>`;
   if (page.url === '/work/') {
     const all = (piai.products || []).map(p => {
       const desc = escHtml(seoText(p.line, 'en'));
@@ -824,7 +879,7 @@ function injectStaticFallback(markup, page, piai) {
       const t = escHtml(seoText(n.title, 'en'));
       const sum = n.summary ? `: ${escHtml(seoText(n.summary, 'en'))}` : '';
       const when = escHtml(n.date || n.venue || String(n.year));
-      const head = n.url ? `<a href="${escHtml(n.url)}" rel="${relAttrFor(n.url)}">${t}</a>` : t;
+      const head = n.page ? `<a href="${n.page}">${t}</a>` : n.url ? `<a href="${escHtml(n.url)}" rel="${relAttrFor(n.url)}">${t}</a>` : t;
       return `<li>${when} · ${head}${sum}</li>`;
     }).join('');
     body = `${navLinks}<ul>${items}</ul>`;
@@ -972,7 +1027,7 @@ function buildLlmsFullTxt(piai, slugs) {
     `- EN: ${seoText(p.line, 'en')}`,
     `- ZH: ${seoText(p.line, 'zh')}`,
   ].join('\n'));
-  const news = (piai?.news || []).map(n => `- [${n.date || n.venue || n.year}] **${seoText(n.title, 'en')}** (${seoText(n.title, 'zh')})${n.summary ? ` — ${seoText(n.summary, 'en')}` : ''}${n.url ? ` (${n.url})` : ''}`);
+  const news = (piai?.news || []).map(n => `- [${n.date || n.venue || n.year}] **${seoText(n.title, 'en')}** (${seoText(n.title, 'zh')})${n.summary ? ` — ${seoText(n.summary, 'en')}` : ''}${newsUrl(n) ? ` (${newsUrl(n)})` : ''}`);
   const blogs = (piai?.blog || []).map(b => [
     `### ${seoText(b.title, 'en')}`,
     `- ZH Title: ${seoText(b.title, 'zh')}`,
@@ -1210,7 +1265,7 @@ function crawlTree(root, files) {
     const file = pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
     if (!exists(file)) return report(out, from, `"${url.slice(0, 80)}" does not resolve to a file in the tree`);
     if (!pathname.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(pathname)) report(out, from, `"${url.slice(0, 80)}" is a page URL without the trailing slash`);
-    if (hash.length > 1 && file.endsWith('.html') && !file.startsWith('people/') && !['organization', 'website', 'webpage', 'blog'].includes(hash.slice(1)) && !idsOf(file).has(decodeURIComponent(hash.slice(1)))) {
+    if (hash.length > 1 && file.endsWith('.html') && !file.startsWith('people/') && !['organization', 'website', 'webpage', 'blog', 'article'].includes(hash.slice(1)) && !idsOf(file).has(decodeURIComponent(hash.slice(1)))) {
       report(warnings, from, `"${url.slice(0, 80)}": no element with id "${hash.slice(1)}" in the static HTML of ${pathname} (fine only if a script creates it)`);
     }
   }

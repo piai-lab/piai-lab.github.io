@@ -7,6 +7,7 @@
   var FILTERS = ['all', 'release', 'article', 'paper'];   // keys; the words are in the language table
   var FILTER_KEY = { all: 'news.all', release: 'news.releases', article: 'news.articles', paper: 'news.papers' };
   var HASH = { release: 'releases', article: 'articles', paper: 'papers' };   // language-neutral #fragments
+  function go(it) { return it.page ? 'href="' + it.page + '"' : it.url ? P.ext(it.url) : ''; }   // an article on this site, or a page elsewhere
   function product(it) { return it.product ? P.products.filter(function (p) { return p.id === it.product; })[0] : null; }
 
   /* newest first: dated items by date, undated ones keep their order after the dated items of the same year */
@@ -22,9 +23,9 @@
   function playInner(id) { var open = !!openFilms[id]; return '<span class="nf-ico">' + P.icon(open ? 'close' : 'play', open ? 16 : 14) + '</span><span>' + P.th(open ? 'news.filmBack' : 'news.film') + '</span>'; }
   function featureHtml(it, first, flip) {
     var p = product(it), lead = !!it.featured, film = it.film, fid = 'film-' + it.id, actions = '', alt = P.txt(it.imageAlt), src = P.tr(it.image);
-    if (it.url) actions += '<a class="btn btn--sm" ' + P.ext(it.url) + '>' + P.html(it.urlLabel || P.ui['news.more']) + P.icon('arrow-up-right', 16) + P.newTab(it.zhOnly) + '</a>';
+    if (go(it)) actions += '<a class="btn btn--sm" ' + go(it) + '>' + P.html(it.urlLabel || P.ui[it.page ? 'news.read' : 'news.more']) + (it.page ? P.icon('arrow-right', 16) : P.icon('arrow-up-right', 16) + P.newTab(it.zhOnly)) + '</a>';
     if (film) actions += '<button type="button" class="btn btn--sm btn--ceramic nf-play" aria-expanded="' + !!openFilms[fid] + '" aria-controls="' + fid + '">' + playInner(fid) + '<i class="nf-dur">' + P.html(film.duration) + '</i></button>';
-    return '<article class="card card--feature nf' + (lead ? ' nf--bleed' : ' nf--figure') + (flip ? ' nf--flip' : '') + '" data-kind="' + it.kind + '" data-item' + (first ? ' data-anchor="card"' : '') + '>' +
+    return '<article class="card card--feature nf' + (it.photo ? ' nf--photo' : lead ? ' nf--bleed' : ' nf--figure') + (flip ? ' nf--flip' : '') + '" data-kind="' + it.kind + '" data-item' + (first ? ' data-anchor="card"' : '') + '>' +
       '<div class="nf-copy">' +
         (p ? '<span class="nf-icon">' + P.productIcon(p, 44) + '</span>' : '') +
         '<p class="nf-meta"><span>' + P.th('kind.' + it.kind) + '</span><time' + (it.date ? ' datetime="' + it.date + '"' : '') + '>' + esc(P.fmtDate(it.date)) + '</time></p>' +
@@ -32,7 +33,7 @@
         (it.summary ? '<p class="nf-sum">' + P.html(it.summary) + '</p>' : '') +
         (actions ? '<div class="nf-actions' + (film ? ' nf-actions--stack' : '') + '">' + actions + '</div>' : '') +
       '</div>' +
-      '<div class="nf-art"><div class="nf-fig">' + (it.url ? '<a ' + P.ext(it.url) + ' tabindex="-1" aria-hidden="true">' : '<span>') + '<img src="' + src + '" width="' + it.imageW + '" height="' + it.imageH + '"' + (first ? '' : ' loading="lazy"') + ' decoding="async" alt="' + esc(alt) + '">' + (it.url ? '</a>' : '</span>') + '</div>' +
+      '<div class="nf-art"><div class="nf-fig">' + (go(it) ? '<a ' + go(it) + ' tabindex="-1" aria-hidden="true">' : '<span>') + '<img src="' + src + '" width="' + it.imageW + '" height="' + it.imageH + '"' + (first ? '' : ' loading="lazy"') + ' decoding="async" alt="' + esc(alt) + '">' + (go(it) ? '</a>' : '</span>') + '</div>' +
         (film ? '<video class="nf-video" data-keep id="' + fid + '" src="' + P.tr(film.src) + '" controls preload="none" playsinline poster="' + src + '" aria-label="' + esc(P.txt(film.label)) + '"></video>' : '') +
       '</div>' +
     '</article>';

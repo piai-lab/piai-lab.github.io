@@ -6,6 +6,12 @@
 
 ## 当前事实
 
+- 2026-12-30 动态文章改成站内网页，并更新产品名与动态（分支 `feat/native-news-articles`；合并即对外发布，须创始人确认）：
+  - 新增 `/news/ecdd/` 与 `/news/ai4s-news/`，中英双语，正文、图、视频都在站内。中文正文照公众号原稿，图里的文字改成网页文字，去掉公众号的二维码与固定尾巴；英文为新译。模板 `article.html` / `article.js` / `article.css`，正文 `articles.js`，`build-32.mjs` 按篇生成页面、分享封面、结构化数据、站点地图与无脚本正文。
+  - 产品改名：OmniMind → SailX（`sailx.piailab.cn`），Euler → Beember；闫明阳个人页同步。新增动态：SailX 0.5.1 发布（12-29）、OmniFigure 被 ICLR 2027 接收（12-16）；原无链接的 ECDD 一行并入新文章。
+  - 11-28《πAI Lab：Scaling Discovery》与 12-01 OmniKnowledge 发布两条仍链公众号：前者正文有已停用的「起步方向」一节，后者规模数字与产品名已过时，搬进站内要先改文，待创始人定。
+  - `tools/make-cjk-subset.mjs` 改为下载 Noto Sans SC 源字体在本机裁字（需要 `uv`）：Google Fonts 的按字取字接口在字数多时会返回整套字体，不能再用。字体现为 804 字、180 KB。
+  - 验证：构建自检通过；服务器 Chrome 实测中英 × 1440/390 无横向溢出、无报错，卡片同页打开、切语言换片、视频播放、返回与筛选均正常。
 - 2026-12-28 团队页姓名更正并发布（分支 `fix/team-name-tingyu-wu`，[PR #37](https://github.com/piai-lab/piai-lab.github.io/pull/37) 已合并）：「吴挺煜」改为「吴挺俣」，源文件三处（`client/src/pages/Team.tsx`、`version-32/content.js`、`discovery-data.json`），`pnpm build:site` 重新生成 `docs/`。广州 K8s 已滚动到 `v32-202612281321-c3365f1a`（3 副本分在 3 台节点），线上查到新名 1 处、旧名 0 处；这次把 12-22 以后积压的蜜蜂标志一起带上线了。部署前要指定本机的集群凭据文件（没设成默认）。**网关本地磁盘热备仍未同步**：本机密钥登不上网关主机，自 12-07 起每次发布都缺这一步，要补得由有网关权限的人跑脚本第 3 步。
 - 2026-12-28 修掉部署脚本里过时的构建机别名（分支 `fix/deploy-build-host-default`）：`PIAILAB_BUILD_HOST` 默认值改成本机 SSH 配置里实际存在的那个别名，不必每次手设环境变量；`build-32.mjs` 的内部名泄漏检查同步覆盖新别名。`pnpm build:site` 自检通过，`docs/` 产物未变。
 - 2026-12-28 Euler 标志换成飞着的蜜蜂（分支 `feat/beember-bee-logo`；合并即对外发布）：`version-32/assets/products/euler.svg` 换图，取自 Euler 仓库 `branding/euler-logo.svg`，去掉白底圆角板，viewBox 四边各收 26 单位，格子、尺寸和名字都不变。`pnpm build:site` 重新生成 `docs/`，除标志与 `content` 两个文件换名、五个页面换引用外没有别的变化；`sitemap.xml` 只有日期变化，已还原。广州 K8s 仍需手动 `pnpm deploy:k8s`。

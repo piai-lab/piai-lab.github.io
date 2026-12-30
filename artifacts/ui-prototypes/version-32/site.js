@@ -394,7 +394,7 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
     var h = a.getAttribute('href');
-    if (!/^(\.\/|\/)?[\w-]*(\.html|\/)?(\?[^#]*)?(#.*)?$/.test(h) || !h.split(/[?#]/)[0] || /^#/.test(h) || P.reducedMotion) return;
+    if (!/^(\.\/|\/)?(news\/)?[\w-]*(\.html|\/)?(\?[^#]*)?(#.*)?$/.test(h) || !h.split(/[?#]/)[0] || /^#/.test(h) || P.reducedMotion) return;
     var to = new URL(a.href, location.href), cur = location.pathname;
     if (to.origin !== location.origin || to.pathname === cur || to.pathname.indexOf('/people/') === 0) return;
     e.preventDefault(); doc.body.classList.add('is-leaving');

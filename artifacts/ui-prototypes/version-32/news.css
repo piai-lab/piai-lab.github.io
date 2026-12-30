@@ -43,6 +43,9 @@ html[lang="zh-CN"] .nf-title{font-size:clamp(22px,2vw,28px);line-height:1.32}
 .nf--bleed:hover .nf-fig img{transform:scale(1.025)}
 .nf--figure .nf-fig img{padding:clamp(8px,1.4vw,20px)}
 .nf--figure:hover .nf-fig img{transform:scale(1.015)}
+.nf--photo .nf-fig,.nf--photo .nf-fig a{height:100%}
+.nf--photo .nf-fig img{height:100%;object-fit:cover;mix-blend-mode:normal;filter:none}
+.nf--photo:hover .nf-fig img{transform:scale(1.025)}
 .nf-fig{transition:opacity .6s var(--ease-soft),visibility 0s}
 /* the launch film takes the figure's place: same 16:9 footprint, a light sheet showing the English figure until it plays */
 .nf-video{align-self:center;justify-self:center;width:calc(100% - 2 * clamp(14px,2vw,28px));margin:0 auto;aspect-ratio:16/9;border-radius:var(--r-m);background:#fff;box-shadow:0 0 0 1px rgba(var(--shadow-rgb),.07),0 24px 40px -28px rgba(10,50,140,.38);opacity:0;visibility:hidden;transition:opacity .6s var(--ease-soft),visibility 0s .6s}

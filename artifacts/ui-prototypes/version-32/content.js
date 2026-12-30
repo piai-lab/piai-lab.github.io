@@ -27,8 +27,8 @@
     'meta.home.desc': L('πAI Lab’s mission is Scaling Discovery: to build a system in which scientific discovery iterates autonomously and advances by leaps, and to make major original discoveries at the frontier of science, especially in biomedicine',
                         'πAI Lab 以 Scaling Discovery 为使命，致力构筑科学发现自主迭代的跃迁体系，在科学前沿，尤其是生物医学领域，做出重大原创发现'),
     'meta.work.title': L('Work · πAI Lab', '作品 · πAI Lab'),
-    'meta.work.desc': L('The products πAI Lab has built and put to use: OmniMind, OmniKnowledge, OmniScholar, AI4S News and Euler.',
-                        'πAI Lab 已建成并投入使用的产品：OmniMind、OmniKnowledge、OmniScholar、AI4S News 与 Euler'),
+    'meta.work.desc': L('The products πAI Lab has built and put to use: SailX, OmniKnowledge, OmniScholar, AI4S News and Beember.',
+                        'πAI Lab 已建成并投入使用的产品：SailX、OmniKnowledge、OmniScholar、AI4S News 与 Beember'),
     'meta.news.title': L('News · πAI Lab', '动态 · πAI Lab'),
     'meta.news.desc': L('Releases, articles and papers from πAI Lab.', 'πAI Lab 的发布、文章与论文'),
     'meta.blog.title': L('Blog · πAI Lab', '博客 · πAI Lab'),
@@ -83,6 +83,8 @@
     'news.items': L('{n} items', '{n} 项'),
     'news.item': L('{n} item', '{n} 项'),
     'news.empty': L('Nothing here yet', '暂无内容'),
+    'news.back': L('All news', '全部动态'),
+    'news.read': L('Read the article', '阅读全文'),
     'news.more': L('Read more', '了解更多'),
     'news.film': L('Watch the film', '观看宣传片'),
     'news.filmBack': L('Back to the figure', '返回配图'),
@@ -101,11 +103,11 @@
     'blog.tags': L('Topics', '话题')
   };
 
-  /* ---- Work: five products. Order: OmniMind first. Do not imply a product belongs to one of the three layers. Product names stay English. ---- */
+  /* ---- Work: five products. Order: SailX first. Do not imply a product belongs to one of the three layers. Product names stay English. ---- */
   var products = [
-    { id: 'omnimind', name: 'OmniMind', host: 'omnimind.piailab.cn', url: 'https://omnimind.piailab.cn',
+    { id: 'sailx', name: 'SailX', host: 'sailx.piailab.cn', url: 'https://sailx.piailab.cn',
       line: L('A research workbench where an AI agent reads, analyses and searches the literature with you', '装在电脑上的 AI 智能体科研工作台'),
-      icon: 'assets/products/omnimind.svg', iconKind: 'glyph', iconFlat: 'assets/products/omnimind-logo-flat.svg' },
+      icon: 'assets/products/sailx.svg', iconKind: 'glyph', iconFlat: 'assets/products/sailx-logo-flat.svg' },
     { id: 'omniknowledge', name: 'OmniKnowledge', host: 'omniknowledge.piailab.cn', url: 'https://omniknowledge.piailab.cn',
       line: L('A unified Science-Ready knowledge foundation for papers and patents, searchable and traceable to the original text', '论文与专利的 ⟦Science-Ready⟧ ⟪统一知识底座⟫，可检索，可回到原文'),
       icon: 'assets/products/omniknowledge.svg', iconKind: 'glyph' },
@@ -115,15 +117,33 @@
     { id: 'ai4snews', name: 'AI4S News', host: 'ai4snews.piailab.cn', url: 'https://ai4snews.piailab.cn',
       line: L('Source-traceable bilingual news on AI and AI for Science', 'AI 与科学智能前沿的可溯源双语资讯'),
       icon: 'assets/products/ai4snews.svg', iconKind: 'glyph' },
-    { id: 'euler', name: 'Euler', host: null, url: null,           // no public page: show name and line, no outbound link
+    { id: 'beember', name: 'Beember', host: null, url: null,           // no public page: show name and line, no outbound link
       line: L('Collaboration for research teams', '科研团队的协作空间'),
-      icon: 'assets/products/euler.svg', iconKind: 'glyph' }
+      icon: 'assets/products/beember.svg', iconKind: 'glyph' }
   ];
 
   /* ---- News: one list, newest first. kind: release | article | paper | event | founding. Filters: release, article, paper only; a founding entry carries no label.
      Titles and summaries name no individual (founder, 2026-12-14).
-     Papers carry no exact date (date null, year 2026); they follow the dated items of their year. zhOnly: the link leads to a Chinese-only page. ---- */
+     Papers carry no exact date (date null, year 2026); they follow the dated items of their year. zhOnly: the link leads to a Chinese-only page.
+     photo: the image is a full picture and fills its half of the card (otherwise white paper that melts into the card).
+     page: the article is on this site (/news/<id>/, its text in articles.js) and the entry opens it; url: the entry leads elsewhere. ---- */
   var news = [
+    { id: 'ecdd', kind: 'paper', date: '2026-12-30', year: 2026, page: '/news/ecdd/',
+      title: L('πAI Lab, Yale, ETH Zurich and others introduce ECDD, training medical AI to judge by the image evidence', '⟦πAI Lab⟧ 与耶鲁、⟪苏黎世联邦理工⟫⟪等提出 ⟦ECDD⟧，⟫⟪让医学 ⟦AI⟧⟫ ⟪根据影像证据⟫⟪调整判断⟫'),
+      summary: L('A small model trained with ECDD keeps its accuracy on retinal photographs and depends far more on the region that contains the lesion', '在眼底照片问答中，小模型的准确率⟪几乎不变⟫，作答时更依赖病灶所在区域的图像信息'),
+      image: 'assets/news/ecdd-cover.jpg', imageW: 1600, imageH: 900,
+      imageAlt: L('The same retinal photograph before and after the circled region is covered', '同一张眼底照片，圈内区域遮挡前后的对照') },
+    { id: 'sailx-release', kind: 'release', date: '2026-12-29', year: 2026, product: 'sailx',
+      title: L('SailX 0.5.1 released', '⟦SailX 0.5.1⟧ 发布'),
+      summary: L('The desktop AI agent for scientific research, now available to download', '装在电脑上的 AI 智能体科研工作台，现可下载'),
+      url: 'https://sailx.piailab.cn' },
+    { id: 'ai4s-news', kind: 'article', date: '2026-12-23', year: 2026, page: '/news/ai4s-news/', product: 'ai4snews', photo: true,
+      title: L('AI4S News: following new work in AI and scientific research', '⟪⟦AI4S News⟧：⟫⟪追踪 ⟦AI⟧⟫ ⟪与科学研究的⟫⟪新进展⟫'),
+      summary: L('What the site follows each day, how a report is written and how to track a field', '每天追踪哪些消息，一篇报道⟪怎样写成⟫，如何跟踪自己关心的方向'),
+      image: 'assets/news/ai4snews-cover.jpg', imageW: 1600, imageH: 900,
+      imageAlt: L('The blue bird of AI4S News above a dome, surrounded by objects that stand for the fields of science', '⟦AI4S News⟧ 的蓝色小鸟立于穹顶之上，四周是代表各科学领域的物件') },
+    { id: 'omnifigure', kind: 'paper', date: '2026-12-16', year: 2026, title: L('OmniFigure accepted to ICLR 2027', '⟦OmniFigure⟧ 被 ⟦ICLR 2027⟧ 接收'),
+      summary: L('A unified representation for data visualization', '数据可视化的统一表征'), url: null },
     { id: 'omniknowledge-conference', kind: 'event', date: '2026-12-11', year: 2026, product: 'omniknowledge',
       title: L('OmniKnowledge presented at the 7th Biomanufacturing Industry Conference', '⟦OmniKnowledge⟧ 亮相\n⟪第七届⟫⟪生物制造产业大会⟫'),
       summary: L('Presented by the lab at the conference in Shenzhen', '实验室在深圳大会上作⟪专题介绍⟫'),
@@ -155,10 +175,7 @@
     { id: 'livecannbench', kind: 'paper', date: null, year: 2026, venue: 'Findings of ACL 2026', title: L('LiveCANNBench', '⟦LiveCANNBench⟧'),
       summary: L('A benchmark of real engineering tasks that tests AI coding agents on the Huawei Ascend CANN software stack',
                  '以真实工程任务，检验 AI 编程⟪智能体⟫在华为昇腾 ⟦CANN⟧ 软件栈上的表现'),
-      url: 'https://github.com/sijieaaa/LiveCANNBench', urlLabel: L('GitHub', 'GitHub') },
-    { id: 'ecdd', kind: 'paper', date: null, year: 2026, venue: null, title: L('ECDD', '证据条件依赖蒸馏 ⟦ECDD⟧'),
-      summary: L('A distillation method that makes a small medical vision-language model rely on image evidence the way its teacher does, instead of answering without looking',
-                 '一种蒸馏方法：使小型医学视觉语言模型像⟪教师模型⟫一样依赖图像证据，而不是不看图作答'), url: null }
+      url: 'https://github.com/sijieaaa/LiveCANNBench', urlLabel: L('GitHub', 'GitHub') }
   ];
 
   /* ---- Team. The English name is always kept: Chinese pages show the Chinese name with the English one as a small alias. ---- */
