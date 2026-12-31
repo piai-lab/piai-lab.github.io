@@ -3,7 +3,7 @@
 Canonical URL: https://piailab.cn/
 Chinese URL: https://piailab.cn/?lang=zh
 Contact: liuzaoqu@163.com
-Institute: Founded in September 2026 · Part of the International Academy of Phronesis Medicine (Guangdong) | 成立于 2026 年 9 月 · 隶属广东智慧医学国际研究院
+Institute:  | 
 
 ## Mission (Scaling Discovery)
 - EN: πAI Lab builds upon the π-HuB (The Proteomic Navigator of the Human Body) international big science programme. With the mission of Scaling Discovery, it constructs a coherent three-layer scientific intelligence system of infrastructure, world models and research agents, fostering an autonomously accumulating discovery loop to explore the paradigm for scaling scientific discovery.

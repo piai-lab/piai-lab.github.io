@@ -218,7 +218,6 @@
 
   var institute = {
     name: 'πAI Lab',
-    line: L('Founded in September 2026 · Part of the International Academy of Phronesis Medicine (Guangdong)', '成立于 2026 年 9 月 · 隶属广东智慧医学国际研究院'),
     email: 'liuzaoqu@163.com',
     icp: { number: '粤ICP备2026125776号-2', url: 'https://beian.miit.gov.cn/' }
   };
