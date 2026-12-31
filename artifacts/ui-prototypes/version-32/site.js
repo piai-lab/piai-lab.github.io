@@ -303,9 +303,8 @@
     return open + '<path fill="' + b.c + '" d="' + b.d + '"/></svg>';
   }
   var S = P.social, I = P.institute;
-  function footMarkup() {
-    return '<footer class="site-footer" id="contact"><div class="wrap">' +
-      '<ul class="social-bar" aria-label="' + P.esc(P.t('foot.social')) + '">' + S.map(function (s) {
+  function socialBar() {
+    return '<ul class="social-bar" aria-label="' + P.esc(P.t('foot.social')) + '">' + S.map(function (s) {
         var label = P.txt(s.label);
         var text = brandMark(s.id) + '<span class="social-text"><b>' + P.esc(label) + '</b><span class="h">' + P.esc(s.handle) + '</span></span>';
         if (!s.qr) {
@@ -316,8 +315,12 @@
           ? '<a class="social-cell" ' + P.ext(s.url) + ' aria-describedby="pop-' + s.id + '">' + text + P.icon('qr', 18) + P.newTab() + '</a>'
           : '<button type="button" class="social-cell" aria-expanded="false" aria-controls="pop-' + s.id + '" aria-label="' + P.esc(P.t('foot.qr', { name: label, handle: s.handle })) + '">' + text + P.icon('qr', 18) + '</button>';
         return '<li class="has-qr">' + cell + pop + '</li>';
-      }).join('') + '</ul>' +
-      '<p class="foot-line">' + P.html(I.line) + '</p>' +
+      }).join('') + '</ul>';
+  }
+  /* The social accounts are on the home page only */
+  function footMarkup() {
+    return '<footer class="site-footer" id="contact"><div class="wrap">' +
+      (doc.body.getAttribute('data-page') === 'home' ? socialBar() : '') +
       '<div class="foot-meta">' +
         '<div class="foot-brand">' + P.lockup() + '<span>© 2026 ' + P.esc(I.name) + '</span></div>' +
         '<a class="foot-icp" ' + P.ext(I.icp.url) + ' lang="zh-CN">' + I.icp.number + P.newTab() + '</a>' +
