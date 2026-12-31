@@ -10,9 +10,9 @@
    - 静态产物直接打入不可变镜像 `10.16.4.31:30010/piailab/piailab-site`，不依赖外部存储卷。
 
 2. **第二层：雷池 WAF 前置 + 公网网关五节点轮询 + 本地磁盘静态热备（集群级兜底）**
-   - 公网入口：`183.6.47.156` → 雷池 SafeLine WAF（管理台 `https://10.16.4.173`，转发源 `10.16.0.88`，终止外层 HTTP/2 TLS）→ `10.31.0.1`（容器 `nginx-proxy`）。
+   - 公网入口：`183.6.47.156` → 雷池 SafeLine WAF（管理台 `https://10.16.4.173`，转发源 `10.16.0.88`，终止外层 HTTP/2 TLS）→ `10.31.0.1`（容器 `piailab-nginx`，配置在 `/opt/piailab-nginx/conf.d/`）。
    - 正常流量通过 `upstream k8s_piailab_site` 轮询 5 台 K8s 节点（`10.16.0.31..35:30805`），单节点异常秒级自动摘除。
-   - 同时在 `10.31.0.1:/opt/nginx/webroot/html/_piailab_fallback` 同步一份完整静态副本；配置 `proxy_intercept_errors on` + `@piailab_local_fallback`，即便整个 K8s 集群停机维护，网关仍直接从本地磁盘零中断响应全站。
+   - 同时在 `10.31.0.1:/opt/piailab-nginx/html/_piailab_fallback` 同步一份完整静态副本；配置 `proxy_intercept_errors on` + `@piailab_local_fallback`，即便整个 K8s 集群停机维护，网关仍直接从本地磁盘零中断响应全站。
 
 3. **第三层：跨机房异构热备（机房/光纤级兜底）**
    - `main` 分支自动同步 GitHub Pages（`piai-lab.github.io`）与 Vercel（`216.198.79.1`）。
@@ -29,7 +29,7 @@
    ```sh
    pnpm deploy:k8s
    ```
-   `deploy-site.mjs` 会自动从集群 `hy/regcred` 读取镜像仓库凭据，通过内网构建节点推送镜像、触发 K8s 3 副本零停机滚动更新，并原子替换 `10.31.0.1:/opt/nginx/webroot/html/_piailab_fallback` 磁盘热备目录。
+   `deploy-site.mjs` 会自动从集群 `hy/regcred` 读取镜像仓库凭据，通过内网构建节点推送镜像、触发 K8s 3 副本零停机滚动更新，并原子替换 `10.31.0.1:/opt/piailab-nginx/html/_piailab_fallback` 磁盘热备目录。
    镜像里的 `nginx.conf` 约定：`/assets/` 一律 `immutable`（文件名带内容哈希）；HTML 页面 `no-cache`，每次访问都向服务器确认（页面引用的哈希文件会随每次发布整体替换）；目录页不带斜杠时返回相对地址的 301（`absolute_redirect off`），否则 nginx 会按自己的 8080 端口拼出 `http://piailab.cn:8080/...`。
 3. **同步 Vercel 与 GitHub Pages**：
    将更新后的源码与 `docs/` 提交至特性分支，创建 PR 并 squash 合并入 `main`，GitHub Actions 与 Vercel 即自动完成同步发布。

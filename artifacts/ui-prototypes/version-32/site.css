@@ -199,6 +199,7 @@ html[lang="zh-CN"] :is(.nf-sum,.nr-sum,.wf-line,.wp-line,.tm-feature-bio,.bl-sum
 .is-menu-open .site-menu nav a:nth-child(4){transition-delay:.27s,.27s,0s}
 .is-menu-open .site-menu nav a:nth-child(5){transition-delay:.32s,.32s,0s}
 .is-menu-open .site-menu nav a:nth-child(6){transition-delay:.37s,.37s,0s}
+.is-menu-open .site-menu nav a:nth-child(7){transition-delay:.42s,.42s,0s}
 @media (max-width:900px){
   .nav-links,.nav-contact{display:none}
   .nav-actions .lang-switch{height:40px;min-width:44px;margin-right:0}
