@@ -62,10 +62,10 @@ const PAGES = [
   {file: 'news.html', url: '/news/', out: 'news/index.html'},
   {file: 'blog.html', url: '/blog/', out: 'blog/index.html'},
   {file: 'team.html', url: '/team/', out: 'team/index.html'},
+  {file: 'view.html', url: '/view/', out: 'view/index.html'},
 ];
-// Pages of piailab.cn that another service answers (the gateway and vercel.json route them): linked and listed, never built here.
-// docs/ must not hold a file at these paths, or Vercel would serve it instead.
-const ROUTED_PAGES = ['/view/'];
+// Files another service answers (SolvingLab/GlobalViewAll; the gateway and vercel.json route everything under /view/ except the page itself).
+const ROUTED_FILES = ['/view/app.js'];
 const PAGE_URL = Object.fromEntries(PAGES.map(p => [p.file.replace(/\.html$/, ''), p.url]));
 const SHIPPED_EXT = new Set(['.css', '.js', '.woff2', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.mp4', '.gif', '.avif']);
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.svg', '.txt']);
@@ -948,7 +948,7 @@ function buildRobotsTxt() {
 function buildSitemapXml(slugs) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [];
-  for (const page of [...PAGES, ...ROUTED_PAGES.map(url => ({url}))]) {
+  for (const page of PAGES) {
     const loc = `${SITE_ORIGIN}${page.url}`;
     const priority = page.url === '/' ? '1.0' : '0.8';
     urls.push([
@@ -1137,7 +1137,7 @@ function verifyTree(root, owned, expectedAssets, label) {
     let local = clean;
     if (clean.startsWith(SITE_ORIGIN)) local = clean.slice(SITE_ORIGIN.length) || '/';
     else if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(clean)) return; // external
-    if (ROUTED_PAGES.includes(local)) return;
+    if (ROUTED_FILES.includes(local)) return;
     if (!local.startsWith('/')) return bad(from, `relative URL "${url}" left in the output`);
     const file = local.endsWith('/') ? `${local.slice(1)}index.html` : local.slice(1);
     if (!exists(file)) bad(from, `"${url}" does not resolve to a file in the output`);
@@ -1270,7 +1270,7 @@ function crawlTree(root, files) {
       local = '/' + posix(path.normalize(path.join(path.dirname(from), url.split(/[?#]/)[0]))) + (url.match(/[?#].*$/) || [''])[0];
     } else return report(out, from, `relative URL "${url.slice(0, 60)}" left in the output`);
     const [, pathname, query = '', hash = ''] = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(local);
-    if (ROUTED_PAGES.includes(pathname)) return;
+    if (ROUTED_FILES.includes(pathname)) return;
     const file = pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
     if (!exists(file)) return report(out, from, `"${url.slice(0, 80)}" does not resolve to a file in the tree`);
     if (!pathname.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(pathname)) report(out, from, `"${url.slice(0, 80)}" is a page URL without the trailing slash`);

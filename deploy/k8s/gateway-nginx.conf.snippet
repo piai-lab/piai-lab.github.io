@@ -41,7 +41,7 @@ server {
         return 200 "ok\n";
     }
 
-    # /view/ (一览) is another service: see deploy/nginx/view.conf in SolvingLab/GlobalViewAll
+    # What the View page loads (/view/app.js, maps, data) is another service: see deploy/nginx/view.conf in SolvingLab/GlobalViewAll
 
     location / {
         proxy_pass http://k8s_piailab_site;

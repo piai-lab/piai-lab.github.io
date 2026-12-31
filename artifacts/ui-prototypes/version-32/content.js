@@ -37,6 +37,8 @@
     'meta.team.desc': L('The people behind πAI Lab: the founder, team members and collaborators.', 'πAI Lab 的创始人、团队成员与合作者'),
 
     /* ---- navigation and chrome ---- */
+    'meta.view.title': L('View · πAI Lab', '一览 · πAI Lab'),
+    'meta.view.desc': L('Where in the world people are using πAI Lab', '世界各地谁在使用 πAI Lab'),
     'nav.home': L('Home', '首页'), 'nav.work': L('Work', '作品'), 'nav.news': L('News', '动态'), 'nav.blog': L('Blog', '博客'), 'nav.team': L('Team', '团队'), 'nav.view': L('View', '一览'),
     'nav.contact': L('Contact', '联系'),
     'nav.skip': L('Skip to content', '跳至正文'),
@@ -240,7 +242,7 @@
     { id: 'news', key: 'nav.news', href: 'news.html' },
     { id: 'blog', key: 'nav.blog', href: 'blog.html' },
     { id: 'team', key: 'nav.team', href: 'team.html' },
-    { id: 'view', key: 'nav.view', href: '/view/' }   // served by the GlobalViewAll service, not built here
+    { id: 'view', key: 'nav.view', href: '/view/' }
   ];
 
   window.PIAI = {
