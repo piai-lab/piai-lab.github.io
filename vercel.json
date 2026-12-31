@@ -5,5 +5,11 @@
   "buildCommand": "echo 'docs/ is prebuilt by pnpm build:site (v32)'",
   "outputDirectory": "docs",
   "redirects": [{ "source": "/view", "destination": "/view/", "permanent": true }],
-  "rewrites": [{ "source": "/view/(.*)", "destination": "https://globalview.piailab.cn/view/$1" }]
+  "headers": [
+    {
+      "source": "/view/:path((?!api/).+)",
+      "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }]
+    }
+  ],
+  "rewrites": [{ "source": "/view/(.+)", "destination": "https://globalview.piailab.cn/view/$1" }]
 }

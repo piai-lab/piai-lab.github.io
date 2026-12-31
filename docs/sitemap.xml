@@ -46,6 +46,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/team/"/>
   </url>
   <url>
+    <loc>https://piailab.cn/view/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/view/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/view/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/view/"/>
+  </url>
+  <url>
     <loc>https://piailab.cn/news/ecdd/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -80,15 +89,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/scaling-discovery/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/news/scaling-discovery/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/news/scaling-discovery/"/>
-  </url>
-  <url>
-    <loc>https://piailab.cn/view/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/view/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/view/?lang=zh"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/view/"/>
   </url>
   <url>
     <loc>https://piailab.cn/people/mingyang-yan/</loc>

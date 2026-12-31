@@ -32,7 +32,8 @@ function shipped(dir, top) {
 }
 
 const files = shipped(root, true);
-const text = files.map(f => fs.readFileSync(f, 'utf8')).join('\n');
+// The View page is filled by another repository (SolvingLab/GlobalViewAll); the characters it draws, country names included, are listed by hand.
+const text = [...files, path.join(root, 'tools/view-chars.txt')].map(f => fs.readFileSync(f, 'utf8')).join('\n');
 const chars = [...new Set([...text].filter(c => CJK.test(c)))].sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
 console.log(`${files.length} files scanned, ${chars.length} distinct CJK characters`);
 if (process.argv.includes('--dry')) process.exit(0);
