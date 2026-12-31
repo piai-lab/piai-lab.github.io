@@ -73,8 +73,8 @@ try {
   execFileSync('kubectl', ['-n', 'hy', 'set', 'image', 'deployment/ymy-piailab-site', `web=${imageTagged}`], {stdio: 'inherit'});
   execFileSync('kubectl', ['-n', 'hy', 'rollout', 'status', 'deployment/ymy-piailab-site', '--timeout=120s'], {stdio: 'inherit'});
 
-  console.log(`[3/4] Syncing static hot-standby fallback to ${gatewayHost}:/opt/nginx/webroot/html/_piailab_fallback...`);
-  const remoteStage = `/opt/nginx/webroot/html/_piailab_fallback_next_${stamp}`;
+  console.log(`[3/4] Syncing static hot-standby fallback to ${gatewayHost}:/opt/piailab-nginx/html/_piailab_fallback...`);
+  const remoteStage = `/opt/piailab-nginx/html/_piailab_fallback_next_${stamp}`;
   execFileSync('ssh', ['-o', 'BatchMode=yes', gatewayHost, `mkdir -p ${remoteStage}`], {stdio: 'inherit'});
   execFileSync('scp', ['-q', relTar, `${gatewayHost}:${remoteStage}/ctx.tar.gz`], {cwd: root, stdio: 'inherit'});
   execFileSync('ssh', ['-o', 'BatchMode=yes', gatewayHost, [
@@ -82,10 +82,10 @@ try {
     `tar --warning=no-timestamp -xzf ${remoteStage}/ctx.tar.gz -C ${remoteStage} --strip-components=1 docs`,
     `rm -f ${remoteStage}/ctx.tar.gz`,
     'chmod -R a+rX ' + remoteStage,
-    `rm -rf /opt/nginx/webroot/html/_piailab_fallback_prev`,
-    `if [ -d /opt/nginx/webroot/html/_piailab_fallback ]; then mv /opt/nginx/webroot/html/_piailab_fallback /opt/nginx/webroot/html/_piailab_fallback_prev; fi`,
-    `mv ${remoteStage} /opt/nginx/webroot/html/_piailab_fallback`,
-    `rm -rf /opt/nginx/webroot/html/_piailab_fallback_prev`,
+    `rm -rf /opt/piailab-nginx/html/_piailab_fallback_prev`,
+    `if [ -d /opt/piailab-nginx/html/_piailab_fallback ]; then mv /opt/piailab-nginx/html/_piailab_fallback /opt/piailab-nginx/html/_piailab_fallback_prev; fi`,
+    `mv ${remoteStage} /opt/piailab-nginx/html/_piailab_fallback`,
+    `rm -rf /opt/piailab-nginx/html/_piailab_fallback_prev`,
   ].join(' && ')], {stdio: 'inherit'});
 
   console.log(`[4/4] Verifying K8s pods across nodes...`);

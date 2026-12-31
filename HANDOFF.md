@@ -6,6 +6,10 @@
 
 ## 当前事实
 
+- 2026-12-31 导航加「一览 / View」，指向 `/view/`（分支 `feat/view-page`；创始人要求访问大屏不再单独做网站，放进主站）：
+  - 页面不在本仓库，由 `SolvingLab/GlobalViewAll` 的服务提供。国内由网关把 `/view/` 转过去，境外与 `www` 由 `vercel.json` 转到 `globalview.piailab.cn/view/`。`docs/` 里不能放 `view/`，否则 Vercel 会优先用静态文件。
+  - `build-32.mjs` 用 `ROUTED_PAGES` 登记这类页面：自检放行，并写进站点地图和 `llms.txt`。改导航栏目时，大屏顶部的同一份导航在 GlobalViewAll 的 `src/site.ts`，要一起改。
+  - GitHub Pages 备用站不能转发，点「一览」会回到首页。
 - 2026-12-30 站内文章页重做排版（同一分支，PR #40）。创始人否了照公众号样子搬的版式（「不是说排版一定要和微信一样，你要用顶级的审美去重新排版 HTML」），三版里选 A「滚动讲述」，小样在 `artifacts/ui-prototypes/news-article-redesign/`：
   - 宽屏上图停在左边，右边文字读到哪一步，图和数字就换到哪一步；窄屏每一步自带图。写法是 `articles.js` 的 `story` 段，文件头有说明；没有过程可讲的段落用居中正文加宽图。四篇中英文都已改，正文没有删段。
   - 验证：四篇 × 中英 × 1440×900、1280×680、1024×768、390×844 用服务器 Chrome 走查，步骤对应、无溢出、无报错；切换按钮和切语言正常。

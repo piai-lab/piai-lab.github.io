@@ -63,6 +63,9 @@ const PAGES = [
   {file: 'blog.html', url: '/blog/', out: 'blog/index.html'},
   {file: 'team.html', url: '/team/', out: 'team/index.html'},
 ];
+// Pages of piailab.cn that another service answers (the gateway and vercel.json route them): linked and listed, never built here.
+// docs/ must not hold a file at these paths, or Vercel would serve it instead.
+const ROUTED_PAGES = ['/view/'];
 const PAGE_URL = Object.fromEntries(PAGES.map(p => [p.file.replace(/\.html$/, ''), p.url]));
 const SHIPPED_EXT = new Set(['.css', '.js', '.woff2', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.mp4', '.gif', '.avif']);
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.svg', '.txt']);
@@ -858,7 +861,7 @@ function buildJsonLd(page, piai, {absolute, ogUrl, logoUrl, title, description})
 }
 
 function injectStaticFallback(markup, page, piai) {
-  const navLinks = `<nav aria-label="Site navigation"><a href="/">Home</a> <a href="/work/">Work</a> <a href="/news/">News</a> <a href="/blog/">Blog</a> <a href="/team/">Team</a></nav>`;
+  const navLinks = `<nav aria-label="Site navigation"><a href="/">Home</a> <a href="/work/">Work</a> <a href="/news/">News</a> <a href="/blog/">Blog</a> <a href="/team/">Team</a> <a href="/view/">View</a></nav>`;
   const subsiteLinks = (piai.products || []).filter(p => p.url)
     .map(p => `<li><a href="${escHtml(p.url)}" rel="${relAttrFor(p.url)}" title="${escHtml(`${p.name} — ${seoText(p.line, 'en')}`)}">${escHtml(p.name)}</a>: ${escHtml(seoText(p.line, 'en'))}</li>`).join('');
   if (page.url === '/') {
@@ -945,7 +948,7 @@ function buildRobotsTxt() {
 function buildSitemapXml(slugs) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [];
-  for (const page of PAGES) {
+  for (const page of [...PAGES, ...ROUTED_PAGES.map(url => ({url}))]) {
     const loc = `${SITE_ORIGIN}${page.url}`;
     const priority = page.url === '/' ? '1.0' : '0.8';
     urls.push([
@@ -1003,6 +1006,7 @@ function buildLlmsTxt(piai, slugs) {
     `- [News](${SITE_ORIGIN}/news/): Releases, articles, and papers`,
     `- [Blog](${SITE_ORIGIN}/blog/): Technical reports and research write-ups`,
     `- [Team](${SITE_ORIGIN}/team/): Founder, team members, and collaborators`,
+    `- [View](${SITE_ORIGIN}/view/): Live map of where the lab's platforms are being used`,
     `- [Chinese Version](${SITE_ORIGIN}/?lang=zh): Full bilingual Chinese site`,
     `- [Full Context for LLMs](${SITE_ORIGIN}/llms-full.txt): Complete English & Chinese authoritative reference`,
     '',
@@ -1133,6 +1137,7 @@ function verifyTree(root, owned, expectedAssets, label) {
     let local = clean;
     if (clean.startsWith(SITE_ORIGIN)) local = clean.slice(SITE_ORIGIN.length) || '/';
     else if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(clean)) return; // external
+    if (ROUTED_PAGES.includes(local)) return;
     if (!local.startsWith('/')) return bad(from, `relative URL "${url}" left in the output`);
     const file = local.endsWith('/') ? `${local.slice(1)}index.html` : local.slice(1);
     if (!exists(file)) bad(from, `"${url}" does not resolve to a file in the output`);
@@ -1265,6 +1270,7 @@ function crawlTree(root, files) {
       local = '/' + posix(path.normalize(path.join(path.dirname(from), url.split(/[?#]/)[0]))) + (url.match(/[?#].*$/) || [''])[0];
     } else return report(out, from, `relative URL "${url.slice(0, 60)}" left in the output`);
     const [, pathname, query = '', hash = ''] = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(local);
+    if (ROUTED_PAGES.includes(pathname)) return;
     const file = pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
     if (!exists(file)) return report(out, from, `"${url.slice(0, 80)}" does not resolve to a file in the tree`);
     if (!pathname.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(pathname)) report(out, from, `"${url.slice(0, 80)}" is a page URL without the trailing slash`);

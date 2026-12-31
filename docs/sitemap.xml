@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://piailab.cn/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/work/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/work/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/news/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/blog/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/blog/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/team/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/team/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/news/ecdd/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/ecdd/"/>
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/news/ai4s-news/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/ai4s-news/"/>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/news/omniknowledge/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/omniknowledge/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://piailab.cn/news/scaling-discovery/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/news/scaling-discovery/"/>
@@ -82,26 +82,35 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/news/scaling-discovery/"/>
   </url>
   <url>
+    <loc>https://piailab.cn/view/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://piailab.cn/view/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://piailab.cn/view/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://piailab.cn/view/"/>
+  </url>
+  <url>
     <loc>https://piailab.cn/people/mingyang-yan/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://piailab.cn/people/ronghao-chen/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://piailab.cn/people/yushuai-wu/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://piailab.cn/people/zaoqu-liu/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

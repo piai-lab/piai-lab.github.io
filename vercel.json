@@ -3,5 +3,7 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "echo 'docs/ is prebuilt by pnpm build:site (v32)'",
-  "outputDirectory": "docs"
+  "outputDirectory": "docs",
+  "redirects": [{ "source": "/view", "destination": "/view/", "permanent": true }],
+  "rewrites": [{ "source": "/view/(.*)", "destination": "https://globalview.piailab.cn/view/$1" }]
 }

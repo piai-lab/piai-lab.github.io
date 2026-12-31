@@ -10,6 +10,7 @@
 - [News](https://piailab.cn/news/): Releases, articles, and papers
 - [Blog](https://piailab.cn/blog/): Technical reports and research write-ups
 - [Team](https://piailab.cn/team/): Founder, team members, and collaborators
+- [View](https://piailab.cn/view/): Live map of where the lab's platforms are being used
 - [Chinese Version](https://piailab.cn/?lang=zh): Full bilingual Chinese site
 - [Full Context for LLMs](https://piailab.cn/llms-full.txt): Complete English & Chinese authoritative reference
 

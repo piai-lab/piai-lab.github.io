@@ -1,4 +1,4 @@
-# Reference snippet applied to 10.31.0.1:/opt/nginx/conf.d/{00-k8s-upstreams.conf,piailab.conf}
+# Reference snippet applied to 10.31.0.1:/opt/piailab-nginx/conf.d/{00-k8s-upstreams.conf,piailab.conf}
 
 upstream k8s_piailab_site {
     server 10.16.0.31:30805 max_fails=2 fail_timeout=10s;
@@ -40,6 +40,8 @@ server {
         default_type text/plain;
         return 200 "ok\n";
     }
+
+    # /view/ (一览) is another service: see deploy/nginx/view.conf in SolvingLab/GlobalViewAll
 
     location / {
         proxy_pass http://k8s_piailab_site;
